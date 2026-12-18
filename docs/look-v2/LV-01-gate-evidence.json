@@ -1,0 +1,584 @@
+{
+  "slice": "LV-01",
+  "title": "Renderer swap + graybox playable — gate evidence",
+  "date": "2026-12-11T22:41:58.370Z",
+  "baseCommit": "035a45a",
+  "target": "src-v2/index.html",
+  "renderer": "three.js r187 (assets-v2/vendor/three.module.js + three.core.js)",
+  "gates": {
+    "v1-frozen": {
+      "pass": true,
+      "detail": {
+        "src": {
+          "path": "src/index.html",
+          "sha256": "8070bea4cb33f3d6c45a3486354d800574d4c30cbbd9e30e0324eacf79642557",
+          "expected": "8070bea4cb33f3d6c45a3486354d800574d4c30cbbd9e30e0324eacf79642557",
+          "ok": true
+        },
+        "dist": {
+          "path": "dist/rescue-express-v1.html",
+          "sha256": "0f6a5e6989c69bc3c52ee57ccdc02e117f8646487780d1bb180f23341c6e3c20",
+          "expected": "0f6a5e6989c69bc3c52ee57ccdc02e117f8646487780d1bb180f23341c6e3c20",
+          "ok": true
+        },
+        "gitStatus": ""
+      }
+    },
+    "performance": {
+      "pass": true,
+      "detail": {
+        "target": "src-v2/index.html",
+        "method": "synchronous render()+gl.finish(), 1280x720 DPR1, no vsync (tools-v2/perf.cjs)",
+        "title": {
+          "n": 120,
+          "min": 2.3,
+          "p50": 2.9,
+          "p90": 3.9,
+          "p95": 4.3,
+          "p99": 5.4,
+          "max": 6.7,
+          "mean": 3.121
+        },
+        "gameplay": {
+          "frame": {
+            "n": 240,
+            "min": 2.3,
+            "p50": 2.8,
+            "p90": 3.5,
+            "p95": 3.7,
+            "p99": 4.3,
+            "max": 4.8,
+            "mean": 2.925
+          },
+          "raf": {
+            "n": 118,
+            "min": 2.6,
+            "p50": 4.7,
+            "p90": 16.2,
+            "p95": 109.8,
+            "p99": 164.8,
+            "max": 281,
+            "mean": 16.842
+          },
+          "draws": {
+            "n": 240,
+            "min": 378,
+            "p50": 378,
+            "p90": 378,
+            "p95": 378,
+            "p99": 378,
+            "max": 378,
+            "mean": 378,
+            "last": 378
+          },
+          "triangles": {
+            "n": 240,
+            "min": 40480,
+            "p50": 40480,
+            "p90": 40480,
+            "p95": 40480,
+            "p99": 40480,
+            "max": 40480,
+            "mean": 40480,
+            "last": 40480
+          },
+          "room": {
+            "nodesTotal": 131,
+            "meshNodes": 122,
+            "triangles": 12456,
+            "materials": 11,
+            "ready": true
+          }
+        },
+        "qaReadback": {
+          "method": "render + 1x1 readPixels + gl.finish",
+          "ms": {
+            "n": 40,
+            "min": 5,
+            "p50": 8.1,
+            "p90": 12.6,
+            "p95": 12.9,
+            "p99": 40.7,
+            "max": 40.7,
+            "mean": 9.307
+          }
+        },
+        "payload": {
+          "transferSize": 1491027,
+          "encodedBodySize": 1489227,
+          "decodedBodySize": 3670175
+        },
+        "memory": {
+          "jsHeap": {
+            "usedJSHeapSize": 71174149,
+            "totalJSHeapSize": 114108129,
+            "jsHeapSizeLimit": 4395630592
+          },
+          "renderer": {
+            "geometries": 306,
+            "textures": 3,
+            "programs": 5
+          },
+          "devicePixelRatio": 1,
+          "canvas": {
+            "width": 1280,
+            "height": 720,
+            "cssWidth": 1280,
+            "cssHeight": 720
+          }
+        },
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 1,
+          "consoleWarnings": [
+            "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+          ],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "loadMs": 878,
+        "limits": {
+          "p95": 16.7,
+          "p99": 20,
+          "max": 50,
+          "draws": 1100,
+          "triangles": 300000,
+          "loadMs": 3000,
+          "errors": 0
+        },
+        "hitchNote": "The bank measures hitch on the GPU-complete sync loop (max above); headless rAF deltas are compositor-paced and are reported but not gated (v1 baseline has the same behaviour)."
+      }
+    },
+    "full-run": {
+      "pass": true,
+      "detail": {
+        "abort": null,
+        "events": "9/9",
+        "remaining": 0,
+        "results": {
+          "score": 4620,
+          "medal": "silver",
+          "contractsMet": 1,
+          "rescues": 1,
+          "rescueTotal": 2
+        },
+        "screenAfter": "RESULTS",
+        "nan": [],
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "simSec": 32.067,
+        "pathSamples": 128
+      }
+    },
+    "parity": {
+      "pass": true,
+      "detail": {
+        "events": "9/9",
+        "maxClearDeltaSec": 0,
+        "maxTrainDeltaUnits": 0,
+        "maxPathDeltaUnits": 0,
+        "pathSamples": "128",
+        "surges": 3,
+        "rescues": 1,
+        "score": 4620,
+        "medal": "silver",
+        "hullMin": 3.937,
+        "errors": 0,
+        "abort": null,
+        "tolerance": {
+          "eventTimeSec": 0.1,
+          "trainS": 0.1,
+          "pathUnits": 0.05,
+          "scorePct": 0.01
+        },
+        "failedChecks": []
+      }
+    },
+    "camera-void": {
+      "pass": true,
+      "detail": {
+        "audit": {
+          "frames": 277,
+          "camFrames": 277,
+          "camOutsideFrames": 0,
+          "camMin": [
+            -1.16,
+            6.2,
+            -17.01
+          ],
+          "camMax": [
+            29.4,
+            20,
+            22.18
+          ],
+          "framesWithVoid": 0,
+          "voidPixels": 0,
+          "maxVoidPixels": 0,
+          "voidSamples": 277,
+          "volume": "plinth",
+          "height": {
+            "floorTop": 0,
+            "rugTop": 0.28,
+            "truckY": 0,
+            "truckPosY": 0,
+            "truckDeviation": 0,
+            "tyreGaps": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "railTop": 0.6,
+            "trainY": 0.6,
+            "trainDeviation": 0
+          }
+        },
+        "cut": {
+          "frames": 277,
+          "sideCounts": {
+            "none": 277
+          },
+          "changes": 0
+        },
+        "stats": {
+          "frame": 277,
+          "calls": 275,
+          "triangles": 32864,
+          "points": 600,
+          "lines": 26,
+          "renderMs": 0.8,
+          "memory": {
+            "geometries": 317,
+            "textures": 3,
+            "programs": 5
+          }
+        },
+        "screen": "PLAYING",
+        "car": [
+          40.96,
+          0,
+          -15.96
+        ],
+        "cam": [
+          29.39646260423847,
+          6.200000000000002,
+          -17.006232760842074
+        ],
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "shot": "shots/look-v2/LV-01/audit-drive.png",
+        "method": "?re02audit=1: camera must stay inside the plinth, clear colour is magenta; 64x36 samples each frame."
+      }
+    },
+    "cutaway-basic": {
+      "pass": true,
+      "detail": {
+        "front": {
+          "side": "front",
+          "walls": {
+            "back": true,
+            "front": false,
+            "left": true,
+            "right": true
+          }
+        },
+        "left": {
+          "side": "left",
+          "walls": {
+            "back": true,
+            "front": true,
+            "left": false,
+            "right": true
+          }
+        },
+        "shots": [
+          "shots/look-v2/LV-01/cut-front.png",
+          "shots/look-v2/LV-01/cut-left.png"
+        ],
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        }
+      }
+    },
+    "d0-projection": {
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "maxPx": 0.001,
+        "limitPx": 1,
+        "poses": [
+          {
+            "pose": {
+              "pos": [
+                0,
+                12,
+                40
+              ],
+              "look": [
+                0,
+                2,
+                17
+              ],
+              "fov": 50
+            },
+            "maxPx": 0.001,
+            "diffs": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0.001
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "pose": {
+              "pos": [
+                -30,
+                22,
+                -10
+              ],
+              "look": [
+                10,
+                2,
+                20
+              ],
+              "fov": 50
+            },
+            "maxPx": 0,
+            "diffs": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "pose": {
+              "pos": [
+                35,
+                9,
+                50
+              ],
+              "look": [
+                0,
+                3,
+                0
+              ],
+              "fov": 50
+            },
+            "maxPx": 0,
+            "diffs": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "captures": {
+      "pass": true,
+      "detail": {
+        "poses": 5,
+        "shots": [
+          {
+            "id": "corner-SW",
+            "file": "shots/look-v2/LV-01/corner-SW.png",
+            "exists": true,
+            "width": 1280,
+            "height": 720,
+            "bytes": 514047,
+            "uniqueColors": 290,
+            "ok": true
+          },
+          {
+            "id": "corner-SE",
+            "file": "shots/look-v2/LV-01/corner-SE.png",
+            "exists": true,
+            "width": 1280,
+            "height": 720,
+            "bytes": 548112,
+            "uniqueColors": 301,
+            "ok": true
+          },
+          {
+            "id": "corner-NW",
+            "file": "shots/look-v2/LV-01/corner-NW.png",
+            "exists": true,
+            "width": 1280,
+            "height": 720,
+            "bytes": 502672,
+            "uniqueColors": 317,
+            "ok": true
+          },
+          {
+            "id": "corner-NE",
+            "file": "shots/look-v2/LV-01/corner-NE.png",
+            "exists": true,
+            "width": 1280,
+            "height": 720,
+            "bytes": 490765,
+            "uniqueColors": 290,
+            "ok": true
+          },
+          {
+            "id": "center",
+            "file": "shots/look-v2/LV-01/center.png",
+            "exists": true,
+            "width": 1280,
+            "height": 720,
+            "bytes": 481889,
+            "uniqueColors": 212,
+            "ok": true
+          }
+        ],
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "dir": "shots/look-v2/LV-01"
+      }
+    },
+    "no-raw-gl": {
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "gameGlLines": 1,
+        "allowedReadback": 1,
+        "bannedTokens": [],
+        "matches": [
+          {
+            "file": "src-v2/three/view.js",
+            "line": 445,
+            "text": "gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);"
+          }
+        ],
+        "note": "The vendored three r187 build lives in assets-v2/vendor/ (it is the three backend, not game GL)."
+      }
+    },
+    "harness-test-look": {
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "exitCode": 0,
+        "lv00Pass": true,
+        "lv00Summary": {
+          "frameP50": 3.2,
+          "frameP95": 16.6,
+          "draws": 1053,
+          "triangles": 81524,
+          "payloadMB": 0.62,
+          "decodedMB": 2.07,
+          "jsHeapMB": 20,
+          "errors": 0,
+          "events": "9/9",
+          "score": 4620,
+          "medal": "silver",
+          "hullMin": 3.937,
+          "hullLogical": 6.2,
+          "pathSamples": 128,
+          "deterministic": true
+        },
+        "outputTail": "GAMEPLAY    frame p50 3.2 ms · p95 16.6 ms · p99 32.2 ms · max 135.1 ms\n            raf   p50 15.2 ms · p95 96 ms · p99 123 ms · max 137.3 ms (compositor-paced; reported, not gated)\n            draws 1053 p50 / 1053 p95 / 1053 max\n            tris  81524 p50 / 81524 max\nQA READBACK p50 18.1 ms · p95 30.7 ms · p99 52.7 ms · max 52.7 ms (render+1x1 read+finish)\nPAYLOAD     0.62 MB transfer / 2.07 MB decoded\nJS HEAP     20.0 MB used / 52.3 MB total\nERRORS      0 console/pageerror · 0 WebGL warning(s)\n------------------------------------------------------------------------\nPASS  oracle-frozen\nPASS  metrics\nPASS  trace-replayable\nPASS  full-run-smoke\nPASS  parity-bank\nPASS  contract-covered\nPASS  budgets-documented\nPASS  skeleton-clean\nPASS  trace-file-replay\n------------------------------------------------------------------------\nTRACE docs/look-v2/LV-00-trace-v1.json · 9/9 · 128 samples · score 4620 · hull 3.937\nBASELINE docs/look-v2/LV-00-baseline.json\nEVIDENCE docs/look-v2/LV-00-gate-evidence.json\nRESULT PASS\n[1/5] measuring v1 performance …\n[2/5] recording v1 trace (run 1) …\n      9/9 events, 128 path samples, score 4620\n[3/5] recording v1 trace (run 2, determinism) …\n[4/5] checking contract + budgets …"
+      }
+    }
+  },
+  "pass": true,
+  "files": {
+    "evidence": "docs/look-v2/LV-01-gate-evidence.json",
+    "parity": "docs/look-v2/LV-01-parity.json",
+    "perf": "docs/look-v2/LV-01-perf.json",
+    "captures": "shots/look-v2/LV-01/captures.json",
+    "shots": [
+      "shots/look-v2/LV-01/corner-SW.png",
+      "shots/look-v2/LV-01/corner-SE.png",
+      "shots/look-v2/LV-01/corner-NW.png",
+      "shots/look-v2/LV-01/corner-NE.png",
+      "shots/look-v2/LV-01/center.png"
+    ]
+  },
+  "summary": {
+    "parity": {
+      "events": "9/9",
+      "maxClearDeltaSec": 0,
+      "maxTrainDeltaUnits": 0,
+      "maxPathDeltaUnits": 0,
+      "pathSamples": "128",
+      "surges": 3,
+      "rescues": 1,
+      "score": 4620,
+      "medal": "silver",
+      "hullMin": 3.937,
+      "errors": 0,
+      "abort": null
+    },
+    "frameP95": 3.7,
+    "frameP99": 4.3,
+    "frameMax": 4.8,
+    "draws": 378,
+    "triangles": 40480,
+    "loadMs": 878,
+    "payloadMB": 1.42,
+    "errors": 0,
+    "d0MaxPx": 0.001,
+    "captures": 5
+  }
+}

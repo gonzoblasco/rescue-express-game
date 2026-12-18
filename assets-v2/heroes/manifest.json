@@ -163,58 +163,9 @@
         "MAT_hero_wood__painted"
       ],
       "yaw": 180
-    },
-    "obstacle-kitchen-pot": {
-      "file": "obstacle-kitchen-pot.glb",
-      "triangles": 2512,
-      "shells": 11,
-      "openEdges": 0,
-      "bytes": 72320,
-      "sha256": "bda0b631d5cb7ed8b6542f92636de3f3a8aec4a092aa1d08a7b2cd9cf94f556d",
-      "materials": [
-        "MAT_hero_paint__metal"
-      ],
-      "yaw": 180
-    },
-    "obstacle-kitchen-cups": {
-      "file": "obstacle-kitchen-cups.glb",
-      "triangles": 4856,
-      "shells": 33,
-      "openEdges": 0,
-      "bytes": 151488,
-      "sha256": "c7148bb914299f000fbc2ec609b4c892ccd77902a5b6958fd378bc9f7e64e8d2",
-      "materials": [
-        "MAT_hero_ceramic__glaze",
-        "MAT_hero_paint__metal"
-      ],
-      "yaw": 180
-    },
-    "obstacle-kitchen-foodbox": {
-      "file": "obstacle-kitchen-foodbox.glb",
-      "triangles": 1788,
-      "shells": 13,
-      "openEdges": 0,
-      "bytes": 58308,
-      "sha256": "49db95922a7333d4140236cb490c8e4df724c90a9bb243755d6149a5decb8d11",
-      "materials": [
-        "MAT_hero_paint__metal"
-      ],
-      "yaw": 180
-    },
-    "obstacle-kitchen-potwall": {
-      "file": "obstacle-kitchen-potwall.glb",
-      "triangles": 5364,
-      "shells": 33,
-      "openEdges": 0,
-      "bytes": 152664,
-      "sha256": "ea084dbf70da945188bbb36484a4fdf40b04de0f01e4718a2e4e43ef523c1668",
-      "materials": [
-        "MAT_hero_paint__metal"
-      ],
-      "yaw": 180
     }
   },
-  "totalBytes": 3522976,
-  "totalTriangles": 117552,
+  "totalBytes": 3088196,
+  "totalTriangles": 103032,
   "slice": "LV-05a + LV-05b (heroes: truck, train, 5 obstacle classes, rescue toy)"
 }

@@ -148,9 +148,24 @@
       ],
       "indexType": "uint32",
       "payload": {}
+    },
+    "obstacle-play-drum": {
+      "file": "obstacle-play-drum.glb",
+      "triangles": 5140,
+      "shells": 25,
+      "openEdges": 0,
+      "bytes": 150256,
+      "sha256": "aa043bd312aa3153cf8ce7357b1e9c16476a29f2397a85c1e7d97e943ce70b1e",
+      "materials": [
+        "MAT_hero_chrome__trim",
+        "MAT_hero_paint__metal",
+        "MAT_hero_paper__page",
+        "MAT_hero_wood__painted"
+      ],
+      "yaw": 180
     }
   },
-  "totalBytes": 2937940,
-  "totalTriangles": 97892,
+  "totalBytes": 3088196,
+  "totalTriangles": 103032,
   "slice": "LV-05a + LV-05b (heroes: truck, train, 5 obstacle classes, rescue toy)"
 }

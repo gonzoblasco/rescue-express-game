@@ -1,0 +1,638 @@
+{
+ "slice": "RE-03",
+ "date": "2026-12-11T01:12:03.347Z",
+ "url": "http://127.0.0.1:8735/src/index.html",
+ "boot": {
+  "ready": true,
+  "errors": [],
+  "counts": {
+   "nodes": 131,
+   "meshes": 130,
+   "imported": 122,
+   "excluded": 8,
+   "triangles": 12456,
+   "trianglesTotal": 13292,
+   "materials": 11,
+   "drawCalls": 71
+  },
+  "track": {
+   "sleeperTop": 0.5,
+   "sleeperBottom": 0,
+   "railTop": 0.6000000238418579,
+   "railBottom": 0.5,
+   "railNodes": 2,
+   "sleeperNodes": 1,
+   "depotArch": true
+  },
+  "heights": {
+   "floorTop": 0,
+   "rugTop": 0.28,
+   "sleeperTop": 0.5,
+   "railTop": 0.6,
+   "truckY": 0,
+   "trainY": 0.6,
+   "track": {
+    "sleeperTop": 0.5,
+    "sleeperBottom": 0,
+    "railTop": 0.6000000238418579,
+    "railBottom": 0.5,
+    "railNodes": 2,
+    "sleeperNodes": 1,
+    "depotArch": true
+   }
+  },
+  "flat": {
+   "floorTop": 0,
+   "rugTop": 0.28,
+   "edgeTop": 0.34,
+   "bedTop": 0.46,
+   "sleeperTop": 0.5,
+   "railTop": 0.6,
+   "truckY": 0,
+   "trainY": 0.6
+  },
+  "bounds": {
+   "oldBoundX": 46,
+   "boundX": 44,
+   "innerX": [
+    -44,
+    44
+   ],
+   "centerClampX": [
+    -41.4,
+    41.4
+   ],
+   "innerZ": [
+    -19,
+    53
+   ],
+   "centerClampZ": [
+    -16.4,
+    50.4
+   ],
+   "plinth": {
+    "minX": -60.4,
+    "maxX": 60.4,
+    "minZ": -35.4,
+    "maxZ": 69.4
+   }
+  },
+  "railway": {
+   "visible": false,
+   "children": 0
+  },
+  "stations": {
+   "depot": null,
+   "finish": null
+  },
+  "routeLength": 229.848,
+  "trackMeshes": [
+   "depot_arch",
+   "rail_1",
+   "rail_-1",
+   "sleeper_bed",
+   "track_bumper"
+  ],
+  "overhang": [],
+  "trackExcluded": [
+   "ball",
+   "ball_cap",
+   "truck_body",
+   "truck_cab",
+   "truck_wheel"
+  ],
+  "screen": "INTRO"
+ },
+ "startPose": {
+  "lead": 14,
+  "cars": [
+   14,
+   7.9,
+   1.8,
+   -4.3
+  ],
+  "truck": 9.99,
+  "trainY": 0.6,
+  "railTop": 0.6
+ },
+ "still": {
+  "train": [
+   {
+    "s": 225.85,
+    "pos": [
+     6,
+     0.6,
+     26
+    ],
+    "heading": 1.571
+   },
+   {
+    "s": 219.75,
+    "pos": [
+     -0.1,
+     0.6,
+     26
+    ],
+    "heading": 1.575
+   },
+   {
+    "s": 213.65,
+    "pos": [
+     -6.2,
+     0.6,
+     26.15
+    ],
+    "heading": 1.606
+   },
+   {
+    "s": 207.55,
+    "pos": [
+     -12.29,
+     0.6,
+     26.37
+    ],
+    "heading": 1.606
+   }
+  ]
+ },
+ "trainRun": {
+  "audit": {
+   "frames": 1834,
+   "t": 30.565599999993974,
+   "leadMin": 14.116200000000001,
+   "leadMax": 227.8490666666697,
+   "carMinS": -4.183799999999996,
+   "carMaxS": 227.8490666666697,
+   "minWall": 1.1452516496127636,
+   "minWallAt": {
+    "s": 64.17,
+    "car": "loco"
+   },
+   "win": true,
+   "over": true,
+   "finite": true,
+   "lastLead": 227.8490666666697
+  },
+  "won": true,
+  "over": true,
+  "failed": false,
+  "lead": 227.85,
+  "routeLength": 229.848
+ },
+ "re01Rerun": {
+  "ready": true,
+  "errors": [],
+  "counts": {
+   "nodes": 131,
+   "meshes": 130,
+   "imported": 122,
+   "excluded": 8,
+   "triangles": 12456,
+   "trianglesTotal": 13292,
+   "materials": 11,
+   "drawCalls": 71
+  },
+  "track": {
+   "sleeperTop": 0.5,
+   "sleeperBottom": 0,
+   "railTop": 0.6000000238418579,
+   "railBottom": 0.5,
+   "railNodes": 2,
+   "sleeperNodes": 1,
+   "depotArch": true
+  },
+  "outline": {
+   "count": 56,
+   "px": 2.5
+  },
+  "screen": "PAUSED"
+ },
+ "geometry": {
+  "gates": {
+   "1. desvio max 24 muestras <= 0.5 u": {
+    "pass": true,
+    "maxDeviation": 0.361
+   },
+   "2. durmiente bajo cada muestra 24/24": {
+    "pass": true,
+    "covered": 24,
+    "total": 24
+   },
+   "3. holgura min a cama/escritorio/estante >= 1.2 u": {
+    "pass": true,
+    "minClearance": 4.171,
+    "detail": {
+     "bed": {
+      "minRouteToAABB": 5.971,
+      "clearance": 4.171,
+      "at": {
+       "s": 196,
+       "node": "bed_frame",
+       "point": [
+        -23.838,
+        26.629
+       ]
+      },
+      "nodes": [
+       "bed_frame",
+       "bed_headboard",
+       "blanket",
+       "mattress",
+       "pillow_a",
+       "pillow_b"
+      ]
+     },
+     "desk": {
+      "minRouteToAABB": 21.788,
+      "clearance": 19.988,
+      "at": {
+       "s": 229.5,
+       "node": "desk_top",
+       "point": [
+        9.652,
+        26
+       ]
+      },
+      "nodes": [
+       "desk_leg_0",
+       "desk_leg_1",
+       "desk_leg_2",
+       "desk_leg_3",
+       "desk_top"
+      ]
+     },
+     "shelf": {
+      "minRouteToAABB": 23.02,
+      "clearance": 21.22,
+      "at": {
+       "s": 229.5,
+       "node": "shelf_board_0",
+       "point": [
+        9.652,
+        26
+       ]
+      },
+      "nodes": [
+       "shelf_board_0",
+       "shelf_board_1",
+       "shelf_box"
+      ]
+     },
+     "toy_chest": {
+      "minRouteToAABB": 9.148,
+      "clearance": 7.348,
+      "at": {
+       "s": 104,
+       "node": "toy_chest_lid",
+       "point": [
+        24.96,
+        8.352
+       ]
+      },
+      "nodes": [
+       "toy_chest",
+       "toy_chest_lid"
+      ]
+     }
+    }
+   },
+   "6. corredor de vía libre de props (0 dentro de ±1.8 u)": {
+    "pass": true,
+    "halfWidth": 1.8,
+    "offenders": [],
+    "props": [
+     {
+      "name": "ball",
+      "center": [
+       15,
+       16
+      ],
+      "centerDist": 7.944,
+      "aabbDist": 5.232,
+      "insideCorridor": false
+     },
+     {
+      "name": "block_0",
+      "center": [
+       4,
+       3.2
+      ],
+      "centerDist": 4.364,
+      "aabbDist": 2.778,
+      "insideCorridor": false
+     },
+     {
+      "name": "block_1",
+      "center": [
+       9.2,
+       13.8
+      ],
+      "centerDist": 6.025,
+      "aabbDist": 4.403,
+      "insideCorridor": false
+     },
+     {
+      "name": "block_3",
+      "center": [
+       -4,
+       3.4
+      ],
+      "centerDist": 4.042,
+      "aabbDist": 2.45,
+      "insideCorridor": false
+     },
+     {
+      "name": "block_4",
+      "center": [
+       -38,
+       1
+      ],
+      "centerDist": 7.468,
+      "aabbDist": 5.458,
+      "insideCorridor": false
+     },
+     {
+      "name": "block_5",
+      "center": [
+       -34.8,
+       -1.6
+      ],
+      "centerDist": 9.058,
+      "aabbDist": 7.269,
+      "insideCorridor": false
+     },
+     {
+      "name": "block_6",
+      "center": [
+       25,
+       35
+      ],
+      "centerDist": 17.577,
+      "aabbDist": 15.461,
+      "insideCorridor": false
+     },
+     {
+      "name": "duck_body",
+      "center": [
+       -11,
+       -0.2
+      ],
+      "centerDist": 7.386,
+      "aabbDist": 4.528,
+      "insideCorridor": false
+     },
+     {
+      "name": "Torus.001",
+      "center": [
+       -18,
+       20
+      ],
+      "centerDist": 6.543,
+      "aabbDist": 3.008,
+      "insideCorridor": false
+     },
+     {
+      "name": "toy_chest",
+      "center": [
+       23,
+       24
+      ],
+      "centerDist": 13.249,
+      "aabbDist": 9.448,
+      "insideCorridor": false
+     }
+    ]
+   }
+  },
+  "floor": {
+   "planks": 53,
+   "minX": -46.4,
+   "maxX": 46.4,
+   "overhangCount": 0,
+   "overhang": [],
+   "wallOuterX": -46.4,
+   "pass": true
+  },
+  "track": {
+   "nodes": [
+    {
+     "name": "depot_arch",
+     "tris": 256,
+     "bounds": {
+      "min": [
+       -34.19,
+       2.8,
+       -17.6
+      ],
+      "max": [
+       -33.81,
+       4.9,
+       -13.4
+      ]
+     }
+    },
+    {
+     "name": "depot_frame_side_1",
+     "tris": 12,
+     "bounds": {
+      "min": [
+       -44.7,
+       -1,
+       13.6
+      ],
+      "max": [
+       -42.7,
+       21,
+       15.6
+      ]
+     }
+    },
+    {
+     "name": "depot_frame_side_-1",
+     "tris": 12,
+     "bounds": {
+      "min": [
+       -44.7,
+       -1,
+       36.4
+      ],
+      "max": [
+       -42.7,
+       21,
+       38.4
+      ]
+     }
+    },
+    {
+     "name": "depot_frame_top",
+     "tris": 12,
+     "bounds": {
+      "min": [
+       -44.7,
+       20,
+       14.4
+      ],
+      "max": [
+       -42.7,
+       22,
+       37.6
+      ]
+     }
+    },
+    {
+     "name": "depot_post_0",
+     "tris": 44,
+     "bounds": {
+      "min": [
+       -34.25,
+       0,
+       -13.85
+      ],
+      "max": [
+       -33.75,
+       2.8,
+       -13.35
+      ]
+     }
+    },
+    {
+     "name": "depot_post_1",
+     "tris": 44,
+     "bounds": {
+      "min": [
+       -34.25,
+       0,
+       -17.65
+      ],
+      "max": [
+       -33.75,
+       2.8,
+       -17.15
+      ]
+     }
+    },
+    {
+     "name": "depot_recess",
+     "tris": 12,
+     "bounds": {
+      "min": [
+       -44,
+       0,
+       16.6
+      ],
+      "max": [
+       -42.8,
+       20,
+       35.4
+      ]
+     }
+    },
+    {
+     "name": "rail_1",
+     "tris": 2548,
+     "bounds": {
+      "min": [
+       -42,
+       0.5,
+       -17.56
+      ],
+      "max": [
+       39.02,
+       0.6,
+       25.74
+      ]
+     }
+    },
+    {
+     "name": "rail_-1",
+     "tris": 2548,
+     "bounds": {
+      "min": [
+       -42,
+       0.5,
+       -15.46
+      ],
+      "max": [
+       36.92,
+       0.6,
+       27.84
+      ]
+     }
+    },
+    {
+     "name": "sleeper_bed",
+     "tris": 2388,
+     "bounds": {
+      "min": [
+       -42.18,
+       0,
+       -18.16
+      ],
+      "max": [
+       39.68,
+       0.5,
+       28.43
+      ]
+     }
+    },
+    {
+     "name": "track_bumper",
+     "tris": 44,
+     "bounds": {
+      "min": [
+       13.35,
+       0,
+       24.7
+      ],
+      "max": [
+       13.85,
+       1.2,
+       27.3
+      ]
+     }
+    }
+   ],
+   "nodeCount": 11,
+   "triangles": 7920,
+   "lengths": {
+    "sleepers": 1,
+    "rails": 2
+   }
+  },
+  "routeLength": 229.848
+ },
+ "captures": [
+  "shots/re03-depot-exit.png",
+  "shots/re03-track-overview.png",
+  "shots/re03-track-turn.png",
+  "shots/re03-floor-west.png",
+  "shots/re03-train-finish.png",
+  "shots/re03-train-run-end.png",
+  "shots/re03-glbroom-rerun.png"
+ ],
+ "consoleErrors": [],
+ "gates": {
+  "1. desvio max 24 muestras <= 0.5 u": true,
+  "2. durmiente bajo cada muestra 24/24": true,
+  "3. holgura >= 1.2 u a cama/escritorio/estante": true,
+  "3b. fix tablones: 0 tablas pasan el muro oeste": true,
+  "6. corredor de vía libre de props (0 dentro de ±1.8 u)": true,
+  "4. tren recorre el nivel y gana": true,
+  "4b. 0 contacto con muro (minWall >= 0)": true,
+  "4c. coches dentro del cuarto desde el inicio (carMinS >= -4.4)": true,
+  "4d. 0 errores de consola": true,
+  "4e. posiciones finitas": true,
+  "5. capturas 1280x720 (depot/overview/turn/floor/finish)": true,
+  "alturas GLB: sleeperTop 0.5 / railTop 0.6 / trainY=railTop": true,
+  "vía procedural muerta en el cuarto GLB (railway 0 hijos, hidden)": true,
+  "importador RE-01 re-corre (?glbroom=1): 0 errores": true,
+  "GLB trae la vía nueva: rail_1/rail_-1/sleeper_bed/track_bumper/depot_arch": true,
+  "D-4 sigue excluyendo camión y bola (8 nodos: 6 truck + 2 ball)": true
+ },
+ "allPass": true,
+ "notes": {
+  "gate2": "durmiente bajo cada muestra = punto (x,z) de routeAt(s) dentro de la huella 2D del mesh sleeper_bed (point-in-triangle).",
+  "gate4": "El lead arranca en s=14 (pose del menú, 30 u detrás del jugador) para que los 4 coches queden dentro del cuarto; el tren recorre el nivel hasta s=L-2 y gana. La vía se muestrea 0..L en los gates 1-2.",
+  "floors": "El generador se clampeó al borde real del piso; las 5 tablas nombradas en el pedido dejan de existir como tales (filas re-laid, 53 tablas, 0 vértices fuera de x ±46.4)."
+ }
+}

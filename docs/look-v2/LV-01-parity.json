@@ -1,0 +1,282 @@
+{
+  "oracle": "docs/look-v2/LV-00-trace-v1.json",
+  "target": "src-v2/index.html",
+  "pass": true,
+  "summary": {
+    "events": "9/9",
+    "maxClearDeltaSec": 0,
+    "maxTrainDeltaUnits": 0,
+    "maxPathDeltaUnits": 0,
+    "pathSamples": "128",
+    "surges": 3,
+    "rescues": 1,
+    "score": 4620,
+    "medal": "silver",
+    "hullMin": 3.937,
+    "errors": 0,
+    "abort": null
+  },
+  "checks": [
+    {
+      "id": "events-count",
+      "pass": true,
+      "oracle": 9,
+      "candidate": 9,
+      "expected": 9
+    },
+    {
+      "id": "event-0",
+      "pass": true,
+      "kind": "roadblock",
+      "s": 55,
+      "mode": "ram",
+      "oracleClear": 1.033,
+      "candidateClear": 1.033,
+      "deltaClear": 0,
+      "oracleTrainS": 21.233,
+      "candidateTrainS": 21.233,
+      "deltaTrainS": 0
+    },
+    {
+      "id": "event-1",
+      "pass": true,
+      "kind": "barrier",
+      "s": 80,
+      "mode": "swing",
+      "oracleClear": 3.45,
+      "candidateClear": 3.45,
+      "deltaClear": 0,
+      "oracleTrainS": 38.318,
+      "candidateTrainS": 38.318,
+      "deltaTrainS": 0
+    },
+    {
+      "id": "event-2",
+      "pass": true,
+      "kind": "widewall",
+      "s": 105,
+      "mode": "swing",
+      "oracleClear": 7.583,
+      "candidateClear": 7.583,
+      "deltaClear": 0,
+      "oracleTrainS": 68.269,
+      "candidateTrainS": 68.269,
+      "deltaTrainS": 0
+    },
+    {
+      "id": "event-3",
+      "pass": true,
+      "kind": "blockade",
+      "s": 130,
+      "mode": "swing",
+      "oracleClear": 11.35,
+      "candidateClear": 11.35,
+      "deltaClear": 0,
+      "oracleTrainS": 94.635,
+      "candidateTrainS": 94.635,
+      "deltaTrainS": 0
+    },
+    {
+      "id": "event-4",
+      "pass": true,
+      "kind": "roadblock",
+      "s": 170,
+      "mode": "swing",
+      "oracleClear": 15.333,
+      "candidateClear": 15.333,
+      "deltaClear": 0,
+      "oracleTrainS": 125.305,
+      "candidateTrainS": 125.305,
+      "deltaTrainS": 0
+    },
+    {
+      "id": "event-5",
+      "pass": true,
+      "kind": "roadblock",
+      "s": 176,
+      "mode": "swing",
+      "oracleClear": 16.35,
+      "candidateClear": 16.35,
+      "deltaClear": 0,
+      "oracleTrainS": 132.421,
+      "candidateTrainS": 132.421,
+      "deltaTrainS": 0
+    },
+    {
+      "id": "event-6",
+      "pass": true,
+      "kind": "roadblock",
+      "s": 182,
+      "mode": "swing",
+      "oracleClear": 17.317,
+      "candidateClear": 17.317,
+      "deltaClear": 0,
+      "oracleTrainS": 139.188,
+      "candidateTrainS": 139.188,
+      "deltaTrainS": 0
+    },
+    {
+      "id": "event-7",
+      "pass": true,
+      "kind": "drums",
+      "s": 188,
+      "mode": "swing",
+      "oracleClear": 18.217,
+      "candidateClear": 18.217,
+      "deltaClear": 0,
+      "oracleTrainS": 145.488,
+      "candidateTrainS": 145.488,
+      "deltaTrainS": 0
+    },
+    {
+      "id": "event-8",
+      "pass": true,
+      "kind": "roadblock",
+      "s": 222,
+      "mode": "swing",
+      "oracleClear": 21.45,
+      "candidateClear": 21.45,
+      "deltaClear": 0,
+      "oracleTrainS": 168.121,
+      "candidateTrainS": 168.121,
+      "deltaTrainS": 0
+    },
+    {
+      "id": "events-timing-max",
+      "pass": true,
+      "maxDeltaSec": 0,
+      "limit": 0.1,
+      "atEvent": -1
+    },
+    {
+      "id": "events-trainS-max",
+      "pass": true,
+      "maxDeltaUnits": 0,
+      "limit": 0.1
+    },
+    {
+      "id": "path-samples",
+      "pass": true,
+      "oracle": 128,
+      "candidate": 128,
+      "compared": 128
+    },
+    {
+      "id": "path-max-delta",
+      "pass": true,
+      "maxDeltaX": 0,
+      "maxDeltaZ": 0,
+      "limit": 0.05,
+      "atSample": -1
+    },
+    {
+      "id": "surges",
+      "pass": true,
+      "oracle": [
+        {
+          "zone": 0,
+          "t": 3.167
+        },
+        {
+          "zone": 1,
+          "t": 11.567
+        },
+        {
+          "zone": 2,
+          "t": 24.6
+        }
+      ],
+      "candidate": [
+        {
+          "zone": 0,
+          "t": 3.167
+        },
+        {
+          "zone": 1,
+          "t": 11.567
+        },
+        {
+          "zone": 2,
+          "t": 24.6
+        }
+      ],
+      "expected": 3
+    },
+    {
+      "id": "rescues",
+      "pass": true,
+      "oracle": 1,
+      "candidate": 1,
+      "total": 2
+    },
+    {
+      "id": "score",
+      "pass": true,
+      "oracle": 4620,
+      "candidate": 4620,
+      "deltaPct": 0,
+      "limitPct": 1
+    },
+    {
+      "id": "medal-contracts",
+      "pass": true,
+      "oracle": {
+        "medal": "silver",
+        "contractsMet": 1
+      },
+      "candidate": {
+        "medal": "silver",
+        "contractsMet": 1
+      }
+    },
+    {
+      "id": "hull",
+      "pass": true,
+      "candidateMin": 3.937,
+      "oracle": {
+        "minBall": 6.2,
+        "minDrawn": 3.937,
+        "minClear": 0.05,
+        "samples": 1924,
+        "cinematic": {
+          "minBall": 1000000000,
+          "minDrawn": 1000000000,
+          "minDebris": 1000000000,
+          "reflects": 0
+        }
+      },
+      "limit": 3.34
+    },
+    {
+      "id": "clean-run",
+      "pass": true,
+      "nan": [],
+      "abort": null
+    },
+    {
+      "id": "no-errors",
+      "pass": true,
+      "errors": {
+        "consoleErrors": [],
+        "consoleWarningsCount": 0,
+        "consoleWarnings": [],
+        "webglWarnings": [],
+        "pageErrors": [],
+        "totalErrors": 0
+      }
+    },
+    {
+      "id": "run-complete",
+      "pass": true,
+      "remaining": 0,
+      "screen": "RESULTS",
+      "results": {
+        "score": 4620,
+        "medal": "silver",
+        "contractsMet": 1,
+        "rescues": 1,
+        "rescueTotal": 2
+      }
+    }
+  ]
+}

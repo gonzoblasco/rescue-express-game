@@ -1922,12 +1922,8 @@ const LEVELS=[
  // near-perfect (cluster blast + chains) ~10,500-14,000.
  { id:"canyon-run", name:"Kitchen", look:"kitchen",
    medals:{ bronze:2200, silver:6000, gold:10500 },
-   // M5-02 (GDD §9, L3): the first rescues ("los despertados") and the
-   // widewall read that retires the toll-free path: clear the wall without
-   // ramming it (use the arm; a plain ram bounces and strains).
-   rescues:[{x:-30,z:-8},{x:30,z:40}],
-   contracts:[{id:"rescueAll",short:"WAKE BOTH",label:"Rescue both stranded toys"},
-              {id:"wallNoRam",short:"WALL, NO RAM",label:"Clear the wide wall without ramming it"}],
+   contracts:[{id:"chain3",short:"CHAIN \u00D73",label:"Reach a \u00D73 chain"},
+              {id:"noBoost",short:"NO SPRING",label:"Clear without using the spring"}],
    convoySpeed:8.7, convoyGap:11, playerStartS:44, // +50% (was 5.8): clearly harder than L2 (8.0)
    route:[[-43,-26],[0,-26],[43,-26],[48,-12],[43,3],[0,3],[-43,3],[-48,17],[-43,31],[0,31],[43,31],[48,46],[43,60],[0,60],[-43,60]],
    branches:[
@@ -5206,9 +5202,6 @@ function contractMet(c){
     case "bothForks":
       // GDD L2 contract: one shortcut AND one detour in the same run.
       return !!(G.branch&&G.branch.used&&G.branch.used.shortcut&&G.branch.used.detour);
-    case "wallNoRam":
-      // GDD L3 contract: the widewall cleared with the arm, never rammed.
-      return !!(G.wall&&G.wall.cleared&&G.wall.ramContacts===0);
     default:
       return false;
   }
@@ -6260,8 +6253,6 @@ function startLevelRun(){ // clean restart: convoy back to s=0, roadblocks stand
   const L=G.level; L.over=false; L.won=false; L.failed=false; L.convoyS=0;
   // M5-01 contract state: which fork kinds this run has ridden.
   G.branch={used:Object.create(null),count:0};
-  // M5-02 contract state: the widewall must be cleared without a plain ram.
-  G.wall={cleared:false,ramContacts:0};
   G._whistleStart=false; G._whistleLate=false; // train whistle: twice per run
   if(AudioSys._trainBed){ AudioSys._trainBed.dist=0; AudioSys._trainBed.nextClack=6; }
   resetCamGuard(); // first frame offset is exactly 0 (start/retry/next level)
@@ -8474,9 +8465,6 @@ function demolishWallSection(o,impactSpeed,hitDir,opts){
   if(o.coolT>0&&!(opts&&opts.allLayers))return false;
   const toolOK=(opts&&(opts.fromArm||opts.fromBoost||opts.fromBlast||opts.fromExplosion||opts.allLayers));
   if(!toolOK)return false; // plain ram bounces (handled in collidePlayer)
-  // M5-02 contract: a boosted ram that opens a section *is* a ram. Only the
-  // wrecking arm clears the wall without breaking `wallNoRam`.
-  if(opts.fromBoost&&G.wall)G.wall.ramContacts++;
   const dir=hitDir||[0,1],dl=Math.hypot(dir[0],dir[1])||1,dx=dir[0]/dl,dz=dir[1]/dl;
   const gy=groundH(o.x,o.z);
   const wanted=(opts&&opts.allLayers)?o.sections.filter(s=>!s.down)
@@ -8508,7 +8496,6 @@ function demolishWallSection(o,impactSpeed,hitDir,opts){
   G.fx.shake=Math.min(1,G.fx.shake+.5);G.car.jolt=Math.max(G.car.jolt,.6);
   if(o.sections.every(s=>s.down)){
     o.standing=false;
-    if(G.wall)G.wall.cleared=true; // M5-02: wallNoRam contract bookkeeping
     if(tickEls[o.idx])tickEls[o.idx].classList.add("clear");
     G.score.total+=CONFIG.wall.clearedBonus;
     spawnFloatLabel(o.x,gy+4.2,o.z,"WALL CLEARED +"+CONFIG.wall.clearedBonus,"#FFF6E6",30);
@@ -9100,10 +9087,7 @@ function collidePlayer(dt){
         c.vel[2]=nz*back+tz*vt*SC.recoilTangentKeep;
         if(bumpCd<=0){bumpCd=.3;AudioSys.thud();}
         G.fx.shake=Math.min(1,G.fx.shake+.3);G.car.jolt=Math.max(G.car.jolt,.55);
-        if(o.kind==="widewall"){
-          if(G.wall)G.wall.ramContacts++; // M5-02: a plain ram breaks wallNoRam
-          addStrain(CONFIG.wall.bounceStrain,Math.max(closing,3),nx,nz);
-        }
+        if(o.kind==="widewall")addStrain(CONFIG.wall.bounceStrain,Math.max(closing,3),nx,nz);
         if(o.kind==="drums")hintOnce("drums2","Explosions clear nearby obstacles. Stay back or take strain");
         if(o.kind==="widewall")hintOnce("widewall","Wide walls need a hit on every section");
         const gy=groundH(s.x,s.z);
@@ -9921,10 +9905,6 @@ function updateContractHUD(){
       const n=(G.branch&&G.branch.count)||0;
       label+=' <b>'+Math.min(2,n)+'/2</b>';
       if(n>=2)row.classList.add("met");
-    } else if(c.id==="wallNoRam"){
-      const w=G.wall||{ramContacts:0,cleared:false};
-      if(w.cleared&&w.ramContacts===0)row.classList.add("met");
-      else if(w.ramContacts>0)row.classList.add("fail");
     }
     txt.innerHTML=label;
   }

@@ -1,15 +1,15 @@
 {
   "schema": "rescue-express-v2-build/1",
   "app": {
-    "name": "app.12242cc387.js",
-    "bytes": 649520,
-    "gzipBytes": 167998
+    "name": "app.736ba1672d.js",
+    "bytes": 657913,
+    "gzipBytes": 170796
   },
   "single": {
     "file": "dist/rescue-express-v2.html",
-    "bytes": 8260508,
-    "gzipBytes": 2200426,
-    "sha256": "c49f833a8112911ff60c6ee92f70531219d650883019634d67c484dcbae5b914"
+    "bytes": 11099479,
+    "gzipBytes": 3135343,
+    "sha256": "02e88d3ab0c6eb32ab10528330efb1112331b85d41d19bfa217110f116b5ae38"
   },
   "v1": {
     "srcSha256": "8070bea4cb33f3d6c45a3486354d800574d4c30cbbd9e30e0324eacf79642557",
@@ -17,15 +17,15 @@
   },
   "files": [
     {
-      "path": "app.12242cc387.js",
-      "bytes": 649520,
-      "sha256": "12242cc387bbcb3c0462c0331b96cadeb8459a5901b3229108c81665e7a102d1",
+      "path": "app.736ba1672d.js",
+      "bytes": 657913,
+      "sha256": "736ba1672d31ba5c8cc1d52f36bb37953e2560605e7d892343203884d51a2c8c",
       "role": "app"
     },
     {
       "path": "assets-v2/heroes/manifest.json",
-      "bytes": 4283,
-      "sha256": "901f21b60f0afe290688c64f3eed8cc2155f7e49a7acaf02f7bb705d8f97f0b1",
+      "bytes": 4710,
+      "sha256": "51a249508a6ed207659e32505b7ca7ac8a568e4f80fa5e210e3cd9bd7ed739fe",
       "role": "asset"
     },
     {
@@ -44,6 +44,12 @@
       "path": "assets-v2/heroes/obstacle-drums.glb",
       "bytes": 287324,
       "sha256": "91f453bf6c574f6f861ece0a44c6475165a0d3f24a854a087821ff6ddef09361",
+      "role": "asset"
+    },
+    {
+      "path": "assets-v2/heroes/obstacle-play-drum.glb",
+      "bytes": 150256,
+      "sha256": "aa043bd312aa3153cf8ce7357b1e9c16476a29f2397a85c1e7d97e943ce70b1e",
       "role": "asset"
     },
     {
@@ -89,9 +95,21 @@
       "role": "asset"
     },
     {
+      "path": "assets-v2/rooms/toy-playroom-v2.glb",
+      "bytes": 1943564,
+      "sha256": "6e55d8aef5f98790f5679a0927c81dd41d19df22e9e0453ffd8dbc254917cf51",
+      "role": "asset"
+    },
+    {
       "path": "assets/rooms/thumbs/toy-bedroom-v2.webp",
       "bytes": 32032,
       "sha256": "5dab90ecdb4c121e2c5054eb470027bae457972f607794d55443d5306809de01",
+      "role": "asset"
+    },
+    {
+      "path": "assets/rooms/thumbs/toy-playroom-v2.webp",
+      "bytes": 22384,
+      "sha256": "b01be9578d94269f4e83a3b782888fd297fb8b3b583e8eca61f3b8e08b1b3bac",
       "role": "asset"
     },
     {
@@ -102,15 +120,15 @@
     },
     {
       "path": "index.html",
-      "bytes": 680305,
-      "sha256": "ffaec2b5ff645afaf3b34cca5eb9b72a6a17b6ac0fa0ee07f9baef6ff1f77feb",
+      "bytes": 686783,
+      "sha256": "6dfe782ff98346141ad1a9a3727f9f30171004b5cc8f107a306a6fa186982e70",
       "role": "page"
     }
   ],
   "totals": {
-    "bytes": 6525496,
-    "mb": 6.223,
-    "embedBytes": 5195671,
-    "assetCount": 13
+    "bytes": 8656998,
+    "mb": 8.256,
+    "embedBytes": 7312302,
+    "assetCount": 16
   }
 }

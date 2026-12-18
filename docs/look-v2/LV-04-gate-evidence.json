@@ -1,0 +1,1293 @@
+{
+  "slice": "LV-04",
+  "title": "ambient life: light dust + window shafts + curtains + plants + lamp flicker",
+  "date": "2026-12-14T04:48:57.661Z",
+  "baseCommit": "55530a1",
+  "target": "src-v2/index.html",
+  "renderer": "three.js r187 + EffectComposer",
+  "gates": {
+    "v1-frozen": {
+      "pass": true,
+      "detail": {
+        "src": "8070bea4cb33f3d6c45a3486354d800574d4c30cbbd9e30e0324eacf79642557",
+        "dist": "0f6a5e6989c69bc3c52ee57ccdc02e117f8646487780d1bb180f23341c6e3c20"
+      }
+    },
+    "performance": {
+      "pass": true,
+      "detail": {
+        "method": "synchronous render()+gl.finish(), 1280x720 DPR1, no vsync",
+        "frame": {
+          "n": 120,
+          "min": 3.3,
+          "p50": 4,
+          "p90": 4.5,
+          "p95": 4.6,
+          "p99": 4.9,
+          "max": 5,
+          "mean": 4.047
+        },
+        "draws": {
+          "n": 120,
+          "min": 630,
+          "p50": 630,
+          "p90": 630,
+          "p95": 630,
+          "p99": 630,
+          "max": 630,
+          "mean": 630,
+          "last": 630
+        },
+        "triangles": {
+          "n": 120,
+          "min": 253856,
+          "p50": 253856,
+          "p90": 253856,
+          "p95": 253856,
+          "p99": 253856,
+          "max": 253856,
+          "mean": 253856,
+          "last": 253856
+        },
+        "raf": {
+          "n": 118,
+          "min": 1.6,
+          "p50": 5.5,
+          "p90": 42.9,
+          "p95": 61.4,
+          "p99": 68.7,
+          "max": 81.9,
+          "mean": 11.465
+        },
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 1,
+          "consoleWarnings": [
+            "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+          ],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "drawRamp": {
+          "target": 300,
+          "measured": 630,
+          "pass": false,
+          "justified": true,
+          "nonRegressionLimit": 1100,
+          "justification": "LV-04 adds 9 life draws (1 dust, 1 four-shaft mesh, 2 curtains, 1 rod, 4 plant parts) plus ~9 shadow-map casters to the LV-03 total (612). The remaining ~575 draws are the v1 gameplay meshes; merging them is the LV-05 gate (plan: <=250). Non-regression vs LV-01 (<=1100) holds.",
+          "deltaVsLV03": 18
+        }
+      }
+    },
+    "particles": {
+      "pass": true,
+      "detail": {
+        "count": 480,
+        "byKind": {
+          "lamp": 200,
+          "moon": 280
+        },
+        "maxPointPx": 4,
+        "minPointPx": 1,
+        "outsideVolumeAllPoses": 0,
+        "overdraw": {
+          "meanOverCoveredPxMax": 1.022,
+          "p99OverCoveredPxMax": 2,
+          "screenAverageMax": 0.00271,
+          "limit": 2.5
+        },
+        "poses": [
+          {
+            "pose": "corner-SW",
+            "n": 480,
+            "maxPx": 3.62,
+            "minPx": 1.39,
+            "outside": 0,
+            "overdraw": {
+              "screenPixels": 921600,
+              "coveredPixels": 1549,
+              "coveredFraction": 0.00168,
+              "totalFragments": 1578,
+              "meanOverCoveredPx": 1.019,
+              "p99OverCoveredPx": 2,
+              "maxLocal": 2,
+              "screenAverage": 0.00171
+            },
+            "byKind": {
+              "lamp": 200,
+              "moon": 280
+            }
+          },
+          {
+            "pose": "corner-SE",
+            "n": 480,
+            "maxPx": 3.42,
+            "minPx": 1.07,
+            "outside": 0,
+            "overdraw": {
+              "screenPixels": 921600,
+              "coveredPixels": 1481,
+              "coveredFraction": 0.00161,
+              "totalFragments": 1500,
+              "meanOverCoveredPx": 1.013,
+              "p99OverCoveredPx": 2,
+              "maxLocal": 2,
+              "screenAverage": 0.00163
+            },
+            "byKind": {
+              "lamp": 200,
+              "moon": 280
+            }
+          },
+          {
+            "pose": "corner-NW",
+            "n": 480,
+            "maxPx": 4,
+            "minPx": 1.69,
+            "outside": 0,
+            "overdraw": {
+              "screenPixels": 921600,
+              "coveredPixels": 1875,
+              "coveredFraction": 0.00203,
+              "totalFragments": 1896,
+              "meanOverCoveredPx": 1.011,
+              "p99OverCoveredPx": 2,
+              "maxLocal": 2,
+              "screenAverage": 0.00206
+            },
+            "byKind": {
+              "lamp": 200,
+              "moon": 280
+            }
+          },
+          {
+            "pose": "corner-NE",
+            "n": 480,
+            "maxPx": 4,
+            "minPx": 1.28,
+            "outside": 0,
+            "overdraw": {
+              "screenPixels": 921600,
+              "coveredPixels": 1044,
+              "coveredFraction": 0.00113,
+              "totalFragments": 1046,
+              "meanOverCoveredPx": 1.002,
+              "p99OverCoveredPx": 1,
+              "maxLocal": 2,
+              "screenAverage": 0.00113
+            },
+            "byKind": {
+              "lamp": 200,
+              "moon": 280
+            }
+          },
+          {
+            "pose": "center",
+            "n": 480,
+            "maxPx": 3.03,
+            "minPx": 1,
+            "outside": 0,
+            "overdraw": {
+              "screenPixels": 921600,
+              "coveredPixels": 947,
+              "coveredFraction": 0.00103,
+              "totalFragments": 955,
+              "meanOverCoveredPx": 1.008,
+              "p99OverCoveredPx": 1,
+              "maxLocal": 2,
+              "screenAverage": 0.00104
+            },
+            "byKind": {
+              "lamp": 200,
+              "moon": 280
+            }
+          },
+          {
+            "pose": "hero",
+            "n": 480,
+            "maxPx": 2.57,
+            "minPx": 1,
+            "outside": 0,
+            "overdraw": {
+              "screenPixels": 921600,
+              "coveredPixels": 785,
+              "coveredFraction": 0.00085,
+              "totalFragments": 796,
+              "meanOverCoveredPx": 1.014,
+              "p99OverCoveredPx": 2,
+              "maxLocal": 2,
+              "screenAverage": 0.00086
+            },
+            "byKind": {
+              "lamp": 200,
+              "moon": 280
+            }
+          },
+          {
+            "pose": "side-window",
+            "n": 480,
+            "maxPx": 4,
+            "minPx": 1,
+            "outside": 0,
+            "overdraw": {
+              "screenPixels": 921600,
+              "coveredPixels": 2031,
+              "coveredFraction": 0.0022,
+              "totalFragments": 2076,
+              "meanOverCoveredPx": 1.022,
+              "p99OverCoveredPx": 2,
+              "maxLocal": 2,
+              "screenAverage": 0.00225
+            },
+            "byKind": {
+              "lamp": 200,
+              "moon": 280
+            }
+          },
+          {
+            "pose": "window-close",
+            "n": 480,
+            "maxPx": 4,
+            "minPx": 1.92,
+            "outside": 0,
+            "overdraw": {
+              "screenPixels": 921600,
+              "coveredPixels": 2440,
+              "coveredFraction": 0.00265,
+              "totalFragments": 2454,
+              "meanOverCoveredPx": 1.006,
+              "p99OverCoveredPx": 1,
+              "maxLocal": 2,
+              "screenAverage": 0.00266
+            },
+            "byKind": {
+              "lamp": 200,
+              "moon": 280
+            }
+          },
+          {
+            "pose": "lamp-close",
+            "n": 480,
+            "maxPx": 4,
+            "minPx": 2.3,
+            "outside": 0,
+            "overdraw": {
+              "screenPixels": 921600,
+              "coveredPixels": 2481,
+              "coveredFraction": 0.00269,
+              "totalFragments": 2498,
+              "meanOverCoveredPx": 1.007,
+              "p99OverCoveredPx": 1,
+              "maxLocal": 2,
+              "screenAverage": 0.00271
+            },
+            "byKind": {
+              "lamp": 200,
+              "moon": 280
+            }
+          }
+        ]
+      }
+    },
+    "shafts": {
+      "pass": true,
+      "detail": {
+        "count": 4,
+        "triangles": 224,
+        "panes": [
+          {
+            "pane": 0,
+            "rect": {
+              "x0": -1.544,
+              "x1": -0.97,
+              "y0": 1.026,
+              "y1": 1.43
+            },
+            "length": 0.989
+          },
+          {
+            "pane": 1,
+            "rect": {
+              "x0": -0.93,
+              "x1": -0.356,
+              "y0": 1.026,
+              "y1": 1.43
+            },
+            "length": 0.989
+          },
+          {
+            "pane": 2,
+            "rect": {
+              "x0": -1.544,
+              "x1": -0.97,
+              "y0": 1.47,
+              "y1": 1.814
+            },
+            "length": 2.366
+          },
+          {
+            "pane": 3,
+            "rect": {
+              "x0": -0.93,
+              "x1": -0.356,
+              "y0": 1.47,
+              "y1": 1.814
+            },
+            "length": 2.366
+          }
+        ],
+        "visibility": {
+          "roi": [
+            526,
+            203,
+            963,
+            645
+          ],
+          "pixels": 193154,
+          "changed": 41960,
+          "changedFrac": 0.21724,
+          "max": 0.29481,
+          "mean": 0.027,
+          "p95": 0.17821,
+          "p99": 0.24886,
+          "bands": {
+            "max": 4,
+            "median": 2,
+            "rows": 85
+          },
+          "softness": {
+            "maskPixels": 44347,
+            "peak": 0.29481,
+            "maxGradRatio": 0.2369,
+            "p99GradRatio": 0.0442,
+            "hardEdgeFrac": 0
+          },
+          "visible": true
+        },
+        "gate": {
+          "minCount": 3,
+          "maxCount": 5,
+          "minBands": 3,
+          "maxGradRatio": 0.35,
+          "maxHardEdgeFrac": 0.02
+        }
+      }
+    },
+    "curtains": {
+      "pass": true,
+      "detail": {
+        "panels": [
+          {
+            "panel": 0,
+            "peak": 0.0098,
+            "peakToPeak": 0.0196,
+            "min": -0.0098,
+            "max": 0.0098,
+            "period": {
+              "period": 4.965,
+              "lag": 298,
+              "score": 0.9748
+            }
+          },
+          {
+            "panel": 1,
+            "peak": 0.0098,
+            "peakToPeak": 0.0196,
+            "min": -0.0098,
+            "max": 0.0098,
+            "period": {
+              "period": 5.676,
+              "lag": 341,
+              "score": 0.95
+            }
+          }
+        ],
+        "pixelMotion": {
+          "roi": [
+            290,
+            131,
+            982,
+            484
+          ],
+          "pixels": 244276,
+          "changed": 6915,
+          "changedFrac": 0.02831,
+          "max": 0.26283,
+          "mean": 0.00204,
+          "p95": 0.00923,
+          "p99": 0.03805,
+          "visible": true
+        },
+        "clearance": {
+          "poses": 9,
+          "intersections": 0,
+          "detail": [
+            {
+              "pose": "corner-SW",
+              "objects": 6,
+              "intersections": 0,
+              "detail": [
+                {
+                  "object": "curtain-0",
+                  "intersections": [],
+                  "minGap": 0.325
+                },
+                {
+                  "object": "curtain-1",
+                  "intersections": [],
+                  "minGap": 0.4597
+                },
+                {
+                  "object": "plant-0-pot",
+                  "intersections": [],
+                  "minGap": 0.0601
+                },
+                {
+                  "object": "plant-0-leaves",
+                  "intersections": [],
+                  "minGap": 0.0569
+                },
+                {
+                  "object": "plant-1-pot",
+                  "intersections": [],
+                  "minGap": 0.2264
+                },
+                {
+                  "object": "plant-1-leaves",
+                  "intersections": [],
+                  "minGap": 0.2169
+                }
+              ]
+            },
+            {
+              "pose": "corner-SE",
+              "objects": 6,
+              "intersections": 0,
+              "detail": [
+                {
+                  "object": "curtain-0",
+                  "intersections": [],
+                  "minGap": 0.325
+                },
+                {
+                  "object": "curtain-1",
+                  "intersections": [],
+                  "minGap": 0.4597
+                },
+                {
+                  "object": "plant-0-pot",
+                  "intersections": [],
+                  "minGap": 0.0601
+                },
+                {
+                  "object": "plant-0-leaves",
+                  "intersections": [],
+                  "minGap": 0.0579
+                },
+                {
+                  "object": "plant-1-pot",
+                  "intersections": [],
+                  "minGap": 0.2264
+                },
+                {
+                  "object": "plant-1-leaves",
+                  "intersections": [],
+                  "minGap": 0.2171
+                }
+              ]
+            },
+            {
+              "pose": "corner-NW",
+              "objects": 6,
+              "intersections": 0,
+              "detail": [
+                {
+                  "object": "curtain-0",
+                  "intersections": [],
+                  "minGap": 0.325
+                },
+                {
+                  "object": "curtain-1",
+                  "intersections": [],
+                  "minGap": 0.4597
+                },
+                {
+                  "object": "plant-0-pot",
+                  "intersections": [],
+                  "minGap": 0.0601
+                },
+                {
+                  "object": "plant-0-leaves",
+                  "intersections": [],
+                  "minGap": 0.059
+                },
+                {
+                  "object": "plant-1-pot",
+                  "intersections": [],
+                  "minGap": 0.2264
+                },
+                {
+                  "object": "plant-1-leaves",
+                  "intersections": [],
+                  "minGap": 0.2174
+                }
+              ]
+            },
+            {
+              "pose": "corner-NE",
+              "objects": 6,
+              "intersections": 0,
+              "detail": [
+                {
+                  "object": "curtain-0",
+                  "intersections": [],
+                  "minGap": 0.325
+                },
+                {
+                  "object": "curtain-1",
+                  "intersections": [],
+                  "minGap": 0.4597
+                },
+                {
+                  "object": "plant-0-pot",
+                  "intersections": [],
+                  "minGap": 0.0601
+                },
+                {
+                  "object": "plant-0-leaves",
+                  "intersections": [],
+                  "minGap": 0.0591
+                },
+                {
+                  "object": "plant-1-pot",
+                  "intersections": [],
+                  "minGap": 0.2264
+                },
+                {
+                  "object": "plant-1-leaves",
+                  "intersections": [],
+                  "minGap": 0.2178
+                }
+              ]
+            },
+            {
+              "pose": "center",
+              "objects": 6,
+              "intersections": 0,
+              "detail": [
+                {
+                  "object": "curtain-0",
+                  "intersections": [],
+                  "minGap": 0.325
+                },
+                {
+                  "object": "curtain-1",
+                  "intersections": [],
+                  "minGap": 0.4597
+                },
+                {
+                  "object": "plant-0-pot",
+                  "intersections": [],
+                  "minGap": 0.0601
+                },
+                {
+                  "object": "plant-0-leaves",
+                  "intersections": [],
+                  "minGap": 0.0591
+                },
+                {
+                  "object": "plant-1-pot",
+                  "intersections": [],
+                  "minGap": 0.2264
+                },
+                {
+                  "object": "plant-1-leaves",
+                  "intersections": [],
+                  "minGap": 0.2182
+                }
+              ]
+            },
+            {
+              "pose": "hero",
+              "objects": 6,
+              "intersections": 0,
+              "detail": [
+                {
+                  "object": "curtain-0",
+                  "intersections": [],
+                  "minGap": 0.325
+                },
+                {
+                  "object": "curtain-1",
+                  "intersections": [],
+                  "minGap": 0.4597
+                },
+                {
+                  "object": "plant-0-pot",
+                  "intersections": [],
+                  "minGap": 0.0601
+                },
+                {
+                  "object": "plant-0-leaves",
+                  "intersections": [],
+                  "minGap": 0.0591
+                },
+                {
+                  "object": "plant-1-pot",
+                  "intersections": [],
+                  "minGap": 0.2264
+                },
+                {
+                  "object": "plant-1-leaves",
+                  "intersections": [],
+                  "minGap": 0.2187
+                }
+              ]
+            },
+            {
+              "pose": "side-window",
+              "objects": 6,
+              "intersections": 0,
+              "detail": [
+                {
+                  "object": "curtain-0",
+                  "intersections": [],
+                  "minGap": 0.325
+                },
+                {
+                  "object": "curtain-1",
+                  "intersections": [],
+                  "minGap": 0.4597
+                },
+                {
+                  "object": "plant-0-pot",
+                  "intersections": [],
+                  "minGap": 0.0601
+                },
+                {
+                  "object": "plant-0-leaves",
+                  "intersections": [],
+                  "minGap": 0.0592
+                },
+                {
+                  "object": "plant-1-pot",
+                  "intersections": [],
+                  "minGap": 0.2264
+                },
+                {
+                  "object": "plant-1-leaves",
+                  "intersections": [],
+                  "minGap": 0.2187
+                }
+              ]
+            },
+            {
+              "pose": "window-close",
+              "objects": 6,
+              "intersections": 0,
+              "detail": [
+                {
+                  "object": "curtain-0",
+                  "intersections": [],
+                  "minGap": 0.325
+                },
+                {
+                  "object": "curtain-1",
+                  "intersections": [],
+                  "minGap": 0.4597
+                },
+                {
+                  "object": "plant-0-pot",
+                  "intersections": [],
+                  "minGap": 0.0601
+                },
+                {
+                  "object": "plant-0-leaves",
+                  "intersections": [],
+                  "minGap": 0.0592
+                },
+                {
+                  "object": "plant-1-pot",
+                  "intersections": [],
+                  "minGap": 0.2264
+                },
+                {
+                  "object": "plant-1-leaves",
+                  "intersections": [],
+                  "minGap": 0.2187
+                }
+              ]
+            },
+            {
+              "pose": "lamp-close",
+              "objects": 6,
+              "intersections": 0,
+              "detail": [
+                {
+                  "object": "curtain-0",
+                  "intersections": [],
+                  "minGap": 0.325
+                },
+                {
+                  "object": "curtain-1",
+                  "intersections": [],
+                  "minGap": 0.4597
+                },
+                {
+                  "object": "plant-0-pot",
+                  "intersections": [],
+                  "minGap": 0.0601
+                },
+                {
+                  "object": "plant-0-leaves",
+                  "intersections": [],
+                  "minGap": 0.0592
+                },
+                {
+                  "object": "plant-1-pot",
+                  "intersections": [],
+                  "minGap": 0.2264
+                },
+                {
+                  "object": "plant-1-leaves",
+                  "intersections": [],
+                  "minGap": 0.2187
+                }
+              ]
+            }
+          ]
+        },
+        "gate": {
+          "peakToPeakMin": 0.01,
+          "peakToPeakMax": 0.02,
+          "periodMin": 4,
+          "periodMax": 6
+        }
+      }
+    },
+    "plants": {
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "placement": [
+          "desk_top",
+          "toy_chest_lid"
+        ],
+        "pixelDiff": {
+          "roi": [
+            167,
+            454,
+            654,
+            720
+          ],
+          "pixels": 129542,
+          "changed": 4723,
+          "changedFrac": 0.03646,
+          "max": 0.76945,
+          "mean": 0.01049,
+          "p95": 0.0028,
+          "p99": 0.36167,
+          "visible": true
+        },
+        "clearance": 0,
+        "sway": "leaf meshes rotate <=1.15 deg (0.020 rad z, 0.014 rad x), periods 6.4-8.9 s"
+      }
+    },
+    "flicker": {
+      "pass": true,
+      "detail": {
+        "mean": 3.9959,
+        "min": 3.9411,
+        "max": 4.0545,
+        "peakToPeakPct": 2.838,
+        "maxFrameStepPct": 0.0632,
+        "band8_12Pct": 0.000057,
+        "band8_12MaxF": 8.22,
+        "lowBandMaxPct": 0.9065,
+        "lowBandMaxF": 0.21,
+        "base": 4,
+        "designWorstPP": 3,
+        "implementation": "NightRig.update(): 1 + 0.015*(0.6 sin 0.21 Hz + 0.3 sin 0.57 Hz + 0.1 sin 1.13 Hz)",
+        "gate": {
+          "peakToPeakPctMax": 3,
+          "band8_12PctMax": 0.05,
+          "frameStepPctMax": 0.2
+        }
+      }
+    },
+    "postDelta": {
+      "pass": true,
+      "detail": {
+        "onP50": 4,
+        "offP50": 3.5,
+        "deltaP50": 0.5,
+        "onP95": 4.8,
+        "offP95": 4,
+        "deltaP95": 0.8,
+        "samples": {
+          "on": [
+            {
+              "n": 60,
+              "min": 3.4,
+              "p50": 4,
+              "p90": 4.5,
+              "p95": 4.8,
+              "p99": 5.2,
+              "max": 5.2,
+              "mean": 4.088
+            },
+            {
+              "n": 60,
+              "min": 3.5,
+              "p50": 4.2,
+              "p90": 4.8,
+              "p95": 5.1,
+              "p99": 5.3,
+              "max": 5.3,
+              "mean": 4.203
+            }
+          ],
+          "off": [
+            {
+              "n": 60,
+              "min": 3,
+              "p50": 3.5,
+              "p90": 3.9,
+              "p95": 4,
+              "p99": 4.2,
+              "max": 4.2,
+              "mean": 3.515
+            },
+            {
+              "n": 60,
+              "min": 3.2,
+              "p50": 3.5,
+              "p90": 4,
+              "p95": 4.1,
+              "p99": 4.2,
+              "max": 4.2,
+              "mean": 3.538
+            }
+          ]
+        },
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "lv03DeltaP50": 0.6,
+        "driftMs": -0.1
+      }
+    },
+    "parity": {
+      "pass": true,
+      "detail": [
+        {
+          "id": "events-count",
+          "pass": true,
+          "oracle": 9,
+          "candidate": 9,
+          "expected": 9
+        },
+        {
+          "id": "event-0",
+          "pass": true,
+          "kind": "roadblock",
+          "s": 55,
+          "mode": "ram",
+          "oracleClear": 1.033,
+          "candidateClear": 1.033,
+          "deltaClear": 0,
+          "oracleTrainS": 21.233,
+          "candidateTrainS": 21.233,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-1",
+          "pass": true,
+          "kind": "barrier",
+          "s": 80,
+          "mode": "swing",
+          "oracleClear": 3.45,
+          "candidateClear": 3.45,
+          "deltaClear": 0,
+          "oracleTrainS": 38.318,
+          "candidateTrainS": 38.318,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-2",
+          "pass": true,
+          "kind": "widewall",
+          "s": 105,
+          "mode": "swing",
+          "oracleClear": 7.583,
+          "candidateClear": 7.583,
+          "deltaClear": 0,
+          "oracleTrainS": 68.269,
+          "candidateTrainS": 68.269,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-3",
+          "pass": true,
+          "kind": "blockade",
+          "s": 130,
+          "mode": "swing",
+          "oracleClear": 11.35,
+          "candidateClear": 11.35,
+          "deltaClear": 0,
+          "oracleTrainS": 94.635,
+          "candidateTrainS": 94.635,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-4",
+          "pass": true,
+          "kind": "roadblock",
+          "s": 170,
+          "mode": "swing",
+          "oracleClear": 15.333,
+          "candidateClear": 15.333,
+          "deltaClear": 0,
+          "oracleTrainS": 125.305,
+          "candidateTrainS": 125.305,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-5",
+          "pass": true,
+          "kind": "roadblock",
+          "s": 176,
+          "mode": "swing",
+          "oracleClear": 16.35,
+          "candidateClear": 16.35,
+          "deltaClear": 0,
+          "oracleTrainS": 132.421,
+          "candidateTrainS": 132.421,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-6",
+          "pass": true,
+          "kind": "roadblock",
+          "s": 182,
+          "mode": "swing",
+          "oracleClear": 17.317,
+          "candidateClear": 17.317,
+          "deltaClear": 0,
+          "oracleTrainS": 139.188,
+          "candidateTrainS": 139.188,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-7",
+          "pass": true,
+          "kind": "drums",
+          "s": 188,
+          "mode": "swing",
+          "oracleClear": 18.217,
+          "candidateClear": 18.217,
+          "deltaClear": 0,
+          "oracleTrainS": 145.488,
+          "candidateTrainS": 145.488,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-8",
+          "pass": true,
+          "kind": "roadblock",
+          "s": 222,
+          "mode": "swing",
+          "oracleClear": 21.45,
+          "candidateClear": 21.45,
+          "deltaClear": 0,
+          "oracleTrainS": 168.121,
+          "candidateTrainS": 168.121,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "events-timing-max",
+          "pass": true,
+          "maxDeltaSec": 0,
+          "limit": 0.1,
+          "atEvent": -1
+        },
+        {
+          "id": "events-trainS-max",
+          "pass": true,
+          "maxDeltaUnits": 0,
+          "limit": 0.1
+        },
+        {
+          "id": "path-samples",
+          "pass": true,
+          "oracle": 128,
+          "candidate": 128,
+          "compared": 128
+        },
+        {
+          "id": "path-max-delta",
+          "pass": true,
+          "maxDeltaX": 0,
+          "maxDeltaZ": 0,
+          "limit": 0.05,
+          "atSample": -1
+        },
+        {
+          "id": "surges",
+          "pass": true,
+          "oracle": [
+            {
+              "zone": 0,
+              "t": 3.167
+            },
+            {
+              "zone": 1,
+              "t": 11.567
+            },
+            {
+              "zone": 2,
+              "t": 24.6
+            }
+          ],
+          "candidate": [
+            {
+              "zone": 0,
+              "t": 3.167
+            },
+            {
+              "zone": 1,
+              "t": 11.567
+            },
+            {
+              "zone": 2,
+              "t": 24.6
+            }
+          ],
+          "expected": 3
+        },
+        {
+          "id": "rescues",
+          "pass": true,
+          "oracle": 1,
+          "candidate": 1,
+          "total": 2
+        },
+        {
+          "id": "score",
+          "pass": true,
+          "oracle": 4620,
+          "candidate": 4620,
+          "deltaPct": 0,
+          "limitPct": 1
+        },
+        {
+          "id": "medal-contracts",
+          "pass": true,
+          "oracle": {
+            "medal": "silver",
+            "contractsMet": 1
+          },
+          "candidate": {
+            "medal": "silver",
+            "contractsMet": 1
+          }
+        },
+        {
+          "id": "hull",
+          "pass": true,
+          "candidateMin": 3.937,
+          "oracle": {
+            "minBall": 6.2,
+            "minDrawn": 3.937,
+            "minClear": 0.05,
+            "samples": 1924,
+            "cinematic": {
+              "minBall": 1000000000,
+              "minDrawn": 1000000000,
+              "minDebris": 1000000000,
+              "reflects": 0
+            }
+          },
+          "limit": 3.34
+        },
+        {
+          "id": "clean-run",
+          "pass": true,
+          "nan": [],
+          "abort": null
+        },
+        {
+          "id": "no-errors",
+          "pass": true,
+          "errors": {
+            "consoleErrors": [],
+            "consoleWarningsCount": 0,
+            "consoleWarnings": [],
+            "webglWarnings": [],
+            "pageErrors": [],
+            "totalErrors": 0
+          }
+        },
+        {
+          "id": "run-complete",
+          "pass": true,
+          "remaining": 0,
+          "screen": "RESULTS",
+          "results": {
+            "score": 4620,
+            "medal": "silver",
+            "contractsMet": 1,
+            "rescues": 1,
+            "rescueTotal": 2
+          }
+        }
+      ]
+    },
+    "capturesBoard": {
+      "pass": true,
+      "detail": {
+        "bank": [
+          "corner-SW",
+          "corner-SE",
+          "corner-NW",
+          "corner-NE",
+          "center"
+        ],
+        "shots": [
+          "corner-SW",
+          "corner-SE",
+          "corner-NW",
+          "corner-NE",
+          "center",
+          "hero",
+          "side-window",
+          "window-close",
+          "lamp-close"
+        ],
+        "board": "shots/look-v2/LV-04/BOARD-lv04.png",
+        "metrics": "shots/look-v2/LV-04/metrics.json",
+        "imageGates": {
+          "raysVisible": true,
+          "raysBandCount": true,
+          "raysSoft": true,
+          "dustVisible": true,
+          "dustMoonVisible": true,
+          "dustLeak": true,
+          "curtainMotion": true,
+          "plantsVisible": true
+        }
+      }
+    },
+    "payload": {
+      "pass": true,
+      "detail": {
+        "transferMB": 2.76,
+        "decodedMB": 4.92
+      }
+    },
+    "errors": {
+      "pass": true,
+      "detail": {
+        "captures": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "perf": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 1,
+          "consoleWarnings": [
+            "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+          ],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "postDelta": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "totalErrors": 0
+      }
+    }
+  },
+  "payload": {
+    "transferMB": 2.76,
+    "decodedMB": 4.92
+  },
+  "series": {
+    "curtain": [
+      {
+        "panel": 0,
+        "peak": 0.0098,
+        "peakToPeak": 0.0196,
+        "min": -0.0098,
+        "max": 0.0098,
+        "period": {
+          "period": 4.965,
+          "lag": 298,
+          "score": 0.9748
+        }
+      },
+      {
+        "panel": 1,
+        "peak": 0.0098,
+        "peakToPeak": 0.0196,
+        "min": -0.0098,
+        "max": 0.0098,
+        "period": {
+          "period": 5.676,
+          "lag": 341,
+          "score": 0.95
+        }
+      }
+    ],
+    "lamp": {
+      "mean": 3.9959,
+      "min": 3.9411,
+      "max": 4.0545,
+      "peakToPeakPct": 2.838,
+      "maxFrameStepPct": 0.0632,
+      "band8_12Pct": 0.000057,
+      "band8_12MaxF": 8.22,
+      "lowBandMaxPct": 0.9065,
+      "lowBandMaxF": 0.21,
+      "base": 4,
+      "designWorstPP": 3
+    }
+  },
+  "pass": true,
+  "summary": {
+    "v1-frozen": true,
+    "performance": true,
+    "particles": true,
+    "shafts": true,
+    "curtains": true,
+    "plants": true,
+    "flicker": true,
+    "postDelta": true,
+    "parity": true,
+    "capturesBoard": true,
+    "payload": true,
+    "errors": true
+  },
+  "ownerApproval": {
+    "required": true,
+    "status": "pending",
+    "board": "shots/look-v2/LV-04/BOARD-lv04.png",
+    "note": "Measured gates pass; the owner signs the ambient-life look on the board."
+  }
+}

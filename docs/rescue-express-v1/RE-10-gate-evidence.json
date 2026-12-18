@@ -1,0 +1,204 @@
+{
+  "slice": "RE-10",
+  "date": "2026-12-11T17:07:17.906Z",
+  "baseCommit": "237365d",
+  "url": "http://127.0.0.1:8735/src/index.html",
+  "pass": {
+    "1. zero strings on screen during ending": true,
+    "2. one L1 profile seed + ending silhouette, never front/named": true,
+    "3. relocation 11/11, exact restore, 0 floating": true,
+    "4. declared/measured duration + music without cuts": true
+  },
+  "allPass": true,
+  "gates": {
+    "text": {
+      "domStrings": 0,
+      "domTextSamples": [],
+      "canvasTextCallsMax": 0,
+      "fillStrokeMax": 0,
+      "endingUIInnerText": "\n    \n  ",
+      "forbiddenWordsInDom": false
+    },
+    "silhouette": {
+      "seed": {
+        "pose": {
+          "room": "bedroom",
+          "glb": true,
+          "pos": [
+            23,
+            9.5,
+            6
+          ],
+          "look": [
+            23,
+            8.7,
+            26
+          ],
+          "fov": 50,
+          "uniqueColors": 203,
+          "outlineCount": 270,
+          "outlinePx": 2.5
+        },
+        "screen": [
+          640.0000190658607,
+          352.28902211061444,
+          2.979040715010254e-8,
+          0.02141938302607096
+        ],
+        "sample": {
+          "dark": 3548,
+          "total": 3721,
+          "ratio": 0.954,
+          "rect": [
+            610,
+            338,
+            61,
+            61
+          ]
+        },
+        "seed": {
+          "count": 1,
+          "room": "toy-bedroom",
+          "pos": [
+            23,
+            7.6,
+            26
+          ],
+          "frontWorld": [
+            1,
+            0,
+            0
+          ],
+          "visibleInL1": true,
+          "note": "front face +X toward the east wall; the L1 route sees side/back only"
+        },
+        "nodeCount": 1,
+        "frontDot": 0
+      },
+      "seedSample": {
+        "dark": 3548,
+        "total": 3721,
+        "ratio": 0.954,
+        "rect": [
+          610,
+          338,
+          61,
+          61
+        ]
+      },
+      "seedOk": true,
+      "parcel": {
+        "anchored": "loco-cab-roof",
+        "frontWorldHint": [
+          0,
+          -1,
+          0
+        ],
+        "frontSeen": false,
+        "visible": true,
+        "frontDot": -0.282,
+        "frames": 1088,
+        "visibleFrames": 868,
+        "frontFrames": 0,
+        "maxFrontDot": -0.001,
+        "center": [
+          -56.49,
+          4.89,
+          76
+        ],
+        "screen": [
+          654.7,
+          332.6
+        ],
+        "minEye": 12.35
+      },
+      "parcelSamples": 137,
+      "maxFrontDot": -0.089,
+      "visibleFrames": 868,
+      "frontFrames": 0,
+      "parcelPixels": {
+        "dark": 2774,
+        "total": 3249,
+        "ratio": 0.854,
+        "rect": [
+          618,
+          397,
+          57,
+          57
+        ]
+      },
+      "parcelOk": true
+    },
+    "relocation": {
+      "candidates": 11,
+      "moved": 11,
+      "floating": 0,
+      "restored": 11,
+      "restoreExact": true,
+      "restoreMaxDelta": 0,
+      "detail": {
+        "candidates": 11,
+        "moved": 11,
+        "floating": 0,
+        "restored": 11,
+        "restoreExact": true,
+        "restoreMaxDelta": 0
+      }
+    },
+    "duration": {
+      "declaredSec": 18,
+      "startedWall": 3013,
+      "measuredSceneSec": 18.249,
+      "measuredWallSec": 18.331,
+      "durOk": true
+    },
+    "music": {
+      "states": 137,
+      "endingStates": 137,
+      "logs": [
+        {
+          "phase": "ending",
+          "state": "menu"
+        },
+        {
+          "phase": "ending",
+          "state": "ending"
+        }
+      ],
+      "file": "shots/re10-audio/re10-ending-music.wav",
+      "analysis": {
+        "durationSec": 18,
+        "peak": 0.0937,
+        "rms": 0.0166,
+        "windows": 360,
+        "minDbAfterStart": -50.5,
+        "maxDropDb": 2.32,
+        "maxSilentGapSec": 0
+      },
+      "musicOk": true,
+      "audioOk": true
+    },
+    "credits": {
+      "page1": "RESCUE EXPRESS\nTHE NIGHT THE TOYS TOOK THE TRACK\nA toy-train rescue through the house.\nFor everyone who waits up for the last one home.",
+      "page2": {
+        "screen": "CREDITS",
+        "page": 1,
+        "btn": "Title page",
+        "text": "THE HOUSE REMEMBERS\nThe Rescue Express · one impatient train\nThe bulldozer · a spring with a driver\nThe toys · awake, at last\nBuilt by hand, with a hand-rolled WebGL2 engine.\nThank you for clearing the line."
+      },
+      "separatePages": true,
+      "screenshots": [
+        "shots/re10-credits.png",
+        "shots/re10-credits-2.png"
+      ]
+    },
+    "screenshots": [
+      "shots/re10-seed-profile.png",
+      "shots/re10-ending-wrecked.png",
+      "shots/re10-ending-silhouette.png",
+      "shots/re10-credits.png",
+      "shots/re10-credits-2.png"
+    ],
+    "errors": []
+  }
+}

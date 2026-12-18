@@ -1,0 +1,225 @@
+{
+  "target": {
+    "url": "http://127.0.0.1:59709/src-v2/index.html",
+    "frames": 240,
+    "path": "src-v2/index.html"
+  },
+  "environment": {
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "vendor": "Google Inc. (Apple)",
+    "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+    "platform": "MacIntel",
+    "devicePixelRatio": 1,
+    "screen": "INTRO",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1
+    },
+    "flags": [
+      "--use-angle=metal",
+      "--enable-gpu",
+      "--ignore-gpu-blocklist",
+      "--disable-frame-rate-limit",
+      "--disable-gpu-vsync",
+      "--enable-precise-memory-info"
+    ]
+  },
+  "loadMs": 878,
+  "title": {
+    "renderCostMs": {
+      "n": 120,
+      "min": 2.3,
+      "p50": 2.9,
+      "p90": 3.9,
+      "p95": 4.3,
+      "p99": 5.4,
+      "max": 6.7,
+      "mean": 3.121
+    },
+    "rafDeltaMs": {
+      "n": 118,
+      "min": 0.7,
+      "p50": 15.3,
+      "p90": 37.6,
+      "p95": 44.8,
+      "p99": 53.3,
+      "max": 68.9,
+      "mean": 19.619
+    },
+    "rafOnePercentLow": 61.1,
+    "draws": {
+      "n": 120,
+      "min": 377,
+      "p50": 377,
+      "p90": 377,
+      "p95": 377,
+      "p99": 377,
+      "max": 377,
+      "mean": 377,
+      "last": 377
+    },
+    "triangles": {
+      "n": 120,
+      "min": 40318,
+      "p50": 40318,
+      "p90": 40318,
+      "p95": 40318,
+      "p99": 40318,
+      "max": 40318,
+      "mean": 40318,
+      "last": 40318
+    },
+    "state": "MAIN_MENU"
+  },
+  "gameplay": {
+    "renderCostMs": {
+      "n": 240,
+      "min": 2.3,
+      "p50": 2.8,
+      "p90": 3.5,
+      "p95": 3.7,
+      "p99": 4.3,
+      "max": 4.8,
+      "mean": 2.925
+    },
+    "rafDeltaMs": {
+      "n": 118,
+      "min": 2.6,
+      "p50": 4.7,
+      "p90": 16.2,
+      "p95": 109.8,
+      "p99": 164.8,
+      "max": 281,
+      "mean": 16.842
+    },
+    "rafOnePercentLow": 222.9,
+    "draws": {
+      "n": 240,
+      "min": 378,
+      "p50": 378,
+      "p90": 378,
+      "p95": 378,
+      "p99": 378,
+      "max": 378,
+      "mean": 378,
+      "last": 378
+    },
+    "triangles": {
+      "n": 240,
+      "min": 40480,
+      "p50": 40480,
+      "p90": 40480,
+      "p95": 40480,
+      "p99": 40480,
+      "max": 40480,
+      "mean": 40480,
+      "last": 40480
+    },
+    "state": "PLAYING",
+    "room": {
+      "nodesTotal": 131,
+      "meshNodes": 122,
+      "triangles": 12456,
+      "materials": 11,
+      "ready": true
+    }
+  },
+  "qaReadback": {
+    "method": "render + 1x1 readPixels + gl.finish",
+    "ms": {
+      "n": 40,
+      "min": 5,
+      "p50": 8.1,
+      "p90": 12.6,
+      "p95": 12.9,
+      "p99": 40.7,
+      "max": 40.7,
+      "mean": 9.307
+    }
+  },
+  "payload": {
+    "navigation": {
+      "transferSize": 201820,
+      "encodedBodySize": 201520,
+      "decodedBodySize": 656304
+    },
+    "resources": [
+      {
+        "name": "boot.js",
+        "url": "http://127.0.0.1:59709/src-v2/three/boot.js",
+        "transferSize": 1160,
+        "encodedBodySize": 860,
+        "decodedBodySize": 860,
+        "durationMs": 4.6
+      },
+      {
+        "name": "view.js",
+        "url": "http://127.0.0.1:59709/src-v2/three/view.js",
+        "transferSize": 5939,
+        "encodedBodySize": 5639,
+        "decodedBodySize": 17516,
+        "durationMs": 2.1
+      },
+      {
+        "name": "three.module.js",
+        "url": "http://127.0.0.1:59709/assets-v2/vendor/three.module.js",
+        "transferSize": 129693,
+        "encodedBodySize": 129393,
+        "decodedBodySize": 658900,
+        "durationMs": 31.4
+      },
+      {
+        "name": "three.core.js",
+        "url": "http://127.0.0.1:59709/assets-v2/vendor/three.core.js",
+        "transferSize": 290319,
+        "encodedBodySize": 290019,
+        "decodedBodySize": 1474799,
+        "durationMs": 47.3
+      },
+      {
+        "name": "toy-bedroom.glb",
+        "url": "http://127.0.0.1:59709/assets/rooms/toy-bedroom.glb",
+        "transferSize": 862096,
+        "encodedBodySize": 861796,
+        "decodedBodySize": 861796,
+        "durationMs": 2.4
+      }
+    ],
+    "total": {
+      "transferSize": 1491027,
+      "encodedBodySize": 1489227,
+      "decodedBodySize": 3670175
+    }
+  },
+  "memory": {
+    "jsHeap": {
+      "usedJSHeapSize": 71174149,
+      "totalJSHeapSize": 114108129,
+      "jsHeapSizeLimit": 4395630592
+    },
+    "renderer": {
+      "geometries": 306,
+      "textures": 3,
+      "programs": 5
+    },
+    "devicePixelRatio": 1,
+    "canvas": {
+      "width": 1280,
+      "height": 720,
+      "cssWidth": 1280,
+      "cssHeight": 720
+    }
+  },
+  "errors": {
+    "consoleErrors": [],
+    "consoleWarningsCount": 1,
+    "consoleWarnings": [
+      "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    ],
+    "webglWarnings": [],
+    "pageErrors": [],
+    "totalErrors": 0
+  }
+}

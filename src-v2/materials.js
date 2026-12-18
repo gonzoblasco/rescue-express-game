@@ -12,8 +12,7 @@ import * as THREE from '../assets-v2/vendor/three.module.js';
 export const HERO_FAMILIES = new Set(['wood_floor', 'plaster', 'fabric_sheet', 'fabric_blanket', 'carpet']);
 export const FAMILY_SIZE = (family) => (HERO_FAMILIES.has(family) ? 1024 : 512);
 
-const PHYSICAL = new Set(['fabric_sheet', 'fabric_blanket', 'plush', 'plastic', 'metal_paint',
-  'ceramic', 'stone']);
+const PHYSICAL = new Set(['fabric_sheet', 'fabric_blanket', 'plush', 'plastic', 'metal_paint']);
 const _texCache = new Map();
 
 export function texturesReady() { return Promise.resolve(); }
@@ -27,7 +26,7 @@ export function familyOf(matName) {
   if (raw === 'rubber') return 'door';
   for (const f of ['wood_floor', 'wood_furniture', 'fabric_sheet', 'fabric_blanket',
     'metal_paint', 'metal_raw', 'plaster', 'carpet', 'plush', 'plastic', 'rubber',
-    'ceramic', 'stone', 'steel', 'paper', 'door', 'emissive']) {
+    'door', 'emissive']) {
     if (raw === f || raw.startsWith(f)) return f;
   }
   return raw;
@@ -197,54 +196,6 @@ function drawFlat(g, S, base, noise) {
   }
 }
 
-/* M5-02 kitchen families. Ceramic is a glaze: low-contrast mottling plus a
- * few mineral speckles (a tiled floor reads through geometry, not the map).
- * Stone is a honed counter with fine two-tone aggregate. Steel is brushed. */
-function drawCeramic(g, S) {
-  const r = rng(47);
-  g.fillStyle = '#f2ede2';
-  g.fillRect(0, 0, S, S);
-  for (let i = 0; i < 90; i++) {
-    const x = r() * S, y = r() * S, rad = S * (0.04 + r() * 0.14);
-    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
-    const warm = r() < 0.5;
-    gr.addColorStop(0, `rgba(${warm ? '168,150,124' : '150,156,160'},${(0.03 + r() * 0.04).toFixed(3)})`);
-    gr.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = gr;
-    g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
-  }
-  for (let i = 0; i < 320; i++) {
-    g.fillStyle = `rgba(${r() < 0.6 ? '96,88,76' : '255,252,246'},${(0.02 + r() * 0.05).toFixed(3)})`;
-    g.fillRect(r() * S, r() * S, 0.8, 0.8);
-  }
-}
-
-function drawStone(g, S) {
-  const r = rng(53);
-  g.fillStyle = '#e7e3dc';
-  g.fillRect(0, 0, S, S);
-  for (let i = 0; i < 2600; i++) {
-    const x = r() * S, y = r() * S, rad = 0.5 + r() * 2.2;
-    const v = r();
-    g.fillStyle = v < 0.55 ? `rgba(70,66,58,${(0.05 + r() * 0.12).toFixed(3)})`
-      : v < 0.85 ? `rgba(130,124,112,${(0.05 + r() * 0.10).toFixed(3)})`
-        : `rgba(255,255,252,${(0.04 + r() * 0.08).toFixed(3)})`;
-    g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
-  }
-}
-
-function drawSteel(g, S) {
-  const r = rng(59);
-  g.fillStyle = '#e9ebee';
-  g.fillRect(0, 0, S, S);
-  for (let i = 0; i < 900; i++) {
-    const y = r() * S, x = r() * S, l = S * (0.05 + r() * 0.4);
-    g.strokeStyle = `rgba(${r() < 0.5 ? '255,255,255' : '90,96,104'},${(0.015 + r() * 0.035).toFixed(3)})`;
-    g.lineWidth = 0.6 + r() * 1.0;
-    g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y); g.stroke();
-  }
-}
-
 function textureFor(family, size) {
   const key = family + ':' + size;
   if (_texCache.has(key)) return _texCache.get(key);
@@ -280,15 +231,6 @@ function textureFor(family, size) {
         rows: 4, base: '#f0e7da', seam: 'rgba(50,32,18,0.14)', seed: 19,
       }));
       break;
-    case 'ceramic':
-      t = canvasTexture(size, drawCeramic);
-      break;
-    case 'stone':
-      t = canvasTexture(size, drawStone);
-      break;
-    case 'steel':
-      t = canvasTexture(size, drawSteel);
-      break;
     default:
       t = canvasTexture(size, (g, S) => drawFlat(g, S, family === 'metal_raw' ? '#e8e6e2' : '#f6f2ea', 800));
   }
@@ -301,7 +243,6 @@ function textureFor(family, size) {
 export function materialFromGLTF(matName, factor, emissiveFactor, opts = {}) {
   const family = familyOf(matName) || 'plastic';
   const size = FAMILY_SIZE(family);
-  const isFloorTile = family === 'ceramic' && /__floor$/.test(matName);
   if (family === 'emissive') {
     return new THREE.MeshStandardMaterial({
       name: matName,
@@ -317,25 +258,14 @@ export function materialFromGLTF(matName, factor, emissiveFactor, opts = {}) {
   // The authored baseColorFactors are daylight albedos; a night room needs
   // a darker substrate so the lamp pool carries the contrast instead of a
   // uniformly bright floor/wall wash.
-  const NIGHT_DARKEN = { wood_floor: 0.40, plaster: 0.50, fabric_sheet: 0.78, fabric_blanket: 0.8,
-    carpet: 0.7, wood_furniture: 0.72, door: 0.6,
-    // M5-02: the kitchen's ceramic/stone/steel authored factors are daylight
-    // colours too; the glaze still reads because its roughness is low.
-    // The floor tile is darker than the splashback: it carries the room's
-    // base level, and the 0.10-0.25 band is a floor band, not a pool band.
-    ceramic: 0.62, stone: 0.85, steel: 0.90, paper: 0.80 };
-  if (isFloorTile) NIGHT_DARKEN.ceramic = 0.42;
+  const NIGHT_DARKEN = { wood_floor: 0.40, plaster: 0.50, fabric_sheet: 0.78, fabric_blanket: 0.8, carpet: 0.7, wood_furniture: 0.72, door: 0.6 };
   const k = NIGHT_DARKEN[family] || 1.0;
   const common = {
     name: matName,
     map: textureFor(family, size),
     color: new THREE.Color(factor[0] * k, factor[1] * k, factor[2] * k),
-    // M5-02: a glazed floor tile is not a mirror. At 0.18 the moon's specular
-    // lobe smeared into a white glare band at the wall base; 0.34 keeps the
-    // glaze reading without the blowout.
-    roughness: isFloorTile ? 0.34 : roughnessOf(family),
-    metalness: family === 'metal_raw' ? 0.85 : family === 'steel' ? 1.0
-      : (family === 'metal_paint' ? 0.2 : 0),
+    roughness: roughnessOf(family),
+    metalness: family === 'metal_raw' ? 0.85 : (family === 'metal_paint' ? 0.2 : 0),
     // LV-05c: walls carry baked AO / height gradient in a COLOR attribute;
     // it multiplies the albedo and is what stops a 4 m wall reading flat.
     vertexColors: !!opts.vertexColors,
@@ -352,10 +282,6 @@ export function materialFromGLTF(matName, factor, emissiveFactor, opts = {}) {
     if (family === 'plastic' || family === 'metal_paint') {
       mat.clearcoat = family === 'metal_paint' ? 0.45 : 0.3;
       mat.clearcoatRoughness = 0.22;
-    }
-    if (family === 'ceramic') {
-      mat.clearcoat = isFloorTile ? 0.22 : 0.65;
-      mat.clearcoatRoughness = isFloorTile ? 0.3 : 0.14;
     }
   } else {
     mat = new THREE.MeshStandardMaterial(common);
@@ -382,10 +308,6 @@ function roughnessOf(family) {
     case 'metal_paint': return 0.4;
     case 'metal_raw': return 0.42;
     case 'door': return 0.72;
-    case 'ceramic': return 0.18;
-    case 'stone': return 0.36;
-    case 'steel': return 0.26;
-    case 'paper': return 0.82;
     default: return 0.75;
   }
 }

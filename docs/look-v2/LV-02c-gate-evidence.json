@@ -1,0 +1,2844 @@
+{
+  "slice": "LV-02c",
+  "title": "room orientation fix (no Z mirror) + corridor gate + height audit",
+  "date": "2026-12-14T04:04:07.806Z",
+  "baseCommit": "1133cc8",
+  "target": "src-v2/index.html",
+  "gates": {
+    "v1-frozen": {
+      "pass": true,
+      "detail": {
+        "src": "8070bea4cb33f3d6c45a3486354d800574d4c30cbbd9e30e0324eacf79642557",
+        "dist": "0f6a5e6989c69bc3c52ee57ccdc02e117f8646487780d1bb180f23341c6e3c20"
+      }
+    },
+    "performance": {
+      "pass": true,
+      "detail": {
+        "method": "synchronous render()+gl.finish(), 1280x720 DPR1, no vsync",
+        "frame": {
+          "n": 60,
+          "min": 3.9,
+          "p50": 4.7,
+          "p90": 5.5,
+          "p95": 6.3,
+          "p99": 7.5,
+          "max": 7.5,
+          "mean": 4.777
+        },
+        "draws": {
+          "n": 60,
+          "min": 602,
+          "p50": 602,
+          "p90": 602,
+          "p95": 602,
+          "p99": 602,
+          "max": 602,
+          "mean": 602,
+          "last": 602
+        },
+        "triangles": {
+          "n": 60,
+          "min": 242070,
+          "p50": 242070,
+          "p90": 242070,
+          "p95": 242070,
+          "p99": 242070,
+          "max": 242070,
+          "mean": 242070,
+          "last": 242070
+        },
+        "raf": {
+          "n": 118,
+          "min": 1.7,
+          "p50": 7.5,
+          "p90": 15.7,
+          "p95": 95.9,
+          "p99": 131,
+          "max": 132.2,
+          "mean": 14.854
+        },
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 1,
+          "consoleWarnings": [
+            "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+          ],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        }
+      }
+    },
+    "payload": {
+      "pass": true,
+      "detail": {
+        "transferMB": 2.73,
+        "decodedMB": 4.83,
+        "resources": [
+          {
+            "name": "boot.js",
+            "transfer": 1256
+          },
+          {
+            "name": "view.js",
+            "transfer": 6223
+          },
+          {
+            "name": "room.js",
+            "transfer": 5405
+          },
+          {
+            "name": "three.module.js",
+            "transfer": 129693
+          },
+          {
+            "name": "materials.js",
+            "transfer": 5374
+          },
+          {
+            "name": "three.core.js",
+            "transfer": 290319
+          },
+          {
+            "name": "toy-bedroom.glb",
+            "transfer": 862096
+          },
+          {
+            "name": "toy-bedroom-v2.glb",
+            "transfer": 1359920
+          }
+        ]
+      }
+    },
+    "parity": {
+      "pass": true,
+      "detail": [
+        {
+          "id": "events-count",
+          "pass": true,
+          "oracle": 9,
+          "candidate": 9,
+          "expected": 9
+        },
+        {
+          "id": "event-0",
+          "pass": true,
+          "kind": "roadblock",
+          "s": 55,
+          "mode": "ram",
+          "oracleClear": 1.033,
+          "candidateClear": 1.033,
+          "deltaClear": 0,
+          "oracleTrainS": 21.233,
+          "candidateTrainS": 21.233,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-1",
+          "pass": true,
+          "kind": "barrier",
+          "s": 80,
+          "mode": "swing",
+          "oracleClear": 3.45,
+          "candidateClear": 3.45,
+          "deltaClear": 0,
+          "oracleTrainS": 38.318,
+          "candidateTrainS": 38.318,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-2",
+          "pass": true,
+          "kind": "widewall",
+          "s": 105,
+          "mode": "swing",
+          "oracleClear": 7.583,
+          "candidateClear": 7.583,
+          "deltaClear": 0,
+          "oracleTrainS": 68.269,
+          "candidateTrainS": 68.269,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-3",
+          "pass": true,
+          "kind": "blockade",
+          "s": 130,
+          "mode": "swing",
+          "oracleClear": 11.35,
+          "candidateClear": 11.35,
+          "deltaClear": 0,
+          "oracleTrainS": 94.635,
+          "candidateTrainS": 94.635,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-4",
+          "pass": true,
+          "kind": "roadblock",
+          "s": 170,
+          "mode": "swing",
+          "oracleClear": 15.333,
+          "candidateClear": 15.333,
+          "deltaClear": 0,
+          "oracleTrainS": 125.305,
+          "candidateTrainS": 125.305,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-5",
+          "pass": true,
+          "kind": "roadblock",
+          "s": 176,
+          "mode": "swing",
+          "oracleClear": 16.35,
+          "candidateClear": 16.35,
+          "deltaClear": 0,
+          "oracleTrainS": 132.421,
+          "candidateTrainS": 132.421,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-6",
+          "pass": true,
+          "kind": "roadblock",
+          "s": 182,
+          "mode": "swing",
+          "oracleClear": 17.317,
+          "candidateClear": 17.317,
+          "deltaClear": 0,
+          "oracleTrainS": 139.188,
+          "candidateTrainS": 139.188,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-7",
+          "pass": true,
+          "kind": "drums",
+          "s": 188,
+          "mode": "swing",
+          "oracleClear": 18.217,
+          "candidateClear": 18.217,
+          "deltaClear": 0,
+          "oracleTrainS": 145.488,
+          "candidateTrainS": 145.488,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "event-8",
+          "pass": true,
+          "kind": "roadblock",
+          "s": 222,
+          "mode": "swing",
+          "oracleClear": 21.45,
+          "candidateClear": 21.45,
+          "deltaClear": 0,
+          "oracleTrainS": 168.121,
+          "candidateTrainS": 168.121,
+          "deltaTrainS": 0
+        },
+        {
+          "id": "events-timing-max",
+          "pass": true,
+          "maxDeltaSec": 0,
+          "limit": 0.1,
+          "atEvent": -1
+        },
+        {
+          "id": "events-trainS-max",
+          "pass": true,
+          "maxDeltaUnits": 0,
+          "limit": 0.1
+        },
+        {
+          "id": "path-samples",
+          "pass": true,
+          "oracle": 128,
+          "candidate": 128,
+          "compared": 128
+        },
+        {
+          "id": "path-max-delta",
+          "pass": true,
+          "maxDeltaX": 0,
+          "maxDeltaZ": 0,
+          "limit": 0.05,
+          "atSample": -1
+        },
+        {
+          "id": "surges",
+          "pass": true,
+          "oracle": [
+            {
+              "zone": 0,
+              "t": 3.167
+            },
+            {
+              "zone": 1,
+              "t": 11.567
+            },
+            {
+              "zone": 2,
+              "t": 24.6
+            }
+          ],
+          "candidate": [
+            {
+              "zone": 0,
+              "t": 3.167
+            },
+            {
+              "zone": 1,
+              "t": 11.567
+            },
+            {
+              "zone": 2,
+              "t": 24.6
+            }
+          ],
+          "expected": 3
+        },
+        {
+          "id": "rescues",
+          "pass": true,
+          "oracle": 1,
+          "candidate": 1,
+          "total": 2
+        },
+        {
+          "id": "score",
+          "pass": true,
+          "oracle": 4620,
+          "candidate": 4620,
+          "deltaPct": 0,
+          "limitPct": 1
+        },
+        {
+          "id": "medal-contracts",
+          "pass": true,
+          "oracle": {
+            "medal": "silver",
+            "contractsMet": 1
+          },
+          "candidate": {
+            "medal": "silver",
+            "contractsMet": 1
+          }
+        },
+        {
+          "id": "hull",
+          "pass": true,
+          "candidateMin": 3.937,
+          "oracle": {
+            "minBall": 6.2,
+            "minDrawn": 3.937,
+            "minClear": 0.05,
+            "samples": 1924,
+            "cinematic": {
+              "minBall": 1000000000,
+              "minDrawn": 1000000000,
+              "minDebris": 1000000000,
+              "reflects": 0
+            }
+          },
+          "limit": 3.34
+        },
+        {
+          "id": "clean-run",
+          "pass": true,
+          "nan": [],
+          "abort": null
+        },
+        {
+          "id": "no-errors",
+          "pass": true,
+          "errors": {
+            "consoleErrors": [],
+            "consoleWarningsCount": 0,
+            "consoleWarnings": [],
+            "webglWarnings": [],
+            "pageErrors": [],
+            "totalErrors": 0
+          }
+        },
+        {
+          "id": "run-complete",
+          "pass": true,
+          "remaining": 0,
+          "screen": "RESULTS",
+          "results": {
+            "score": 4620,
+            "medal": "silver",
+            "contractsMet": 1,
+            "rescues": 1,
+            "rescueTotal": 2
+          }
+        }
+      ]
+    },
+    "captures": {
+      "pass": true,
+      "detail": {
+        "count": 8,
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "poses": [
+          "corner-SW",
+          "corner-SE",
+          "corner-NW",
+          "corner-NE",
+          "center",
+          "hero",
+          "chest-old-spot",
+          "chest-fixed"
+        ],
+        "v2": {
+          "ready": true,
+          "tris": 73744,
+          "draws": 37,
+          "materials": 27,
+          "walls": [
+            "back",
+            "front",
+            "left",
+            "right"
+          ],
+          "inner": {
+            "minX": -2.200000047683716,
+            "maxX": 2.200000047683716,
+            "minZ": -1.8000000715255737,
+            "maxZ": 1.8000000715255737
+          },
+          "anchors": {
+            "lamp": [
+              1.11,
+              0.87,
+              1.47
+            ],
+            "bed": [
+              -0.96,
+              0.35,
+              1.28
+            ],
+            "window": [
+              -0.95,
+              1.42,
+              1.78
+            ]
+          }
+        },
+        "room": {
+          "ready": true,
+          "meters": false,
+          "triangles": 12456,
+          "drawCalls": 71,
+          "heights": {
+            "floorTop": 0,
+            "rugTop": 0.28,
+            "sleeperTop": 0.5,
+            "railTop": 0.6,
+            "truckY": 0,
+            "trainY": 0.6,
+            "track": {
+              "sleeperTop": 0.5,
+              "sleeperBottom": 0,
+              "railTop": 0.6000000238418579,
+              "railBottom": 0.5,
+              "railNodes": 2,
+              "sleeperNodes": 1,
+              "depotArch": true
+            }
+          }
+        }
+      }
+    },
+    "nightMetrics": {
+      "pass": true,
+      "detail": {
+        "gates": {
+          "lumaP5": true,
+          "lumaP50": true,
+          "lumaP95": true,
+          "clipHi": true,
+          "clipLo": true,
+          "saturationPlan": true,
+          "saturationTarget": true,
+          "truckContrast": false
+        },
+        "shots": [
+          {
+            "file": "shots/look-v2/LV-02/corner-SW.png",
+            "luma": {
+              "p5": 0.0529,
+              "p50": 0.2576,
+              "p95": 0.5706
+            },
+            "clipping": {
+              "hi": 0.0007,
+              "lo": 0
+            },
+            "saturation": 0.0037,
+            "truckContrast": 1.05
+          },
+          {
+            "file": "shots/look-v2/LV-02/corner-SE.png",
+            "luma": {
+              "p5": 0.0429,
+              "p50": 0.3043,
+              "p95": 0.6425
+            },
+            "clipping": {
+              "hi": 0.0018,
+              "lo": 0
+            },
+            "saturation": 0.0018,
+            "truckContrast": null
+          },
+          {
+            "file": "shots/look-v2/LV-02/corner-NW.png",
+            "luma": {
+              "p5": 0.0666,
+              "p50": 0.3469,
+              "p95": 0.6154
+            },
+            "clipping": {
+              "hi": 0.0013,
+              "lo": 0
+            },
+            "saturation": 0.0032,
+            "truckContrast": 1.13
+          },
+          {
+            "file": "shots/look-v2/LV-02/corner-NE.png",
+            "luma": {
+              "p5": 0.0437,
+              "p50": 0.303,
+              "p95": 0.64
+            },
+            "clipping": {
+              "hi": 0.0008,
+              "lo": 0
+            },
+            "saturation": 0.0011,
+            "truckContrast": 1.18
+          },
+          {
+            "file": "shots/look-v2/LV-02/center.png",
+            "luma": {
+              "p5": 0.0291,
+              "p50": 0.2444,
+              "p95": 0.5989
+            },
+            "clipping": {
+              "hi": 0.0002,
+              "lo": 0
+            },
+            "saturation": 0.0018,
+            "truckContrast": null
+          },
+          {
+            "file": "shots/look-v2/LV-02/hero.png",
+            "luma": {
+              "p5": 0.0297,
+              "p50": 0.1341,
+              "p95": 0.5165
+            },
+            "clipping": {
+              "hi": 0.0013,
+              "lo": 0
+            },
+            "saturation": 0.0019,
+            "truckContrast": 1.27
+          },
+          {
+            "file": "shots/look-v2/LV-02/chest-old-spot.png",
+            "luma": {
+              "p5": 0.0581,
+              "p50": 0.3208,
+              "p95": 0.669
+            },
+            "clipping": {
+              "hi": 0.0025,
+              "lo": 0
+            },
+            "saturation": 0.0095,
+            "truckContrast": null
+          },
+          {
+            "file": "shots/look-v2/LV-02/chest-fixed.png",
+            "luma": {
+              "p5": 0.107,
+              "p50": 0.4266,
+              "p95": 0.7532
+            },
+            "clipping": {
+              "hi": 0.0036,
+              "lo": 0
+            },
+            "saturation": 0.0137,
+            "truckContrast": null
+          }
+        ]
+      }
+    },
+    "board": {
+      "pass": true,
+      "detail": {
+        "board": "shots/look-v2/LV-02/BOARD.png"
+      }
+    },
+    "hud": {
+      "pass": true,
+      "detail": {
+        "text": "DANGER",
+        "color": "rgb(255, 122, 74)",
+        "stroke": "rgb(42, 22, 8)",
+        "ratio": 6.69,
+        "samples": 2,
+        "minRatio": 6.69,
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "shot": "shots/look-v2/LV-02/hud-gameplay.png"
+      }
+    },
+    "roomAssets": {
+      "pass": true,
+      "detail": {
+        "glb": {
+          "bytes": 1359620,
+          "sha256": "79c7173677909a07d9bf06f46b962b6697ef699d14b96546ac853ae9641146f9"
+        },
+        "textures": 5072456
+      }
+    },
+    "orientation": {
+      "pass": true,
+      "detail": {
+        "toleranceM": 0.02,
+        "compared": 77,
+        "zSignFlips": [],
+        "failures": [],
+        "exceptions": [
+          {
+            "name": "truck_body",
+            "deltaZ": 0.05,
+            "note": "parked 0.05 m deeper (v1 -0.70 -> -0.75 m) so the display truck clears the +/-1.8 u corridor; height and X/Y match v1"
+          },
+          {
+            "name": "truck_cab",
+            "deltaZ": 0.05,
+            "note": "parked 0.05 m deeper (v1 -0.70 -> -0.75 m) so the display truck clears the +/-1.8 u corridor; height and X/Y match v1"
+          },
+          {
+            "name": "truck_wheel_0",
+            "deltaZ": 0.05,
+            "note": "parked 0.05 m deeper (v1 -0.70 -> -0.75 m) so the display truck clears the +/-1.8 u corridor; height and X/Y match v1"
+          },
+          {
+            "name": "truck_wheel_1",
+            "deltaZ": 0.05,
+            "note": "parked 0.05 m deeper (v1 -0.70 -> -0.75 m) so the display truck clears the +/-1.8 u corridor; height and X/Y match v1"
+          },
+          {
+            "name": "truck_wheel_2",
+            "deltaZ": 0.05,
+            "note": "parked 0.05 m deeper (v1 -0.70 -> -0.75 m) so the display truck clears the +/-1.8 u corridor; height and X/Y match v1"
+          },
+          {
+            "name": "truck_wheel_3",
+            "deltaZ": 0.05,
+            "note": "parked 0.05 m deeper (v1 -0.70 -> -0.75 m) so the display truck clears the +/-1.8 u corridor; height and X/Y match v1"
+          }
+        ],
+        "evidence": "docs/look-v2/LV-02c-orientation.json",
+        "rows": [
+          {
+            "name": "truck_body",
+            "kind": "vehicle",
+            "v1": [
+              0.4,
+              0.125,
+              0.7
+            ],
+            "v2": [
+              0.4,
+              0.125,
+              0.75
+            ],
+            "delta": [
+              0,
+              0,
+              0.05
+            ],
+            "maxAbs": 0.05,
+            "comparable": 0.05,
+            "withinTolerance": false,
+            "pass": true,
+            "note": "parked 0.05 m deeper (v1 -0.70 -> -0.75 m) so the display truck clears the +/-1.8 u corridor; height and X/Y match v1"
+          },
+          {
+            "name": "truck_cab",
+            "kind": "vehicle",
+            "v1": [
+              0.16,
+              0.27,
+              0.7
+            ],
+            "v2": [
+              0.16,
+              0.27,
+              0.75
+            ],
+            "delta": [
+              0,
+              0,
+              0.05
+            ],
+            "maxAbs": 0.05,
+            "comparable": 0.05,
+            "withinTolerance": false,
+            "pass": true,
+            "note": "parked 0.05 m deeper (v1 -0.70 -> -0.75 m) so the display truck clears the +/-1.8 u corridor; height and X/Y match v1"
+          },
+          {
+            "name": "truck_wheel_0",
+            "kind": "vehicle",
+            "v1": [
+              0.14,
+              0.075,
+              0.815
+            ],
+            "v2": [
+              0.14,
+              0.075,
+              0.865
+            ],
+            "delta": [
+              0,
+              0,
+              0.05
+            ],
+            "maxAbs": 0.05,
+            "comparable": 0.05,
+            "withinTolerance": false,
+            "pass": true,
+            "note": "parked 0.05 m deeper (v1 -0.70 -> -0.75 m) so the display truck clears the +/-1.8 u corridor; height and X/Y match v1"
+          },
+          {
+            "name": "truck_wheel_1",
+            "kind": "vehicle",
+            "v1": [
+              0.14,
+              0.075,
+              0.585
+            ],
+            "v2": [
+              0.14,
+              0.075,
+              0.635
+            ],
+            "delta": [
+              0,
+              0,
+              0.05
+            ],
+            "maxAbs": 0.05,
+            "comparable": 0.05,
+            "withinTolerance": false,
+            "pass": true,
+            "note": "parked 0.05 m deeper (v1 -0.70 -> -0.75 m) so the display truck clears the +/-1.8 u corridor; height and X/Y match v1"
+          },
+          {
+            "name": "truck_wheel_2",
+            "kind": "vehicle",
+            "v1": [
+              0.58,
+              0.075,
+              0.815
+            ],
+            "v2": [
+              0.58,
+              0.075,
+              0.865
+            ],
+            "delta": [
+              0,
+              0,
+              0.05
+            ],
+            "maxAbs": 0.05,
+            "comparable": 0.05,
+            "withinTolerance": false,
+            "pass": true,
+            "note": "parked 0.05 m deeper (v1 -0.70 -> -0.75 m) so the display truck clears the +/-1.8 u corridor; height and X/Y match v1"
+          },
+          {
+            "name": "truck_wheel_3",
+            "kind": "vehicle",
+            "v1": [
+              0.58,
+              0.075,
+              0.585
+            ],
+            "v2": [
+              0.58,
+              0.075,
+              0.635
+            ],
+            "delta": [
+              0,
+              0,
+              0.05
+            ],
+            "maxAbs": 0.05,
+            "comparable": 0.05,
+            "withinTolerance": false,
+            "pass": true,
+            "note": "parked 0.05 m deeper (v1 -0.70 -> -0.75 m) so the display truck clears the +/-1.8 u corridor; height and X/Y match v1"
+          },
+          {
+            "name": "blanket",
+            "kind": "prop",
+            "v1": [
+              -0.59,
+              0.44,
+              1.28
+            ],
+            "v2": [
+              -0.59,
+              0.4223,
+              1.2784
+            ],
+            "delta": [
+              0,
+              -0.0177,
+              -0.0016
+            ],
+            "maxAbs": 0.0177,
+            "comparable": 0.0177,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "pillow_b",
+            "kind": "prop",
+            "v1": [
+              -1.72,
+              0.46,
+              1.03
+            ],
+            "v2": [
+              -1.7214,
+              0.4609,
+              1.0293
+            ],
+            "delta": [
+              -0.0014,
+              0.0009,
+              -0.0007
+            ],
+            "maxAbs": 0.0014,
+            "comparable": 0.0014,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "duck_body",
+            "kind": "prop",
+            "v1": [
+              -0.55,
+              0.115,
+              -0.86
+            ],
+            "v2": [
+              -0.5495,
+              0.1151,
+              -0.8589
+            ],
+            "delta": [
+              0.0005,
+              0.0001,
+              0.0011
+            ],
+            "maxAbs": 0.0011,
+            "comparable": 0.0011,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "rug_inner",
+            "kind": "prop",
+            "v1": [
+              0,
+              0.007,
+              -0.2
+            ],
+            "v2": [
+              0,
+              0.008,
+              -0.2
+            ],
+            "delta": [
+              0,
+              0.001,
+              0
+            ],
+            "maxAbs": 0.001,
+            "comparable": 0.001,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "shelf_box",
+            "kind": "prop",
+            "v1": [
+              0.62,
+              1.145,
+              1.745
+            ],
+            "v2": [
+              0.62,
+              1.146,
+              1.745
+            ],
+            "delta": [
+              0,
+              0.001,
+              0
+            ],
+            "maxAbs": 0.001,
+            "comparable": 0.001,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "pillow_a",
+            "kind": "prop",
+            "v1": [
+              -1.72,
+              0.46,
+              1.53
+            ],
+            "v2": [
+              -1.7193,
+              0.4596,
+              1.5303
+            ],
+            "delta": [
+              0.0007,
+              -0.0004,
+              0.0003
+            ],
+            "maxAbs": 0.0007,
+            "comparable": 0.0007,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "duck_head",
+            "kind": "prop",
+            "v1": [
+              -0.4394,
+              0.275,
+              -0.9374
+            ],
+            "v2": [
+              -0.44,
+              0.2748,
+              -0.9369
+            ],
+            "delta": [
+              -0.0006,
+              -0.0002,
+              0.0005
+            ],
+            "maxAbs": 0.0006,
+            "comparable": 0.0006,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "ball",
+            "kind": "prop",
+            "v1": [
+              0.75,
+              0.13,
+              -0.05
+            ],
+            "v2": [
+              0.7503,
+              0.13,
+              -0.0502
+            ],
+            "delta": [
+              0.0003,
+              0,
+              -0.0002
+            ],
+            "maxAbs": 0.0003,
+            "comparable": 0.0003,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "ball_cap",
+            "kind": "prop",
+            "v1": [
+              0.75,
+              0.255,
+              -0.05
+            ],
+            "v2": [
+              0.75,
+              0.255,
+              -0.05
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "bed_frame",
+            "kind": "prop",
+            "v1": [
+              -1,
+              0.09,
+              1.28
+            ],
+            "v2": [
+              -1,
+              0.09,
+              1.28
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "bed_headboard",
+            "kind": "prop",
+            "v1": [
+              -1.97,
+              0.3,
+              1.28
+            ],
+            "v2": [
+              -1.97,
+              0.3,
+              1.28
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "block_0",
+            "kind": "prop",
+            "v1": [
+              0.2,
+              0.0775,
+              -0.69
+            ],
+            "v2": [
+              0.2,
+              0.0775,
+              -0.69
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "block_1",
+            "kind": "prop",
+            "v1": [
+              0.46,
+              0.0775,
+              -0.16
+            ],
+            "v2": [
+              0.46,
+              0.0775,
+              -0.16
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "block_2",
+            "kind": "prop",
+            "v1": [
+              0.12,
+              0.2525,
+              -0.69
+            ],
+            "v2": [
+              0.12,
+              0.2525,
+              -0.69
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "block_3",
+            "kind": "prop",
+            "v1": [
+              -0.2,
+              0.0775,
+              -0.68
+            ],
+            "v2": [
+              -0.2,
+              0.0775,
+              -0.68
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "block_4",
+            "kind": "prop",
+            "v1": [
+              -1.9,
+              0.0775,
+              -0.8
+            ],
+            "v2": [
+              -1.9,
+              0.0775,
+              -0.8
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "block_5",
+            "kind": "prop",
+            "v1": [
+              -1.74,
+              0.0775,
+              -0.93
+            ],
+            "v2": [
+              -1.74,
+              0.0775,
+              -0.93
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "block_6",
+            "kind": "prop",
+            "v1": [
+              1.25,
+              0.0775,
+              0.9
+            ],
+            "v2": [
+              1.25,
+              0.0775,
+              0.9
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_0_0",
+            "kind": "prop",
+            "v1": [
+              0.7325,
+              1.2225,
+              1.745
+            ],
+            "v2": [
+              0.7325,
+              1.2225,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_0_1",
+            "kind": "prop",
+            "v1": [
+              1.012,
+              1.2475,
+              1.745
+            ],
+            "v2": [
+              1.012,
+              1.2475,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_0_2",
+            "kind": "prop",
+            "v1": [
+              1.0965,
+              1.2725,
+              1.745
+            ],
+            "v2": [
+              1.0965,
+              1.2725,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_0_3",
+            "kind": "prop",
+            "v1": [
+              1.1685,
+              1.2975,
+              1.745
+            ],
+            "v2": [
+              1.1685,
+              1.2975,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_0_4",
+            "kind": "prop",
+            "v1": [
+              1.448,
+              1.2225,
+              1.745
+            ],
+            "v2": [
+              1.448,
+              1.2225,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_0_5",
+            "kind": "prop",
+            "v1": [
+              1.5325,
+              1.2475,
+              1.745
+            ],
+            "v2": [
+              1.5325,
+              1.2475,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_0_6",
+            "kind": "prop",
+            "v1": [
+              1.6045,
+              1.2725,
+              1.745
+            ],
+            "v2": [
+              1.6045,
+              1.2725,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_1_0",
+            "kind": "prop",
+            "v1": [
+              0.7325,
+              1.6225,
+              1.745
+            ],
+            "v2": [
+              0.7325,
+              1.6225,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_1_1",
+            "kind": "prop",
+            "v1": [
+              1.012,
+              1.6475,
+              1.745
+            ],
+            "v2": [
+              1.012,
+              1.6475,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_1_2",
+            "kind": "prop",
+            "v1": [
+              1.0965,
+              1.6725,
+              1.745
+            ],
+            "v2": [
+              1.0965,
+              1.6725,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_1_3",
+            "kind": "prop",
+            "v1": [
+              1.1685,
+              1.6975,
+              1.745
+            ],
+            "v2": [
+              1.1685,
+              1.6975,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_1_4",
+            "kind": "prop",
+            "v1": [
+              1.448,
+              1.6225,
+              1.745
+            ],
+            "v2": [
+              1.448,
+              1.6225,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_1_5",
+            "kind": "prop",
+            "v1": [
+              1.5325,
+              1.6475,
+              1.745
+            ],
+            "v2": [
+              1.5325,
+              1.6475,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "book_1_6",
+            "kind": "prop",
+            "v1": [
+              1.6045,
+              1.6725,
+              1.745
+            ],
+            "v2": [
+              1.6045,
+              1.6725,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "depot_arch",
+            "kind": "prop",
+            "v1": [
+              -1.7,
+              0.1925,
+              -1.625
+            ],
+            "v2": [
+              -1.7,
+              0.1925,
+              -1.625
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "depot_frame_side_-1",
+            "kind": "prop",
+            "v1": [
+              -2.185,
+              0.5,
+              1.02
+            ],
+            "v2": [
+              -2.185,
+              0.5,
+              1.02
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "depot_frame_side_1",
+            "kind": "prop",
+            "v1": [
+              -2.185,
+              0.5,
+              -0.12
+            ],
+            "v2": [
+              -2.185,
+              0.5,
+              -0.12
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "depot_frame_top",
+            "kind": "prop",
+            "v1": [
+              -2.185,
+              1.05,
+              0.45
+            ],
+            "v2": [
+              -2.185,
+              1.05,
+              0.45
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "depot_post_0",
+            "kind": "prop",
+            "v1": [
+              -1.7,
+              0.07,
+              -1.53
+            ],
+            "v2": [
+              -1.7,
+              0.07,
+              -1.53
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "depot_post_1",
+            "kind": "prop",
+            "v1": [
+              -1.7,
+              0.07,
+              -1.72
+            ],
+            "v2": [
+              -1.7,
+              0.07,
+              -1.72
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "depot_recess",
+            "kind": "prop",
+            "v1": [
+              -2.17,
+              0.5,
+              0.45
+            ],
+            "v2": [
+              -2.17,
+              0.5,
+              0.45
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "desk_leg_0",
+            "kind": "prop",
+            "v1": [
+              1.22,
+              0.265,
+              1.735
+            ],
+            "v2": [
+              1.22,
+              0.265,
+              1.735
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "desk_leg_1",
+            "kind": "prop",
+            "v1": [
+              1.22,
+              0.265,
+              1.445
+            ],
+            "v2": [
+              1.22,
+              0.265,
+              1.445
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "desk_leg_2",
+            "kind": "prop",
+            "v1": [
+              1.68,
+              0.265,
+              1.735
+            ],
+            "v2": [
+              1.68,
+              0.265,
+              1.735
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "desk_leg_3",
+            "kind": "prop",
+            "v1": [
+              1.68,
+              0.265,
+              1.445
+            ],
+            "v2": [
+              1.68,
+              0.265,
+              1.445
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "desk_top",
+            "kind": "prop",
+            "v1": [
+              1.45,
+              0.56,
+              1.59
+            ],
+            "v2": [
+              1.45,
+              0.56,
+              1.59
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "duck_beak",
+            "kind": "prop",
+            "v1": [
+              -0.337,
+              0.255,
+              -1.0091
+            ],
+            "v2": [
+              -0.337,
+              0.255,
+              -1.0091
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "duck_eye_-1",
+            "kind": "prop",
+            "v1": [
+              -0.3616,
+              0.305,
+              -0.9309
+            ],
+            "v2": [
+              -0.3616,
+              0.305,
+              -0.9309
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "duck_eye_1",
+            "kind": "prop",
+            "v1": [
+              -0.4189,
+              0.305,
+              -1.0128
+            ],
+            "v2": [
+              -0.4189,
+              0.305,
+              -1.0128
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "duck_tail",
+            "kind": "prop",
+            "v1": [
+              -0.6729,
+              0.19,
+              -0.774
+            ],
+            "v2": [
+              -0.6729,
+              0.19,
+              -0.774
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "floor_base",
+            "kind": "prop",
+            "v1": [
+              0,
+              -0.05,
+              0
+            ],
+            "v2": [
+              0,
+              -0.05,
+              0
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "lamp_arm",
+            "kind": "prop",
+            "v1": [
+              1.16,
+              0.72,
+              1.5
+            ],
+            "v2": [
+              1.16,
+              0.72,
+              1.5
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "lamp_base",
+            "kind": "prop",
+            "v1": [
+              1.19,
+              0.595,
+              1.54
+            ],
+            "v2": [
+              1.19,
+              0.595,
+              1.54
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "lamp_shade",
+            "kind": "prop",
+            "v1": [
+              1.13,
+              0.85,
+              1.47
+            ],
+            "v2": [
+              1.13,
+              0.85,
+              1.47
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "mattress",
+            "kind": "prop",
+            "v1": [
+              -0.96,
+              0.3,
+              1.28
+            ],
+            "v2": [
+              -0.96,
+              0.3,
+              1.28
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "pencil_cup",
+            "kind": "prop",
+            "v1": [
+              1.69,
+              0.635,
+              1.64
+            ],
+            "v2": [
+              1.69,
+              0.635,
+              1.64
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "rail_-1",
+            "kind": "track-mesh",
+            "v1": [
+              -0.127,
+              0.0275,
+              -0.5405
+            ],
+            "v2": [
+              -0.0525,
+              0.0275,
+              -0.5405
+            ],
+            "delta": [
+              0.0745,
+              0,
+              0
+            ],
+            "maxAbs": 0.0745,
+            "comparable": 0,
+            "withinTolerance": false,
+            "pass": true
+          },
+          {
+            "name": "rail_1",
+            "kind": "track-mesh",
+            "v1": [
+              -0.0745,
+              0.0275,
+              -0.6455
+            ],
+            "v2": [
+              0.0524,
+              0.0275,
+              -0.6455
+            ],
+            "delta": [
+              0.1269,
+              0,
+              0
+            ],
+            "maxAbs": 0.1269,
+            "comparable": 0,
+            "withinTolerance": false,
+            "pass": true
+          },
+          {
+            "name": "rug",
+            "kind": "prop",
+            "v1": [
+              0,
+              0.006,
+              -0.2
+            ],
+            "v2": [
+              0,
+              0.006,
+              -0.2
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "shelf_board_0",
+            "kind": "prop",
+            "v1": [
+              1.15,
+              1.05,
+              1.745
+            ],
+            "v2": [
+              1.15,
+              1.05,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "shelf_board_1",
+            "kind": "prop",
+            "v1": [
+              1.15,
+              1.45,
+              1.745
+            ],
+            "v2": [
+              1.15,
+              1.45,
+              1.745
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "skirt_back",
+            "kind": "prop",
+            "v1": [
+              0,
+              0.07,
+              1.785
+            ],
+            "v2": [
+              0,
+              0.07,
+              1.785
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "skirt_left",
+            "kind": "prop",
+            "v1": [
+              -2.185,
+              0.07,
+              0
+            ],
+            "v2": [
+              -2.185,
+              0.07,
+              0
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "skirt_right",
+            "kind": "prop",
+            "v1": [
+              2.185,
+              0.07,
+              0
+            ],
+            "v2": [
+              2.185,
+              0.07,
+              0
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "sleeper_bed",
+            "kind": "track-mesh",
+            "v1": [
+              -0.0623,
+              0.0125,
+              -0.5931
+            ],
+            "v2": [
+              -0.0001,
+              0.0063,
+              -0.5931
+            ],
+            "delta": [
+              0.0622,
+              -0.0062,
+              0
+            ],
+            "maxAbs": 0.0622,
+            "comparable": 0,
+            "withinTolerance": false,
+            "pass": true
+          },
+          {
+            "name": "Torus.001",
+            "kind": "prop",
+            "v1": [
+              -0.9,
+              0.045,
+              0.15
+            ],
+            "v2": [
+              -0.9,
+              0.045,
+              0.15
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "toy_chest",
+            "kind": "prop",
+            "v1": [
+              1.15,
+              0.16,
+              0.35
+            ],
+            "v2": [
+              1.15,
+              0.16,
+              0.35
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "toy_chest_lid",
+            "kind": "prop",
+            "v1": [
+              1.15,
+              0.35,
+              0.35
+            ],
+            "v2": [
+              1.15,
+              0.35,
+              0.35
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "track_bumper",
+            "kind": "prop",
+            "v1": [
+              0.68,
+              0.03,
+              0.45
+            ],
+            "v2": [
+              0.68,
+              0.03,
+              0.45
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "wall_back",
+            "kind": "prop",
+            "v1": [
+              0,
+              1.1,
+              1.86
+            ],
+            "v2": [
+              0,
+              1.1,
+              1.86
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "wall_front",
+            "kind": "prop",
+            "v1": [
+              0,
+              1.1,
+              -1.86
+            ],
+            "v2": [
+              0,
+              1.1,
+              -1.86
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "wall_left",
+            "kind": "prop",
+            "v1": [
+              -2.26,
+              1.1,
+              0
+            ],
+            "v2": [
+              -2.26,
+              1.1,
+              0
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          },
+          {
+            "name": "wall_right",
+            "kind": "prop",
+            "v1": [
+              2.26,
+              1.1,
+              0
+            ],
+            "v2": [
+              2.26,
+              1.1,
+              0
+            ],
+            "delta": [
+              0,
+              0,
+              0
+            ],
+            "maxAbs": 0,
+            "comparable": 0,
+            "withinTolerance": true,
+            "pass": true
+          }
+        ]
+      }
+    },
+    "corridor": {
+      "pass": true,
+      "detail": {
+        "corridorU": 1.8,
+        "corridorM": 0.09000000000000001,
+        "transform": "world = glTF metres; z += 0.8500000000000001 (room.js group); route = LEVELS[0] engine x,z * 0.05",
+        "top10": [
+          {
+            "id": "truck",
+            "nodes": [
+              "truck_body",
+              "truck_cab",
+              "truck_wheel_0",
+              "truck_wheel_1",
+              "truck_wheel_2",
+              "truck_wheel_3"
+            ],
+            "distanceM": 0.11,
+            "distanceU": 2.2,
+            "clear": true,
+            "aabb": {
+              "min": [
+                0.06,
+                0,
+                1.41
+              ],
+              "max": [
+                0.65,
+                0.345,
+                1.79
+              ]
+            },
+            "nearest": [
+              0.065,
+              1.3
+            ]
+          },
+          {
+            "id": "block_3",
+            "nodes": [
+              "block_3"
+            ],
+            "distanceM": 0.1224,
+            "distanceU": 2.448,
+            "clear": true,
+            "aabb": {
+              "min": [
+                -0.278,
+                0,
+                0.092
+              ],
+              "max": [
+                -0.123,
+                0.155,
+                0.247
+              ]
+            },
+            "nearest": [
+              -0.282,
+              0.37
+            ]
+          },
+          {
+            "id": "block_2",
+            "nodes": [
+              "block_2"
+            ],
+            "distanceM": 0.1378,
+            "distanceU": 2.755,
+            "clear": true,
+            "aabb": {
+              "min": [
+                0.042,
+                0.175,
+                0.083
+              ],
+              "max": [
+                0.197,
+                0.33,
+                0.238
+              ]
+            },
+            "nearest": [
+              0.054,
+              0.375
+            ]
+          },
+          {
+            "id": "block_0",
+            "nodes": [
+              "block_0"
+            ],
+            "distanceM": 0.1389,
+            "distanceU": 2.778,
+            "clear": true,
+            "aabb": {
+              "min": [
+                0.123,
+                0,
+                0.083
+              ],
+              "max": [
+                0.278,
+                0.155,
+                0.238
+              ]
+            },
+            "nearest": [
+              0.128,
+              0.376
+            ]
+          },
+          {
+            "id": "Torus.001",
+            "nodes": [
+              "Torus.001"
+            ],
+            "distanceM": 0.1503,
+            "distanceU": 3.006,
+            "clear": true,
+            "aabb": {
+              "min": [
+                -1.072,
+                0.013,
+                0.828
+              ],
+              "max": [
+                -0.728,
+                0.077,
+                1.172
+              ]
+            },
+            "nearest": [
+              -0.723,
+              1.322
+            ]
+          },
+          {
+            "id": "duck",
+            "nodes": [
+              "duck_beak",
+              "duck_body",
+              "duck_eye_-1",
+              "duck_eye_1",
+              "duck_head",
+              "duck_tail"
+            ],
+            "distanceM": 0.2005,
+            "distanceU": 4.011,
+            "clear": true,
+            "aabb": {
+              "min": [
+                -0.745,
+                0.005,
+                -0.235
+              ],
+              "max": [
+                -0.263,
+                0.353,
+                0.151
+              ]
+            },
+            "nearest": [
+              -0.746,
+              0.351
+            ]
+          },
+          {
+            "id": "block_1",
+            "nodes": [
+              "block_1"
+            ],
+            "distanceM": 0.2202,
+            "distanceU": 4.405,
+            "clear": true,
+            "aabb": {
+              "min": [
+                0.383,
+                0,
+                0.613
+              ],
+              "max": [
+                0.538,
+                0.155,
+                0.768
+              ]
+            },
+            "nearest": [
+              0.543,
+              0.392
+            ]
+          },
+          {
+            "id": "ball",
+            "nodes": [
+              "ball",
+              "ball_cap"
+            ],
+            "distanceM": 0.2614,
+            "distanceU": 5.227,
+            "clear": true,
+            "aabb": {
+              "min": [
+                0.62,
+                0,
+                0.67
+              ],
+              "max": [
+                0.88,
+                0.3,
+                0.93
+              ]
+            },
+            "nearest": [
+              0.887,
+              0.409
+            ]
+          },
+          {
+            "id": "block_4",
+            "nodes": [
+              "block_4"
+            ],
+            "distanceM": 0.2729,
+            "distanceU": 5.457,
+            "clear": true,
+            "aabb": {
+              "min": [
+                -1.977,
+                0,
+                -0.028
+              ],
+              "max": [
+                -1.822,
+                0.155,
+                0.127
+              ]
+            },
+            "nearest": [
+              -1.736,
+              0.386
+            ]
+          },
+          {
+            "id": "bed",
+            "nodes": [
+              "bed_frame",
+              "bed_headboard",
+              "blanket",
+              "mattress",
+              "pillow_a",
+              "pillow_b",
+              "sheet"
+            ],
+            "distanceM": 0.2985,
+            "distanceU": 5.97,
+            "clear": true,
+            "aabb": {
+              "min": [
+                -2.01,
+                -0.025,
+                1.63
+              ],
+              "max": [
+                0,
+                0.625,
+                2.63
+              ]
+            },
+            "nearest": [
+              -1.204,
+              1.331
+            ]
+          }
+        ],
+        "heights": {
+          "floorTop": 0,
+          "railTop": 0.03,
+          "sleeperTop": 0.0125,
+          "truckWheelBottom": 0,
+          "truckGap": 0,
+          "truckGrounded": true,
+          "railAboveFloor": 0.03
+        },
+        "violations": [],
+        "evidence": "docs/look-v2/LV-02-corridor.json"
+      }
+    },
+    "heights": {
+      "pass": true,
+      "detail": {
+        "gate": "LV-02c heights",
+        "pass": true,
+        "units": "metres unless noted; game heights are sim units x 0.05",
+        "v2Glb": {
+          "floorTop": 0,
+          "railTop": 0.03,
+          "sleeperTop": 0.0125,
+          "truckWheelBottom": 0,
+          "truckGap": 0,
+          "truckGrounded": true,
+          "railAboveFloor": 0.03
+        },
+        "game": {
+          "floorTop": 0,
+          "rugTop": 0.28,
+          "sleeperTop": 0.5,
+          "railTop": 0.6,
+          "truckY": 0,
+          "trainY": 0.6,
+          "carY": 0,
+          "carGapM": 0,
+          "tyreGapsSim": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxTyreGapM": 0,
+          "trainCarsY": [
+            0.6,
+            0.6,
+            0.6,
+            0.6
+          ],
+          "trainGapM": 0,
+          "trainCarGapM": 0,
+          "v2FloorVsGameM": 0,
+          "v2RailVsGameM": 0
+        },
+        "thresholds": {
+          "wheelFloorGapM": 0.02,
+          "trainRailGapM": 0.02
+        },
+        "shots": [
+          {
+            "id": "profile-truck",
+            "pos": [
+              9.034555978044121,
+              5,
+              -35.78286551327032
+            ],
+            "look": [
+              9.994422913300868,
+              1.2,
+              -15.805912405586433
+            ],
+            "fov": 52,
+            "note": "side profile: all four tyres on the v2 floor",
+            "file": "shots/look-v2/LV-02/profile-truck.png",
+            "uniqueColors": 677
+          },
+          {
+            "id": "profile-train",
+            "pos": [
+              -7.7793999999999555,
+              5.6,
+              -35.5
+            ],
+            "look": [
+              -7.779399999999956,
+              1.7999999999999998,
+              -15.5
+            ],
+            "fov": 52,
+            "note": "lead train car on the rail heads (L1_FLAT.railTop)",
+            "file": "shots/look-v2/LV-02/profile-train.png",
+            "uniqueColors": 640
+          }
+        ],
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        }
+      }
+    }
+  },
+  "pass": true,
+  "summary": {
+    "v1-frozen": true,
+    "performance": true,
+    "payload": true,
+    "parity": true,
+    "captures": true,
+    "nightMetrics": true,
+    "board": true,
+    "hud": true,
+    "roomAssets": true,
+    "orientation": true,
+    "corridor": true,
+    "heights": true
+  }
+}

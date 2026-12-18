@@ -1,0 +1,2366 @@
+{
+  "slice": "LV-06",
+  "title": "Rebrand de UI — HUD, menús, logo y stage select con identidad noche/cuento",
+  "ranAt": "2026-12-14T11:36:29.655Z",
+  "baseCommit": "4418079481df26ec91bbdaa6a6553ffd3921ec4e",
+  "gates": {
+    "v1-frozen": {
+      "pass": true,
+      "srcSha256": "8070bea4cb33f3d6c45a3486354d800574d4c30cbbd9e30e0324eacf79642557",
+      "distSha256": "0f6a5e6989c69bc3c52ee57ccdc02e117f8646487780d1bb180f23341c6e3c20"
+    },
+    "one-real-room": {
+      "pass": true,
+      "builtRooms": "../assets/rooms/thumbs/toy-bedroom-v2.webp",
+      "expected": "../assets/rooms/thumbs/toy-bedroom-v2.webp",
+      "fakeSoonCardList": false
+    },
+    "thumb-file": {
+      "pass": true,
+      "file": "assets/rooms/thumbs/toy-bedroom-v2.webp",
+      "bytes": 32032,
+      "webp": true,
+      "dims": [
+        800,
+        450
+      ],
+      "source": "tools-v2/lv06-captures.cjs --thumb (__re09PhotoPose)",
+      "hasCaptureTool": true
+    },
+    "logo-vocabulary": {
+      "pass": true,
+      "bannedFound": [],
+      "words": [
+        "RESCUE",
+        "EXPRESS"
+      ],
+      "motifs": [
+        "toy train",
+        "wooden track",
+        "bumper spring",
+        "moon"
+      ]
+    },
+    "logo-art": {
+      "pass": true,
+      "logo": {
+        "brand": "Rescue Express",
+        "words": [
+          "RESCUE",
+          "EXPRESS"
+        ],
+        "militaryWords": false,
+        "source": "canvas-code-night",
+        "palette": "night-storybook",
+        "motifs": [
+          "moon",
+          "stars",
+          "brass-rules",
+          "toy-train",
+          "wooden-track",
+          "bumper-spring"
+        ],
+        "canvas": {
+          "width": 760,
+          "height": 500
+        },
+        "firstPaintedRow": 30,
+        "top8Clear": true,
+        "rect": {
+          "left": 381,
+          "top": 102.8,
+          "width": 530,
+          "height": 348.7,
+          "right": 911,
+          "bottom": 451.4
+        },
+        "insideWindow": true,
+        "gapToFirstButton": 32
+      },
+      "bannedInUi": []
+    },
+    "english-only": {
+      "pass": true,
+      "issues": [],
+      "screensScanned": 14
+    },
+    "no-overlap": {
+      "pass": true,
+      "failures": [],
+      "checks": 14
+    },
+    "fits-window": {
+      "pass": true,
+      "failures": []
+    },
+    "text-contrast": {
+      "pass": true,
+      "min": 5.86,
+      "failures": [],
+      "measured": 120
+    },
+    "stage-one-card": {
+      "pass": true,
+      "cards": 1,
+      "soonChips": 0,
+      "thumb": {
+        "src": "../assets/rooms/thumbs/toy-bedroom-v2.webp",
+        "complete": true,
+        "nw": 800,
+        "nh": 450,
+        "alt": "Toy Bedroom — photographed from the real diorama"
+      },
+      "report": {
+        "builtRooms": [
+          {
+            "id": "toy-bedroom",
+            "thumb": "../assets/rooms/thumbs/toy-bedroom-v2.webp"
+          }
+        ],
+        "cards": 1,
+        "thumbs": [
+          {
+            "src": "../assets/rooms/thumbs/toy-bedroom-v2.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "noThumb": false
+          }
+        ],
+        "soonChips": 0
+      }
+    },
+    "navigation": {
+      "pass": true,
+      "expected": [
+        "INTRO>MAIN_MENU",
+        "MAIN_MENU>HOW_TO_PLAY",
+        "HOW_TO_PLAY>MAIN_MENU",
+        "MAIN_MENU>SETTINGS",
+        "SETTINGS>MAIN_MENU",
+        "MAIN_MENU>LEVEL_SELECT",
+        "LEVEL_SELECT>PLAYING",
+        "PLAYING>RESULTS",
+        "RESULTS>LEVEL_SELECT"
+      ],
+      "seen": [
+        "INTRO>INTRO",
+        "INTRO>MAIN_MENU",
+        "MAIN_MENU>HOW_TO_PLAY",
+        "HOW_TO_PLAY>MAIN_MENU",
+        "MAIN_MENU>SETTINGS",
+        "SETTINGS>MAIN_MENU",
+        "MAIN_MENU>LEVEL_SELECT",
+        "LEVEL_SELECT>PLAYING",
+        "PLAYING>RESULTS",
+        "RESULTS>LEVEL_SELECT",
+        "INTRO>INTRO",
+        "INTRO>MAIN_MENU",
+        "MAIN_MENU>HOW_TO_PLAY",
+        "HOW_TO_PLAY>MAIN_MENU",
+        "MAIN_MENU>SETTINGS",
+        "SETTINGS>MAIN_MENU",
+        "MAIN_MENU>LEVEL_SELECT",
+        "LEVEL_SELECT>PLAYING",
+        "PLAYING>RESULTS",
+        "RESULTS>LEVEL_SELECT"
+      ],
+      "deadEnds": []
+    },
+    "performance": {
+      "pass": true,
+      "p95RenderMs": 3.3,
+      "p50RenderMs": 2.9,
+      "p99RenderMs": 3.6,
+      "rafP95": 5.5,
+      "frames": 180
+    },
+    "parity": {
+      "pass": true,
+      "summary": {
+        "events": "9/9",
+        "maxClearDeltaSec": 0,
+        "maxTrainDeltaUnits": 0,
+        "maxPathDeltaUnits": 0,
+        "pathSamples": "128",
+        "surges": 3,
+        "rescues": 1,
+        "score": 4620,
+        "medal": "silver",
+        "hullMin": 3.937,
+        "errors": 0,
+        "abort": null
+      },
+      "errors": 0
+    },
+    "no-errors": {
+      "pass": true,
+      "errors": []
+    }
+  },
+  "stage": {
+    "report": {
+      "builtRooms": [
+        {
+          "id": "toy-bedroom",
+          "thumb": "../assets/rooms/thumbs/toy-bedroom-v2.webp"
+        }
+      ],
+      "cards": 1,
+      "thumbs": [
+        {
+          "src": "../assets/rooms/thumbs/toy-bedroom-v2.webp",
+          "complete": true,
+          "naturalWidth": 800,
+          "naturalHeight": 450,
+          "noThumb": false
+        }
+      ],
+      "soonChips": 0
+    },
+    "cards": 1,
+    "soon": 0,
+    "thumb": {
+      "src": "../assets/rooms/thumbs/toy-bedroom-v2.webp",
+      "complete": true,
+      "nw": 800,
+      "nh": 450,
+      "alt": "Toy Bedroom — photographed from the real diorama"
+    }
+  },
+  "exits": {
+    "1280x720": [
+      {
+        "id": "scr-INTRO",
+        "buttons": 0,
+        "pressPrompt": true
+      },
+      {
+        "id": "scr-MAIN_MENU",
+        "buttons": 3,
+        "pressPrompt": false
+      },
+      {
+        "id": "scr-HOW_TO_PLAY",
+        "buttons": 2,
+        "pressPrompt": false
+      },
+      {
+        "id": "scr-SETTINGS",
+        "buttons": 3,
+        "pressPrompt": false
+      },
+      {
+        "id": "scr-LEVEL_SELECT",
+        "buttons": 2,
+        "pressPrompt": false
+      },
+      {
+        "id": "scr-RESULTS",
+        "buttons": 4,
+        "pressPrompt": false
+      }
+    ],
+    "700x360": [
+      {
+        "id": "scr-INTRO",
+        "buttons": 0,
+        "pressPrompt": true
+      },
+      {
+        "id": "scr-MAIN_MENU",
+        "buttons": 3,
+        "pressPrompt": false
+      },
+      {
+        "id": "scr-HOW_TO_PLAY",
+        "buttons": 2,
+        "pressPrompt": false
+      },
+      {
+        "id": "scr-SETTINGS",
+        "buttons": 3,
+        "pressPrompt": false
+      },
+      {
+        "id": "scr-LEVEL_SELECT",
+        "buttons": 2,
+        "pressPrompt": false
+      },
+      {
+        "id": "scr-RESULTS",
+        "buttons": 4,
+        "pressPrompt": false
+      }
+    ]
+  },
+  "logo": {
+    "brand": "Rescue Express",
+    "words": [
+      "RESCUE",
+      "EXPRESS"
+    ],
+    "militaryWords": false,
+    "source": "canvas-code-night",
+    "palette": "night-storybook",
+    "motifs": [
+      "moon",
+      "stars",
+      "brass-rules",
+      "toy-train",
+      "wooden-track",
+      "bumper-spring"
+    ],
+    "canvas": {
+      "width": 760,
+      "height": 500
+    },
+    "firstPaintedRow": 30,
+    "top8Clear": true,
+    "rect": {
+      "left": 381,
+      "top": 102.8,
+      "width": 530,
+      "height": 348.7,
+      "right": 911,
+      "bottom": 451.4
+    },
+    "insideWindow": true,
+    "gapToFirstButton": 32
+  },
+  "contrast": {
+    "measured": 120,
+    "min": 5.86,
+    "minRow": {
+      "screen": "PLAYING",
+      "size": "700x360",
+      "selector": "#itemsPanel .rl",
+      "text": "RESCUES",
+      "color": "rgb(156, 146, 128)",
+      "bg": [
+        20,
+        23,
+        26
+      ],
+      "ratio": 5.86,
+      "px": 1710
+    },
+    "failures": [],
+    "pass": true,
+    "results": [
+      {
+        "screen": "INTRO",
+        "size": "1280x720",
+        "selector": ".storyKicker",
+        "text": "THE NIGHT THE TOYS TOOK THE TRACK",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          29,
+          34,
+          35
+        ],
+        "ratio": 6.69,
+        "px": 11696
+      },
+      {
+        "screen": "INTRO",
+        "size": "1280x720",
+        "selector": ".press",
+        "text": "PRESS ANY KEY",
+        "color": "rgb(216, 204, 180)",
+        "bg": [
+          11,
+          18,
+          21
+        ],
+        "ratio": 11.89,
+        "px": 9328
+      },
+      {
+        "screen": "INTRO",
+        "size": "1280x720",
+        "selector": ".pageFootNote",
+        "text": "A TOY-TRAIN RESCUE THROUGH THE HOUSE",
+        "color": "rgb(156, 146, 128)",
+        "bg": [
+          11,
+          17,
+          20
+        ],
+        "ratio": 6.19,
+        "px": 11952
+      },
+      {
+        "screen": "MAIN_MENU",
+        "size": "1280x720",
+        "selector": ".storyKicker",
+        "text": "THE RESCUE EXPRESS · A TOY-TRAIN RESCUE",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          29,
+          34,
+          35
+        ],
+        "ratio": 6.69,
+        "px": 13260
+      },
+      {
+        "screen": "MAIN_MENU",
+        "size": "1280x720",
+        "selector": ".menuTag",
+        "text": "The train never stops. Clear the track before it arrives.",
+        "color": "rgb(198, 188, 168)",
+        "bg": [
+          19,
+          26,
+          28
+        ],
+        "ratio": 9.36,
+        "px": 14430
+      },
+      {
+        "screen": "MAIN_MENU",
+        "size": "1280x720",
+        "selector": "#mainMenu .btn",
+        "text": "START",
+        "color": "rgb(20, 15, 8)",
+        "bg": [
+          214,
+          180,
+          120
+        ],
+        "ratio": 9.68,
+        "px": 24420
+      },
+      {
+        "screen": "MAIN_MENU",
+        "size": "1280x720",
+        "selector": "#mainMenu .btn",
+        "text": "HOW TO PLAY",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          26,
+          32,
+          35
+        ],
+        "ratio": 13.53,
+        "px": 23040
+      },
+      {
+        "screen": "MAIN_MENU",
+        "size": "1280x720",
+        "selector": "#mainMenu .btn",
+        "text": "SETTINGS",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          23,
+          29,
+          30
+        ],
+        "ratio": 14.02,
+        "px": 23040
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".storyKicker",
+        "text": "HOW TO PLAY",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          27,
+          33,
+          34
+        ],
+        "ratio": 6.78,
+        "px": 4690
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".storyTitle",
+        "text": "Clear the track. Keep the promise.",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          25,
+          31,
+          33
+        ],
+        "ratio": 13.7,
+        "px": 35226
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".storySub",
+        "text": "The Rescue Express is carrying something through the house t",
+        "color": "rgb(198, 188, 168)",
+        "bg": [
+          21,
+          29,
+          33
+        ],
+        "ratio": 9.08,
+        "px": 44516
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".howCard h3",
+        "text": "THE SPRING",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          25,
+          33,
+          37
+        ],
+        "ratio": 6.79,
+        "px": 8160
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".howCard h3",
+        "text": "THE ROOM CONTRACT",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          25,
+          34,
+          38
+        ],
+        "ratio": 6.72,
+        "px": 8160
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".howCard h3",
+        "text": "THE RESCUES",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          25,
+          34,
+          38
+        ],
+        "ratio": 6.72,
+        "px": 8160
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".howCard h3",
+        "text": "THE PRESSURE",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          25,
+          33,
+          37
+        ],
+        "ratio": 6.79,
+        "px": 8160
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".howCard p",
+        "text": "Space fires the spring in your bumper: a burst of speed and ",
+        "color": "rgb(207, 197, 177)",
+        "bg": [
+          23,
+          30,
+          34
+        ],
+        "ratio": 9.86,
+        "px": 20880
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".howCard p",
+        "text": "Two optional jobs per room, visible from the first second. O",
+        "color": "rgb(207, 197, 177)",
+        "bg": [
+          23,
+          30,
+          34
+        ],
+        "ratio": 9.86,
+        "px": 20880
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".howCard p",
+        "text": "Stranded toys wait off the racing line. Drive over them to w",
+        "color": "rgb(207, 197, 177)",
+        "bg": [
+          23,
+          30,
+          34
+        ],
+        "ratio": 9.86,
+        "px": 20880
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".howCard p",
+        "text": "The train never negotiates. Caution at ~14 s, danger at ~6 s",
+        "color": "rgb(207, 197, 177)",
+        "bg": [
+          23,
+          30,
+          34
+        ],
+        "ratio": 9.86,
+        "px": 20880
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".howControls",
+        "text": "WASD / arrows drive Space spring E power charge Mouse aim · ",
+        "color": "rgb(195, 185, 165)",
+        "bg": [
+          15,
+          22,
+          26
+        ],
+        "ratio": 9.39,
+        "px": 45810
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".pageFoot .btn",
+        "text": "CHOOSE A STAGE",
+        "color": "rgb(20, 15, 8)",
+        "bg": [
+          212,
+          177,
+          114
+        ],
+        "ratio": 9.38,
+        "px": 14040
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "1280x720",
+        "selector": ".pageFoot .btn",
+        "text": "BACK TO TITLE",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          22,
+          27,
+          30
+        ],
+        "ratio": 14.26,
+        "px": 11977
+      },
+      {
+        "screen": "SETTINGS",
+        "size": "1280x720",
+        "selector": ".storyKicker",
+        "text": "THE RESCUE EXPRESS",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          25,
+          32,
+          34
+        ],
+        "ratio": 6.87,
+        "px": 6732
+      },
+      {
+        "screen": "SETTINGS",
+        "size": "1280x720",
+        "selector": ".storyTitle",
+        "text": "Settings",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          25,
+          31,
+          33
+        ],
+        "ratio": 13.7,
+        "px": 9396
+      },
+      {
+        "screen": "SETTINGS",
+        "size": "1280x720",
+        "selector": "#setPlate .btn",
+        "text": "SOUND: ON",
+        "color": "rgb(20, 15, 8)",
+        "bg": [
+          212,
+          177,
+          114
+        ],
+        "ratio": 9.38,
+        "px": 12566
+      },
+      {
+        "screen": "SETTINGS",
+        "size": "1280x720",
+        "selector": "#setPlate .btn",
+        "text": "PLAY THE ENDING SCENE",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          25,
+          31,
+          34
+        ],
+        "ratio": 13.69,
+        "px": 17582
+      },
+      {
+        "screen": "SETTINGS",
+        "size": "1280x720",
+        "selector": "#setPlate .btn",
+        "text": "BACK TO TITLE",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          21,
+          26,
+          29
+        ],
+        "ratio": 14.41,
+        "px": 11918
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "1280x720",
+        "selector": ".storyKicker",
+        "text": "THE HOUSE · ROOM 1 OF 6",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          29,
+          34,
+          35
+        ],
+        "ratio": 6.69,
+        "px": 8296
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "1280x720",
+        "selector": ".storyTitle",
+        "text": "Choose a room",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          27,
+          33,
+          35
+        ],
+        "ratio": 13.39,
+        "px": 16074
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "1280x720",
+        "selector": ".storySub",
+        "text": "Every room is photographed from the real diorama. Rebuild th",
+        "color": "rgb(198, 188, 168)",
+        "bg": [
+          32,
+          36,
+          37
+        ],
+        "ratio": 8.33,
+        "px": 28308
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "1280x720",
+        "selector": ".lsKicker",
+        "text": "ROOM 1 · READY",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          30,
+          43,
+          48
+        ],
+        "ratio": 6.05,
+        "px": 11060
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "1280x720",
+        "selector": ".lsName",
+        "text": "Toy Bedroom",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          28,
+          41,
+          46
+        ],
+        "ratio": 12.27,
+        "px": 14852
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "1280x720",
+        "selector": ".lsContract",
+        "text": "RESCUE BOTH TOYS · NO SPRING",
+        "color": "rgb(255, 180, 107)",
+        "bg": [
+          26,
+          38,
+          43
+        ],
+        "ratio": 8.84,
+        "px": 11376
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "1280x720",
+        "selector": ".lsBest",
+        "text": "BEST --",
+        "color": "rgb(227, 198, 138)",
+        "bg": [
+          24,
+          35,
+          40
+        ],
+        "ratio": 9.7,
+        "px": 2331
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "1280x720",
+        "selector": "#lsHint",
+        "text": "One room is ready. Five more are being rebuilt — no placehol",
+        "color": "rgb(156, 146, 128)",
+        "bg": [
+          17,
+          19,
+          20
+        ],
+        "ratio": 6.07,
+        "px": 14544
+      },
+      {
+        "screen": "PLAYING",
+        "size": "1280x720",
+        "selector": "#pressureState",
+        "text": "DANGER",
+        "color": "rgb(255, 156, 122)",
+        "bg": [
+          24,
+          28,
+          31
+        ],
+        "ratio": 8.4,
+        "px": 7398
+      },
+      {
+        "screen": "PLAYING",
+        "size": "1280x720",
+        "selector": "#pressureTti",
+        "text": "4.0s",
+        "color": "rgb(216, 204, 180)",
+        "bg": [
+          25,
+          31,
+          34
+        ],
+        "ratio": 10.49,
+        "px": 2880
+      },
+      {
+        "screen": "PLAYING",
+        "size": "1280x720",
+        "selector": "#contractPanel .hudTitle",
+        "text": "ROOM CONTRACT 1 · TOY BEDROOM",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          27,
+          34,
+          38
+        ],
+        "ratio": 6.7,
+        "px": 13896
+      },
+      {
+        "screen": "PLAYING",
+        "size": "1280x720",
+        "selector": "#contractPanel .cTxt",
+        "text": "RESCUE BOTH TOYS 0/2",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          24,
+          30,
+          33
+        ],
+        "ratio": 13.84,
+        "px": 6475
+      },
+      {
+        "screen": "PLAYING",
+        "size": "1280x720",
+        "selector": "#contractPanel .cTxt",
+        "text": "NO SPRING",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          20,
+          25,
+          28
+        ],
+        "ratio": 14.55,
+        "px": 3360
+      },
+      {
+        "screen": "PLAYING",
+        "size": "1280x720",
+        "selector": "#scoreNum",
+        "text": "0",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          23,
+          28,
+          31
+        ],
+        "ratio": 14.12,
+        "px": 2494
+      },
+      {
+        "screen": "PLAYING",
+        "size": "1280x720",
+        "selector": "#chainTxt",
+        "text": "×1",
+        "color": "rgb(227, 198, 138)",
+        "bg": [
+          25,
+          30,
+          32
+        ],
+        "ratio": 10.19,
+        "px": 1806
+      },
+      {
+        "screen": "PLAYING",
+        "size": "1280x720",
+        "selector": "#bestRow",
+        "text": "BEST --",
+        "color": "rgb(156, 146, 128)",
+        "bg": [
+          18,
+          21,
+          23
+        ],
+        "ratio": 5.97,
+        "px": 9180
+      },
+      {
+        "screen": "PLAYING",
+        "size": "1280x720",
+        "selector": "#strainState",
+        "text": "OK",
+        "color": "rgb(255, 181, 69)",
+        "bg": [
+          25,
+          31,
+          35
+        ],
+        "ratio": 9.47,
+        "px": 1170
+      },
+      {
+        "screen": "PLAYING",
+        "size": "1280x720",
+        "selector": "#itemsPanel .rl",
+        "text": "RESCUES",
+        "color": "rgb(156, 146, 128)",
+        "bg": [
+          19,
+          23,
+          26
+        ],
+        "ratio": 5.87,
+        "px": 2730
+      },
+      {
+        "screen": "PLAYING",
+        "size": "1280x720",
+        "selector": "#rescueSlot b",
+        "text": "0/2",
+        "color": "rgb(255, 241, 214)",
+        "bg": [
+          20,
+          23,
+          25
+        ],
+        "ratio": 16.12,
+        "px": 1872
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#resultsPlate h2",
+        "text": "TRACK CLEARED!",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          30,
+          34,
+          34
+        ],
+        "ratio": 13.2,
+        "px": 24168
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#resultsBody",
+        "text": "The Rescue Express made it through!",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          28,
+          33,
+          35
+        ],
+        "ratio": 13.36,
+        "px": 20064
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#resultsPlate .rLbl",
+        "text": "SCORE",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          32,
+          35,
+          35
+        ],
+        "ratio": 6.58,
+        "px": 7200
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#resultsPlate .rLbl",
+        "text": "BEST",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          16,
+          22,
+          26
+        ],
+        "ratio": 7.58,
+        "px": 9036
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#resultsPlate .rLbl",
+        "text": "ROOM CONTRACT",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          13,
+          19,
+          22
+        ],
+        "ratio": 7.78,
+        "px": 15048
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#resultsScore",
+        "text": "18,450",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          24,
+          29,
+          31
+        ],
+        "ratio": 13.98,
+        "px": 13000
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#nextMedalTxt",
+        "text": "Gold: 2 contracts · 1/2 met",
+        "color": "rgb(169, 196, 255)",
+        "bg": [
+          21,
+          27,
+          29
+        ],
+        "ratio": 9.97,
+        "px": 7800
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#breakRow",
+        "text": "Obstacles demolished 0 Longest chain 0 Rescues 2/2 Clear tim",
+        "color": "rgb(216, 204, 180)",
+        "bg": [
+          17,
+          24,
+          27
+        ],
+        "ratio": 11.29,
+        "px": 19600
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": ".rcRow",
+        "text": "Rescue both toys 2/2",
+        "color": "rgb(216, 204, 180)",
+        "bg": [
+          13,
+          18,
+          21
+        ],
+        "ratio": 11.86,
+        "px": 17328
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": ".rcRow",
+        "text": "No spring used",
+        "color": "rgb(232, 180, 158)",
+        "bg": [
+          12,
+          17,
+          20
+        ],
+        "ratio": 10.36,
+        "px": 17328
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#medalName",
+        "text": "SILVER",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          17,
+          24,
+          28
+        ],
+        "ratio": 14.73,
+        "px": 10793
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#bestBox",
+        "text": "BEST 18,450 SILVER",
+        "color": "rgb(216, 204, 180)",
+        "bg": [
+          15,
+          22,
+          25
+        ],
+        "ratio": 11.5,
+        "px": 14809
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#scr-RESULTS .menu .btn",
+        "text": "RETRY",
+        "color": "rgb(20, 15, 8)",
+        "bg": [
+          212,
+          177,
+          114
+        ],
+        "ratio": 9.38,
+        "px": 7952
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#scr-RESULTS .menu .btn",
+        "text": "STAGE SELECT",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          47,
+          47,
+          47
+        ],
+        "ratio": 11,
+        "px": 8580
+      },
+      {
+        "screen": "RESULTS",
+        "size": "1280x720",
+        "selector": "#scr-RESULTS .menu .btn",
+        "text": "TITLE PAGE",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          58,
+          57,
+          57
+        ],
+        "ratio": 9.46,
+        "px": 7645
+      },
+      {
+        "screen": "INTRO",
+        "size": "700x360",
+        "selector": ".storyKicker",
+        "text": "THE NIGHT THE TOYS TOOK THE TRACK",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          35,
+          41,
+          42
+        ],
+        "ratio": 6.14,
+        "px": 6330
+      },
+      {
+        "screen": "INTRO",
+        "size": "700x360",
+        "selector": ".press",
+        "text": "PRESS ANY KEY",
+        "color": "rgb(216, 204, 180)",
+        "bg": [
+          12,
+          19,
+          22
+        ],
+        "ratio": 11.8,
+        "px": 5220
+      },
+      {
+        "screen": "INTRO",
+        "size": "700x360",
+        "selector": ".pageFootNote",
+        "text": "A TOY-TRAIN RESCUE THROUGH THE HOUSE",
+        "color": "rgb(156, 146, 128)",
+        "bg": [
+          12,
+          19,
+          22
+        ],
+        "ratio": 6.1,
+        "px": 6293
+      },
+      {
+        "screen": "MAIN_MENU",
+        "size": "700x360",
+        "selector": ".storyKicker",
+        "text": "THE RESCUE EXPRESS · A TOY-TRAIN RESCUE",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          34,
+          40,
+          41
+        ],
+        "ratio": 6.22,
+        "px": 7110
+      },
+      {
+        "screen": "MAIN_MENU",
+        "size": "700x360",
+        "selector": "#mainMenu .btn",
+        "text": "START",
+        "color": "rgb(20, 15, 8)",
+        "bg": [
+          213,
+          179,
+          116
+        ],
+        "ratio": 9.56,
+        "px": 17595
+      },
+      {
+        "screen": "MAIN_MENU",
+        "size": "700x360",
+        "selector": "#mainMenu .btn",
+        "text": "HOW TO PLAY",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          37,
+          41,
+          43
+        ],
+        "ratio": 12.06,
+        "px": 17085
+      },
+      {
+        "screen": "MAIN_MENU",
+        "size": "700x360",
+        "selector": "#mainMenu .btn",
+        "text": "SETTINGS",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          31,
+          34,
+          37
+        ],
+        "ratio": 13.13,
+        "px": 17085
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".storyKicker",
+        "text": "HOW TO PLAY",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          34,
+          40,
+          41
+        ],
+        "ratio": 6.22,
+        "px": 2670
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".storyTitle",
+        "text": "Clear the track. Keep the promise.",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          29,
+          35,
+          37
+        ],
+        "ratio": 13.08,
+        "px": 11514
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".storySub",
+        "text": "The Rescue Express is carrying something through the house t",
+        "color": "rgb(198, 188, 168)",
+        "bg": [
+          25,
+          32,
+          35
+        ],
+        "ratio": 8.77,
+        "px": 21956
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".howCard h3",
+        "text": "THE SPRING",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          27,
+          36,
+          40
+        ],
+        "ratio": 6.57,
+        "px": 9982
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".howCard h3",
+        "text": "THE ROOM CONTRACT",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          27,
+          36,
+          40
+        ],
+        "ratio": 6.57,
+        "px": 9982
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".howCard h3",
+        "text": "THE RESCUES",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          24,
+          32,
+          36
+        ],
+        "ratio": 6.87,
+        "px": 9982
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".howCard h3",
+        "text": "THE PRESSURE",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          24,
+          32,
+          36
+        ],
+        "ratio": 6.87,
+        "px": 9982
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".howCard p",
+        "text": "Space fires the spring in your bumper: a burst of speed and ",
+        "color": "rgb(207, 197, 177)",
+        "bg": [
+          25,
+          33,
+          38
+        ],
+        "ratio": 9.54,
+        "px": 13202
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".howCard p",
+        "text": "Two optional jobs per room, visible from the first second. O",
+        "color": "rgb(207, 197, 177)",
+        "bg": [
+          25,
+          33,
+          38
+        ],
+        "ratio": 9.54,
+        "px": 13202
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".howCard p",
+        "text": "Stranded toys wait off the racing line. Drive over them to w",
+        "color": "rgb(207, 197, 177)",
+        "bg": [
+          23,
+          30,
+          34
+        ],
+        "ratio": 9.86,
+        "px": 13202
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".howCard p",
+        "text": "The train never negotiates. Caution at ~14 s, danger at ~6 s",
+        "color": "rgb(207, 197, 177)",
+        "bg": [
+          23,
+          31,
+          35
+        ],
+        "ratio": 9.77,
+        "px": 13202
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".howControls",
+        "text": "WASD / arrows drive Space spring E power charge Mouse aim · ",
+        "color": "rgb(195, 185, 165)",
+        "bg": [
+          15,
+          23,
+          26
+        ],
+        "ratio": 9.33,
+        "px": 25042
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".pageFoot .btn",
+        "text": "CHOOSE A STAGE",
+        "color": "rgb(20, 15, 8)",
+        "bg": [
+          210,
+          174,
+          114
+        ],
+        "ratio": 9.11,
+        "px": 7248
+      },
+      {
+        "screen": "HOW_TO_PLAY",
+        "size": "700x360",
+        "selector": ".pageFoot .btn",
+        "text": "BACK TO TITLE",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          23,
+          28,
+          30
+        ],
+        "ratio": 14.13,
+        "px": 6204
+      },
+      {
+        "screen": "SETTINGS",
+        "size": "700x360",
+        "selector": ".storyKicker",
+        "text": "THE RESCUE EXPRESS",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          32,
+          38,
+          40
+        ],
+        "ratio": 6.37,
+        "px": 3750
+      },
+      {
+        "screen": "SETTINGS",
+        "size": "700x360",
+        "selector": ".storyTitle",
+        "text": "Settings",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          26,
+          33,
+          36
+        ],
+        "ratio": 13.41,
+        "px": 3382
+      },
+      {
+        "screen": "SETTINGS",
+        "size": "700x360",
+        "selector": "#setPlate .btn",
+        "text": "SOUND: ON",
+        "color": "rgb(20, 15, 8)",
+        "bg": [
+          211,
+          176,
+          115
+        ],
+        "ratio": 9.28,
+        "px": 9065
+      },
+      {
+        "screen": "SETTINGS",
+        "size": "700x360",
+        "selector": "#setPlate .btn",
+        "text": "PLAY THE ENDING SCENE",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          37,
+          36,
+          38
+        ],
+        "ratio": 12.7,
+        "px": 10128
+      },
+      {
+        "screen": "SETTINGS",
+        "size": "700x360",
+        "selector": "#setPlate .btn",
+        "text": "BACK TO TITLE",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          28,
+          31,
+          34
+        ],
+        "ratio": 13.6,
+        "px": 8688
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "700x360",
+        "selector": ".storyKicker",
+        "text": "THE HOUSE · ROOM 1 OF 6",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          34,
+          40,
+          41
+        ],
+        "ratio": 6.22,
+        "px": 4590
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "700x360",
+        "selector": ".storyTitle",
+        "text": "Choose a room",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          31,
+          37,
+          38
+        ],
+        "ratio": 12.77,
+        "px": 7964
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "700x360",
+        "selector": ".storySub",
+        "text": "Every room is photographed from the real diorama. Rebuild th",
+        "color": "rgb(198, 188, 168)",
+        "bg": [
+          35,
+          38,
+          38
+        ],
+        "ratio": 8.11,
+        "px": 13920
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "700x360",
+        "selector": ".lsKicker",
+        "text": "ROOM 1 · READY",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          30,
+          42,
+          48
+        ],
+        "ratio": 6.11,
+        "px": 9858
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "700x360",
+        "selector": ".lsName",
+        "text": "Toy Bedroom",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          28,
+          40,
+          46
+        ],
+        "ratio": 12.39,
+        "px": 12084
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "700x360",
+        "selector": ".lsContract",
+        "text": "RESCUE BOTH TOYS · NO SPRING",
+        "color": "rgb(255, 180, 107)",
+        "bg": [
+          26,
+          38,
+          43
+        ],
+        "ratio": 8.84,
+        "px": 9858
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "700x360",
+        "selector": ".lsBest",
+        "text": "BEST --",
+        "color": "rgb(227, 198, 138)",
+        "bg": [
+          25,
+          36,
+          41
+        ],
+        "ratio": 9.59,
+        "px": 1749
+      },
+      {
+        "screen": "LEVEL_SELECT",
+        "size": "700x360",
+        "selector": "#lsHint",
+        "text": "One room is ready. Five more are being rebuilt — no placehol",
+        "color": "rgb(156, 146, 128)",
+        "bg": [
+          16,
+          19,
+          20
+        ],
+        "ratio": 6.08,
+        "px": 9568
+      },
+      {
+        "screen": "PLAYING",
+        "size": "700x360",
+        "selector": "#pressureState",
+        "text": "DANGER",
+        "color": "rgb(255, 156, 122)",
+        "bg": [
+          25,
+          29,
+          32
+        ],
+        "ratio": 8.31,
+        "px": 3990
+      },
+      {
+        "screen": "PLAYING",
+        "size": "700x360",
+        "selector": "#pressureTti",
+        "text": "4.0s",
+        "color": "rgb(216, 204, 180)",
+        "bg": [
+          25,
+          30,
+          34
+        ],
+        "ratio": 10.57,
+        "px": 1800
+      },
+      {
+        "screen": "PLAYING",
+        "size": "700x360",
+        "selector": "#contractPanel .hudTitle",
+        "text": "ROOM CONTRACT 1 · TOY BEDROOM",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          26,
+          32,
+          35
+        ],
+        "ratio": 6.85,
+        "px": 8000
+      },
+      {
+        "screen": "PLAYING",
+        "size": "700x360",
+        "selector": "#contractPanel .cTxt",
+        "text": "RESCUE BOTH TOYS 0/2",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          23,
+          29,
+          32
+        ],
+        "ratio": 13.99,
+        "px": 4216
+      },
+      {
+        "screen": "PLAYING",
+        "size": "700x360",
+        "selector": "#contractPanel .cTxt",
+        "text": "NO SPRING",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          21,
+          26,
+          28
+        ],
+        "ratio": 14.42,
+        "px": 2263
+      },
+      {
+        "screen": "PLAYING",
+        "size": "700x360",
+        "selector": "#scoreNum",
+        "text": "0",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          23,
+          27,
+          30
+        ],
+        "ratio": 14.24,
+        "px": 1428
+      },
+      {
+        "screen": "PLAYING",
+        "size": "700x360",
+        "selector": "#chainTxt",
+        "text": "×1",
+        "color": "rgb(227, 198, 138)",
+        "bg": [
+          22,
+          26,
+          28
+        ],
+        "ratio": 10.6,
+        "px": 1156
+      },
+      {
+        "screen": "PLAYING",
+        "size": "700x360",
+        "selector": "#strainState",
+        "text": "OK",
+        "color": "rgb(255, 181, 69)",
+        "bg": [
+          25,
+          30,
+          34
+        ],
+        "ratio": 9.56,
+        "px": 924
+      },
+      {
+        "screen": "PLAYING",
+        "size": "700x360",
+        "selector": "#itemsPanel .rl",
+        "text": "RESCUES",
+        "color": "rgb(156, 146, 128)",
+        "bg": [
+          20,
+          23,
+          26
+        ],
+        "ratio": 5.86,
+        "px": 1710
+      },
+      {
+        "screen": "PLAYING",
+        "size": "700x360",
+        "selector": "#rescueSlot b",
+        "text": "0/2",
+        "color": "rgb(255, 241, 214)",
+        "bg": [
+          19,
+          22,
+          25
+        ],
+        "ratio": 16.26,
+        "px": 1360
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#resultsPlate h2",
+        "text": "TRACK CLEARED!",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          31,
+          34,
+          34
+        ],
+        "ratio": 13.17,
+        "px": 17160
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#resultsBody",
+        "text": "The Rescue Express made it through!",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          27,
+          32,
+          34
+        ],
+        "ratio": 13.52,
+        "px": 17160
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#resultsPlate .rLbl",
+        "text": "SCORE",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          28,
+          33,
+          34
+        ],
+        "ratio": 6.77,
+        "px": 5220
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#resultsPlate .rLbl",
+        "text": "BEST",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          16,
+          23,
+          26
+        ],
+        "ratio": 7.53,
+        "px": 5472
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#resultsPlate .rLbl",
+        "text": "ROOM CONTRACT",
+        "color": "rgb(201, 161, 90)",
+        "bg": [
+          13,
+          19,
+          21
+        ],
+        "ratio": 7.79,
+        "px": 12090
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#resultsScore",
+        "text": "18,450",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          23,
+          29,
+          31
+        ],
+        "ratio": 14.01,
+        "px": 7105
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#nextMedalTxt",
+        "text": "Gold: 2 contracts · 1/2 met",
+        "color": "rgb(169, 196, 255)",
+        "bg": [
+          19,
+          26,
+          29
+        ],
+        "ratio": 10.08,
+        "px": 4785
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#breakRow",
+        "text": "Obstacles demolished 0 Longest chain 0 Rescues 2/2 Clear tim",
+        "color": "rgb(216, 204, 180)",
+        "bg": [
+          17,
+          24,
+          27
+        ],
+        "ratio": 11.29,
+        "px": 9715
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": ".rcRow",
+        "text": "Rescue both toys 2/2",
+        "color": "rgb(216, 204, 180)",
+        "bg": [
+          13,
+          18,
+          20
+        ],
+        "ratio": 11.87,
+        "px": 12480
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": ".rcRow",
+        "text": "No spring used",
+        "color": "rgb(232, 180, 158)",
+        "bg": [
+          12,
+          17,
+          20
+        ],
+        "ratio": 10.36,
+        "px": 12480
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#medalName",
+        "text": "SILVER",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          18,
+          25,
+          28
+        ],
+        "ratio": 14.6,
+        "px": 5472
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#bestBox",
+        "text": "BEST 18,450 SILVER",
+        "color": "rgb(216, 204, 180)",
+        "bg": [
+          16,
+          22,
+          25
+        ],
+        "ratio": 11.48,
+        "px": 7752
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#scr-RESULTS .menu .btn",
+        "text": "RETRY",
+        "color": "rgb(20, 15, 8)",
+        "bg": [
+          212,
+          177,
+          118
+        ],
+        "ratio": 9.4,
+        "px": 5152
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#scr-RESULTS .menu .btn",
+        "text": "STAGE SELECT",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          41,
+          39,
+          40
+        ],
+        "ratio": 12.19,
+        "px": 5085
+      },
+      {
+        "screen": "RESULTS",
+        "size": "700x360",
+        "selector": "#scr-RESULTS .menu .btn",
+        "text": "TITLE PAGE",
+        "color": "rgb(241, 232, 214)",
+        "bg": [
+          58,
+          56,
+          55
+        ],
+        "ratio": 9.58,
+        "px": 5085
+      }
+    ]
+  },
+  "perf": {
+    "renderCostMs": {
+      "n": 180,
+      "min": 2.7,
+      "p50": 2.9,
+      "p90": 3.2,
+      "p95": 3.3,
+      "p99": 3.6,
+      "max": 3.6,
+      "mean": 2.961
+    },
+    "rafDeltaMs": {
+      "n": 118,
+      "min": 2.9,
+      "p50": 3.9,
+      "p90": 4.5,
+      "p95": 5.5,
+      "p99": 62,
+      "max": 68.1,
+      "mean": 4.941
+    },
+    "rafOnePercentLow": 65.05,
+    "draws": {
+      "n": 180,
+      "min": 209,
+      "p50": 209,
+      "p90": 209,
+      "p95": 209,
+      "p99": 209,
+      "max": 209,
+      "mean": 209,
+      "last": 209
+    },
+    "triangles": {
+      "n": 180,
+      "min": 345136,
+      "p50": 345136,
+      "p90": 345136,
+      "p95": 345136,
+      "p99": 345136,
+      "max": 345136,
+      "mean": 345136,
+      "last": 345136
+    }
+  },
+  "parity": {
+    "pass": true,
+    "tolerance": {
+      "eventTimeSec": 0.1,
+      "trainS": 0.1,
+      "pathUnits": 0.05,
+      "scorePct": 0.01
+    },
+    "summary": {
+      "events": "9/9",
+      "maxClearDeltaSec": 0,
+      "maxTrainDeltaUnits": 0,
+      "maxPathDeltaUnits": 0,
+      "pathSamples": "128",
+      "surges": 3,
+      "rescues": 1,
+      "score": 4620,
+      "medal": "silver",
+      "hullMin": 3.937,
+      "errors": 0,
+      "abort": null
+    },
+    "checks": [
+      {
+        "id": "events-count",
+        "pass": true,
+        "oracle": 9,
+        "candidate": 9,
+        "expected": 9
+      },
+      {
+        "id": "event-0",
+        "pass": true,
+        "kind": "roadblock",
+        "s": 55,
+        "mode": "ram",
+        "oracleClear": 1.033,
+        "candidateClear": 1.033,
+        "deltaClear": 0,
+        "oracleTrainS": 21.233,
+        "candidateTrainS": 21.233,
+        "deltaTrainS": 0
+      },
+      {
+        "id": "event-1",
+        "pass": true,
+        "kind": "barrier",
+        "s": 80,
+        "mode": "swing",
+        "oracleClear": 3.45,
+        "candidateClear": 3.45,
+        "deltaClear": 0,
+        "oracleTrainS": 38.318,
+        "candidateTrainS": 38.318,
+        "deltaTrainS": 0
+      },
+      {
+        "id": "event-2",
+        "pass": true,
+        "kind": "widewall",
+        "s": 105,
+        "mode": "swing",
+        "oracleClear": 7.583,
+        "candidateClear": 7.583,
+        "deltaClear": 0,
+        "oracleTrainS": 68.269,
+        "candidateTrainS": 68.269,
+        "deltaTrainS": 0
+      },
+      {
+        "id": "event-3",
+        "pass": true,
+        "kind": "blockade",
+        "s": 130,
+        "mode": "swing",
+        "oracleClear": 11.35,
+        "candidateClear": 11.35,
+        "deltaClear": 0,
+        "oracleTrainS": 94.635,
+        "candidateTrainS": 94.635,
+        "deltaTrainS": 0
+      },
+      {
+        "id": "event-4",
+        "pass": true,
+        "kind": "roadblock",
+        "s": 170,
+        "mode": "swing",
+        "oracleClear": 15.333,
+        "candidateClear": 15.333,
+        "deltaClear": 0,
+        "oracleTrainS": 125.305,
+        "candidateTrainS": 125.305,
+        "deltaTrainS": 0
+      },
+      {
+        "id": "event-5",
+        "pass": true,
+        "kind": "roadblock",
+        "s": 176,
+        "mode": "swing",
+        "oracleClear": 16.35,
+        "candidateClear": 16.35,
+        "deltaClear": 0,
+        "oracleTrainS": 132.421,
+        "candidateTrainS": 132.421,
+        "deltaTrainS": 0
+      },
+      {
+        "id": "event-6",
+        "pass": true,
+        "kind": "roadblock",
+        "s": 182,
+        "mode": "swing",
+        "oracleClear": 17.317,
+        "candidateClear": 17.317,
+        "deltaClear": 0,
+        "oracleTrainS": 139.188,
+        "candidateTrainS": 139.188,
+        "deltaTrainS": 0
+      },
+      {
+        "id": "event-7",
+        "pass": true,
+        "kind": "drums",
+        "s": 188,
+        "mode": "swing",
+        "oracleClear": 18.217,
+        "candidateClear": 18.217,
+        "deltaClear": 0,
+        "oracleTrainS": 145.488,
+        "candidateTrainS": 145.488,
+        "deltaTrainS": 0
+      },
+      {
+        "id": "event-8",
+        "pass": true,
+        "kind": "roadblock",
+        "s": 222,
+        "mode": "swing",
+        "oracleClear": 21.45,
+        "candidateClear": 21.45,
+        "deltaClear": 0,
+        "oracleTrainS": 168.121,
+        "candidateTrainS": 168.121,
+        "deltaTrainS": 0
+      },
+      {
+        "id": "events-timing-max",
+        "pass": true,
+        "maxDeltaSec": 0,
+        "limit": 0.1,
+        "atEvent": -1
+      },
+      {
+        "id": "events-trainS-max",
+        "pass": true,
+        "maxDeltaUnits": 0,
+        "limit": 0.1
+      },
+      {
+        "id": "path-samples",
+        "pass": true,
+        "oracle": 128,
+        "candidate": 128,
+        "compared": 128
+      },
+      {
+        "id": "path-max-delta",
+        "pass": true,
+        "maxDeltaX": 0,
+        "maxDeltaZ": 0,
+        "limit": 0.05,
+        "atSample": -1
+      },
+      {
+        "id": "surges",
+        "pass": true,
+        "oracle": [
+          {
+            "zone": 0,
+            "t": 3.167
+          },
+          {
+            "zone": 1,
+            "t": 11.567
+          },
+          {
+            "zone": 2,
+            "t": 24.6
+          }
+        ],
+        "candidate": [
+          {
+            "zone": 0,
+            "t": 3.167
+          },
+          {
+            "zone": 1,
+            "t": 11.567
+          },
+          {
+            "zone": 2,
+            "t": 24.6
+          }
+        ],
+        "expected": 3
+      },
+      {
+        "id": "rescues",
+        "pass": true,
+        "oracle": 1,
+        "candidate": 1,
+        "total": 2
+      },
+      {
+        "id": "score",
+        "pass": true,
+        "oracle": 4620,
+        "candidate": 4620,
+        "deltaPct": 0,
+        "limitPct": 1
+      },
+      {
+        "id": "medal-contracts",
+        "pass": true,
+        "oracle": {
+          "medal": "silver",
+          "contractsMet": 1
+        },
+        "candidate": {
+          "medal": "silver",
+          "contractsMet": 1
+        }
+      },
+      {
+        "id": "hull",
+        "pass": true,
+        "candidateMin": 3.937,
+        "oracle": {
+          "minBall": 6.2,
+          "minDrawn": 3.937,
+          "minClear": 0.05,
+          "samples": 1924,
+          "cinematic": {
+            "minBall": 1000000000,
+            "minDrawn": 1000000000,
+            "minDebris": 1000000000,
+            "reflects": 0
+          }
+        },
+        "limit": 3.34
+      },
+      {
+        "id": "clean-run",
+        "pass": true,
+        "nan": [],
+        "abort": null
+      },
+      {
+        "id": "no-errors",
+        "pass": true,
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        }
+      },
+      {
+        "id": "run-complete",
+        "pass": true,
+        "remaining": 0,
+        "screen": "RESULTS",
+        "results": {
+          "score": 4620,
+          "medal": "silver",
+          "contractsMet": 1,
+          "rescues": 1,
+          "rescueTotal": 2
+        }
+      }
+    ]
+  },
+  "pass": true,
+  "failing": []
+}

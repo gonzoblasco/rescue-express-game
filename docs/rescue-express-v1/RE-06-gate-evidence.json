@@ -1,0 +1,831 @@
+{
+ "slice": "RE-06",
+ "date": "2026-12-11T15:12:10.507Z",
+ "baseCommit": "6c85d01",
+ "url": "http://127.0.0.1:8735/src/index.html",
+ "declared": {
+  "routeLength": 229.848,
+  "traversalSecondsFromS0": 31.55,
+  "traversalSecondsToEndExtrapolated": 31.821,
+  "traversalSecondsFromStart14": 29.55,
+  "cautionSec": 14,
+  "dangerSec": 6,
+  "surgeWarnSec": 2,
+  "surgeMultipliers": [
+   1.08,
+   1.12,
+   1.15
+  ],
+  "trainBlue": "#2B6FD6",
+  "trainY": 0.6,
+  "railTopGLB": 0.6
+ },
+ "heights": {
+  "trainY": 0.6,
+  "railTop": 0.6,
+  "railTopGLB": 0.6000000238418579,
+  "sleeperTop": 0.5,
+  "proceduralTrainYDefault": 0.74,
+  "derivedFromGLB": true,
+  "isProceduralValue": false,
+  "wheelRadius": 0.5,
+  "wheelCentreLocalY": 0.5,
+  "expectedWheelBottom": 0.6
+ },
+ "traversal": {
+  "steps": 1893,
+  "won": true,
+  "failed": false,
+  "tWin": 31.55,
+  "leadAtWin": 227.954,
+  "routeLength": 229.848,
+  "winThreshold": 227.848,
+  "endTimeExtrapolated": 31.821,
+  "maxDeviation": 0,
+  "devByCar": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "worst": {
+   "car": 2,
+   "kind": "wagon",
+   "s": 178.123,
+   "pos": [
+    -37.533,
+    20.498
+   ],
+   "dev": 0
+  },
+  "maxHeadingVsSegmentDeg": 4.64,
+  "samples": [
+   {
+    "s": 0.1,
+    "dev": 0,
+    "headingDeg": 0
+   },
+   {
+    "s": 20.1,
+    "dev": 0,
+    "headingDeg": 0
+   },
+   {
+    "s": 40.1,
+    "dev": 0,
+    "headingDeg": 0.15
+   },
+   {
+    "s": 60.1,
+    "dev": 0,
+    "headingDeg": 0.35
+   },
+   {
+    "s": 80.1,
+    "dev": 0,
+    "headingDeg": 0.29
+   },
+   {
+    "s": 100.1,
+    "dev": 0,
+    "headingDeg": 0.69
+   },
+   {
+    "s": 120.1,
+    "dev": 0,
+    "headingDeg": 0.05
+   },
+   {
+    "s": 140,
+    "dev": 0,
+    "headingDeg": 0.03
+   },
+   {
+    "s": 140.1,
+    "dev": 0,
+    "headingDeg": 0.02
+   },
+   {
+    "s": 160.1,
+    "dev": 0,
+    "headingDeg": 0.83
+   },
+   {
+    "s": 180,
+    "dev": 0,
+    "headingDeg": 3.24
+   },
+   {
+    "s": 200.1,
+    "dev": 0,
+    "headingDeg": 0.05
+   },
+   {
+    "s": 220,
+    "dev": 0,
+    "headingDeg": 0.17
+   }
+  ],
+  "trainY": 0.6,
+  "railTop": 0.6
+ },
+ "railFit": {
+  "routeLength": 229.848,
+  "maxDistance": 0.25,
+  "maxLateral": 0.015,
+  "maxLongitudinal": 0.25,
+  "worst": {
+   "s": 70.5,
+   "x": 36.14,
+   "z": -14.42,
+   "mid": [
+    36.34,
+    -14.27
+   ],
+   "dev": 0.25,
+   "d1": 0.9391348572166133,
+   "d2": 0.9095184384032052
+  },
+  "rows": [
+   {
+    "s": 0,
+    "dev": 0.25,
+    "lat": 0,
+    "lon": 0.25,
+    "d1": 0.92,
+    "d2": 0.92
+   },
+   {
+    "s": 20,
+    "dev": 0.25,
+    "lat": 0,
+    "lon": -0.25,
+    "d1": 0.92,
+    "d2": 0.92
+   },
+   {
+    "s": 40,
+    "dev": 0,
+    "lat": 0,
+    "lon": 0,
+    "d1": 0.89,
+    "d2": 0.89
+   },
+   {
+    "s": 60,
+    "dev": 0.25,
+    "lat": 0,
+    "lon": 0.25,
+    "d1": 0.93,
+    "d2": 0.92
+   },
+   {
+    "s": 80,
+    "dev": 0.25,
+    "lat": 0.003,
+    "lon": -0.25,
+    "d1": 0.93,
+    "d2": 0.92
+   },
+   {
+    "s": 100,
+    "dev": 0,
+    "lat": 0,
+    "lon": 0,
+    "d1": 0.89,
+    "d2": 0.89
+   },
+   {
+    "s": 120,
+    "dev": 0.25,
+    "lat": 0,
+    "lon": 0.25,
+    "d1": 0.92,
+    "d2": 0.92
+   },
+   {
+    "s": 140,
+    "dev": 0.25,
+    "lat": 0,
+    "lon": -0.25,
+    "d1": 0.92,
+    "d2": 0.92
+   },
+   {
+    "s": 160,
+    "dev": 0,
+    "lat": 0,
+    "lon": 0,
+    "d1": 0.89,
+    "d2": 0.89
+   },
+   {
+    "s": 180,
+    "dev": 0.25,
+    "lat": 0.009,
+    "lon": 0.25,
+    "d1": 0.91,
+    "d2": 0.94
+   },
+   {
+    "s": 200,
+    "dev": 0.25,
+    "lat": 0,
+    "lon": -0.25,
+    "d1": 0.93,
+    "d2": 0.92
+   },
+   {
+    "s": 220,
+    "dev": 0,
+    "lat": 0,
+    "lon": 0,
+    "d1": 0.89,
+    "d2": 0.89
+   }
+  ]
+ },
+ "traversalFromStart": {
+  "startS": 14,
+  "won": true,
+  "tWin": 29.55,
+  "leadAtWin": 227.954,
+  "routeLength": 229.848
+ },
+ "warnings": {
+  "obstacleS": 222,
+  "events": [
+   {
+    "type": "warnTier",
+    "ms": 2118.7,
+    "t": 13.633,
+    "leadS": 112.369,
+    "from": 0,
+    "to": 1,
+    "tti": 13.984,
+    "prevTti": 14.000255
+   },
+   {
+    "type": "warnTier",
+    "ms": 2120.6,
+    "t": 23.15,
+    "leadS": 180.021,
+    "from": 1,
+    "to": 2,
+    "tti": 5.997,
+    "prevTti": 6.013619
+   }
+  ],
+  "caution": {
+   "type": "warnTier",
+   "ms": 2118.7,
+   "t": 13.633,
+   "leadS": 112.369,
+   "from": 0,
+   "to": 1,
+   "tti": 13.984,
+   "prevTti": 14.000255
+  },
+  "danger": {
+   "type": "warnTier",
+   "ms": 2120.6,
+   "t": 23.15,
+   "leadS": 180.021,
+   "from": 1,
+   "to": 2,
+   "tti": 5.997,
+   "prevTti": 6.013619
+  },
+  "dtCautionToDanger": 9.517,
+  "steps": 1389
+ },
+ "warningStart": {
+  "leadS": 14.117,
+  "firstObstacleS": 55,
+  "tti": 5.84,
+  "firstEvent": {
+   "type": "warnTier",
+   "ms": 2124.8,
+   "t": 0.017,
+   "leadS": 14.117,
+   "from": 0,
+   "to": 2,
+   "tti": 5.84
+  },
+  "tier": 2
+ },
+ "surges": {
+  "zones": [
+   {
+    "s": 36,
+    "endS": 52,
+    "mult": 1.08
+   },
+   {
+    "s": 96,
+    "endS": 122,
+    "mult": 1.12
+   },
+   {
+    "s": 190,
+    "endS": 214,
+    "mult": 1.15
+   }
+  ],
+  "results": [
+   {
+    "zone": 0,
+    "s": 36,
+    "endS": 52,
+    "mult": 1.08,
+    "warn": {
+     "t": 1.733,
+     "inSec": 1.998,
+     "leadS": 22.017
+    },
+    "start": {
+     "t": 3.733,
+     "speed": 7.56,
+     "leadS": 36.017
+    },
+    "warnToStartSec": 2,
+    "speedRatio": 1.08,
+    "ratioInRange": true,
+    "ratiosMidZone": [
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08,
+     1.08
+    ],
+    "endEvent": null
+   },
+   {
+    "zone": 1,
+    "s": 96,
+    "endS": 122,
+    "mult": 1.12,
+    "warn": {
+     "t": 1.733,
+     "inSec": 1.998,
+     "leadS": 82.017
+    },
+    "start": {
+     "t": 3.733,
+     "speed": 7.84,
+     "leadS": 96.017
+    },
+    "warnToStartSec": 2,
+    "speedRatio": 1.12,
+    "ratioInRange": true,
+    "ratiosMidZone": [
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12,
+     1.12
+    ],
+    "endEvent": null
+   },
+   {
+    "zone": 2,
+    "s": 190,
+    "endS": 214,
+    "mult": 1.15,
+    "warn": {
+     "t": 1.733,
+     "inSec": 1.998,
+     "leadS": 176.017
+    },
+    "start": {
+     "t": 3.733,
+     "speed": 8.05,
+     "leadS": 190.017
+    },
+    "warnToStartSec": 2,
+    "speedRatio": 1.15,
+    "ratioInRange": true,
+    "ratiosMidZone": [
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15,
+     1.15
+    ],
+    "endEvent": null
+   }
+  ]
+ },
+ "contacts": [
+  {
+   "idx": 0,
+   "kind": "roadblock",
+   "s": 55,
+   "r": 2.702,
+   "edge": 52.2975,
+   "step": 16,
+   "beforeNose": 52.1875,
+   "afterNose": 52.3135,
+   "crossedThisFrame": true,
+   "depthOnTrigger": 0.016,
+   "maxOneStep": 0.126,
+   "failedSameFrame": true,
+   "failT": 1.4,
+   "failEvent": {
+    "type": "fail",
+    "ms": 2130.6,
+    "t": 0.267,
+    "leadS": 49.213,
+    "obs": 0,
+    "kind": "roadblock",
+    "nose": 52.313,
+    "edge": 52.297,
+    "depth": 0.016
+   }
+  },
+  {
+   "idx": 1,
+   "kind": "barrier",
+   "s": 80,
+   "r": 3.105,
+   "edge": 76.895,
+   "step": 18,
+   "beforeNose": 76.8783,
+   "afterNose": 76.995,
+   "crossedThisFrame": true,
+   "depthOnTrigger": 0.1,
+   "maxOneStep": 0.1167,
+   "failedSameFrame": true,
+   "failT": 1.4,
+   "failEvent": {
+    "type": "fail",
+    "ms": 2131.1,
+    "t": 0.3,
+    "leadS": 73.895,
+    "obs": 1,
+    "kind": "barrier",
+    "nose": 76.995,
+    "edge": 76.895,
+    "depth": 0.1
+   }
+  },
+  {
+   "idx": 2,
+   "kind": "widewall",
+   "s": 105,
+   "r": 4.715,
+   "edge": 100.285,
+   "step": 17,
+   "beforeNose": 100.2777,
+   "afterNose": 100.4083,
+   "crossedThisFrame": true,
+   "depthOnTrigger": 0.1233,
+   "maxOneStep": 0.1307,
+   "failedSameFrame": true,
+   "failT": 1.4,
+   "failEvent": {
+    "type": "fail",
+    "ms": 2131.5,
+    "t": 0.283,
+    "leadS": 97.308,
+    "obs": 2,
+    "kind": "widewall",
+    "nose": 100.408,
+    "edge": 100.285,
+    "depth": 0.1233
+   }
+  },
+  {
+   "idx": 3,
+   "kind": "blockade",
+   "s": 130,
+   "r": 3.565,
+   "edge": 126.435,
+   "step": 17,
+   "beforeNose": 126.3857,
+   "afterNose": 126.5023,
+   "crossedThisFrame": true,
+   "depthOnTrigger": 0.0673,
+   "maxOneStep": 0.1167,
+   "failedSameFrame": true,
+   "failT": 1.4,
+   "failEvent": {
+    "type": "fail",
+    "ms": 2132.3,
+    "t": 0.283,
+    "leadS": 123.402,
+    "obs": 3,
+    "kind": "blockade",
+    "nose": 126.502,
+    "edge": 126.435,
+    "depth": 0.0673
+   }
+  },
+  {
+   "idx": 4,
+   "kind": "roadblock",
+   "s": 170,
+   "r": 2.702,
+   "edge": 167.2975,
+   "step": 18,
+   "beforeNose": 167.2808,
+   "afterNose": 167.3975,
+   "crossedThisFrame": true,
+   "depthOnTrigger": 0.1,
+   "maxOneStep": 0.1167,
+   "failedSameFrame": true,
+   "failT": 1.4,
+   "failEvent": {
+    "type": "fail",
+    "ms": 2133.3,
+    "t": 0.3,
+    "leadS": 164.298,
+    "obs": 4,
+    "kind": "roadblock",
+    "nose": 167.398,
+    "edge": 167.298,
+    "depth": 0.1
+   }
+  },
+  {
+   "idx": 5,
+   "kind": "roadblock",
+   "s": 176,
+   "r": 2.702,
+   "edge": 173.2975,
+   "step": 18,
+   "beforeNose": 173.2808,
+   "afterNose": 173.3975,
+   "crossedThisFrame": true,
+   "depthOnTrigger": 0.1,
+   "maxOneStep": 0.1167,
+   "failedSameFrame": true,
+   "failT": 1.4,
+   "failEvent": {
+    "type": "fail",
+    "ms": 2133.5,
+    "t": 0.3,
+    "leadS": 170.298,
+    "obs": 5,
+    "kind": "roadblock",
+    "nose": 173.398,
+    "edge": 173.298,
+    "depth": 0.1
+   }
+  },
+  {
+   "idx": 6,
+   "kind": "roadblock",
+   "s": 182,
+   "r": 2.702,
+   "edge": 179.2975,
+   "step": 18,
+   "beforeNose": 179.2808,
+   "afterNose": 179.3975,
+   "crossedThisFrame": true,
+   "depthOnTrigger": 0.1,
+   "maxOneStep": 0.1167,
+   "failedSameFrame": true,
+   "failT": 1.4,
+   "failEvent": {
+    "type": "fail",
+    "ms": 2133.6,
+    "t": 0.3,
+    "leadS": 176.298,
+    "obs": 6,
+    "kind": "roadblock",
+    "nose": 179.398,
+    "edge": 179.298,
+    "depth": 0.1
+   }
+  },
+  {
+   "idx": 7,
+   "kind": "drums",
+   "s": 188,
+   "r": 2.645,
+   "edge": 185.355,
+   "step": 18,
+   "beforeNose": 185.3383,
+   "afterNose": 185.455,
+   "crossedThisFrame": true,
+   "depthOnTrigger": 0.1,
+   "maxOneStep": 0.1167,
+   "failedSameFrame": true,
+   "failT": 1.4,
+   "failEvent": {
+    "type": "fail",
+    "ms": 2133.8,
+    "t": 0.3,
+    "leadS": 182.355,
+    "obs": 7,
+    "kind": "drums",
+    "nose": 185.455,
+    "edge": 185.355,
+    "depth": 0.1
+   }
+  },
+  {
+   "idx": 8,
+   "kind": "roadblock",
+   "s": 222,
+   "r": 2.702,
+   "edge": 219.2975,
+   "step": 18,
+   "beforeNose": 219.2808,
+   "afterNose": 219.3975,
+   "crossedThisFrame": true,
+   "depthOnTrigger": 0.1,
+   "maxOneStep": 0.1167,
+   "failedSameFrame": true,
+   "failT": 1.4,
+   "failEvent": {
+    "type": "fail",
+    "ms": 2134,
+    "t": 0.3,
+    "leadS": 216.298,
+    "obs": 8,
+    "kind": "roadblock",
+    "nose": 219.398,
+    "edge": 219.298,
+    "depth": 0.1
+   }
+  }
+ ],
+ "capture": {
+  "viewport": [
+   1280,
+   720
+  ],
+  "canvas": [
+   1280,
+   720
+  ],
+  "trainBluePalette": "#2B6FD6",
+  "boilerColor": "#2B6FD6",
+  "boilerWorld": [
+   -9.343,
+   2.55,
+   26.265
+  ],
+  "boilerScreen": [
+   566,
+   241.3
+  ],
+  "boilerPixel": [
+   69,
+   144,
+   192
+  ],
+  "pixelBlueDominant": true,
+  "trainY": 0.6,
+  "railTop": 0.6,
+  "railTopGLB": 0.6000000238418579,
+  "wheelBottom": 0.6,
+  "wheelOnRail": true,
+  "profileS": 209.5,
+  "carPositions": [
+   {
+    "kind": "loco",
+    "s": 209.5,
+    "pos": [
+     -10.34,
+     0.6,
+     26.3
+    ]
+   },
+   {
+    "kind": "wagon",
+    "s": 203.4,
+    "pos": [
+     -16.44,
+     0.6,
+     26.5
+    ]
+   },
+   {
+    "kind": "wagon",
+    "s": 197.3,
+    "pos": [
+     -22.54,
+     0.6,
+     26.62
+    ]
+   },
+   {
+    "kind": "wagon",
+    "s": 191.2,
+    "pos": [
+     -28.64,
+     0.6,
+     26.55
+    ]
+   }
+  ]
+ },
+ "invariants": {
+  "outlineCount": 296,
+  "outlinePx": 2.5,
+  "exposure": 0.9,
+  "camera": {
+   "dist": 11.5,
+   "height": 6.2,
+   "fovDeg": 50,
+   "lookAhead": 15,
+   "lateral": 1.6
+  },
+  "audio": {
+   "music": 0.6,
+   "sfx": 0.8
+  },
+  "cameraMode": 0,
+  "trainY": 0.6,
+  "railTop": 0.6
+ },
+ "gates": {
+  "0. trainY derived from GLB railTop (0.60), not the procedural 0.74": true,
+  "1. train runs s=0 -> final in N s, deviation <= 0.3 u": true,
+  "2. caution 14 s / danger 6 s in the timestamped event log": true,
+  "3. surge [8%,15%] 3/3, warning 2 s +-0.2": true,
+  "4. standing obstacle contact -> same-frame defeat, 9/9": true,
+  "5. 1280x720 capture: #2B6FD6 loco on the GLB rail": true,
+  "6. 0 console/page errors": true
+ },
+ "pass": true,
+ "errors": []
+}

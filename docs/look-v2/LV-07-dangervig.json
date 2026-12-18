@@ -1,0 +1,346 @@
+{
+  "target": "src-v2/index.html",
+  "frames": 90,
+  "tierAtStart": 0,
+  "ttiAtStart": null,
+  "vignetteOpacityFirstFrame": 0,
+  "vignetteMaxOpacity": 0,
+  "vignetteOnFrames": 0,
+  "onOffFlips": 0,
+  "luma": {
+    "firstFrame": 0.3038,
+    "meanWithoutVignette": 0.331,
+    "meanWithVignette": null,
+    "delta": null
+  },
+  "samples": [
+    {
+      "t": 0.622,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3038
+    },
+    {
+      "t": 0.631,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3039
+    },
+    {
+      "t": 0.644,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3039
+    },
+    {
+      "t": 0.653,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3039
+    },
+    {
+      "t": 0.663,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.304
+    },
+    {
+      "t": 0.672,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3041
+    },
+    {
+      "t": 0.683,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3041
+    },
+    {
+      "t": 0.692,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3041
+    },
+    {
+      "t": 0.701,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3041
+    },
+    {
+      "t": 0.712,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3042
+    },
+    {
+      "t": 0.721,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3043
+    },
+    {
+      "t": 0.73,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3044
+    },
+    {
+      "t": 0.741,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3044
+    },
+    {
+      "t": 0.75,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3044
+    },
+    {
+      "t": 0.759,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3044
+    },
+    {
+      "t": 0.769,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3044
+    },
+    {
+      "t": 0.779,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3044
+    },
+    {
+      "t": 0.788,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3044
+    },
+    {
+      "t": 0.797,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3044
+    },
+    {
+      "t": 0.807,
+      "tier": 0,
+      "tti": null,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3062
+    },
+    {
+      "t": 0.836,
+      "tier": 2,
+      "tti": 5.64,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3051
+    },
+    {
+      "t": 0.844,
+      "tier": 2,
+      "tti": 5.64,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3061
+    },
+    {
+      "t": 0.864,
+      "tier": 2,
+      "tti": 5.62,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3121
+    },
+    {
+      "t": 0.873,
+      "tier": 2,
+      "tti": 5.61,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3152
+    },
+    {
+      "t": 0.882,
+      "tier": 2,
+      "tti": 5.59,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3181
+    },
+    {
+      "t": 0.895,
+      "tier": 2,
+      "tti": 5.59,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3215
+    },
+    {
+      "t": 0.904,
+      "tier": 2,
+      "tti": 5.57,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3233
+    },
+    {
+      "t": 0.912,
+      "tier": 2,
+      "tti": 5.57,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3241
+    },
+    {
+      "t": 0.921,
+      "tier": 2,
+      "tti": 5.56,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3243
+    },
+    {
+      "t": 0.929,
+      "tier": 2,
+      "tti": 5.56,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3245
+    },
+    {
+      "t": 0.937,
+      "tier": 2,
+      "tti": 5.54,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3244
+    },
+    {
+      "t": 0.945,
+      "tier": 2,
+      "tti": 5.54,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.324
+    },
+    {
+      "t": 0.953,
+      "tier": 2,
+      "tti": 5.52,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3236
+    },
+    {
+      "t": 0.961,
+      "tier": 2,
+      "tti": 5.52,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3232
+    },
+    {
+      "t": 0.969,
+      "tier": 2,
+      "tti": 5.51,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3229
+    },
+    {
+      "t": 0.977,
+      "tier": 2,
+      "tti": 5.51,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3228
+    },
+    {
+      "t": 0.985,
+      "tier": 2,
+      "tti": 5.49,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.323
+    },
+    {
+      "t": 0.993,
+      "tier": 2,
+      "tti": 5.49,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3235
+    },
+    {
+      "t": 1.001,
+      "tier": 2,
+      "tti": 5.47,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3237
+    },
+    {
+      "t": 1.01,
+      "tier": 2,
+      "tti": 5.47,
+      "survig": 0,
+      "display": "block",
+      "luma": 0.3242
+    }
+  ],
+  "errors": {
+    "consoleErrors": [],
+    "consoleWarningsCount": 0,
+    "consoleWarnings": [],
+    "webglWarnings": [],
+    "pageErrors": [],
+    "totalErrors": 0
+  }
+}

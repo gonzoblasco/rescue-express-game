@@ -1,0 +1,351 @@
+{
+  "slice": "LV-00",
+  "title": "Contract and test bank — gate evidence",
+  "date": "2026-12-11T22:29:30.301Z",
+  "baseCommit": "a36e5b1",
+  "target": "dist/rescue-express-v1.html",
+  "gates": {
+    "oracle-frozen": {
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "path": "dist/rescue-express-v1.html",
+        "bytes": 2169473,
+        "sha256": "0f6a5e6989c69bc3c52ee57ccdc02e117f8646487780d1bb180f23341c6e3c20",
+        "expected": {
+          "bytes": 2169473,
+          "sha256": "0f6a5e6989c69bc3c52ee57ccdc02e117f8646487780d1bb180f23341c6e3c20"
+        }
+      }
+    },
+    "metrics": {
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "frameP50": 2.4,
+        "frameP95": 2.9,
+        "frameP99": 4.5,
+        "drawsMax": 1053,
+        "trianglesMax": 81524,
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 1,
+          "consoleWarnings": [
+            "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+          ],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "limits": {
+          "p95": 16.7,
+          "p99ReportedOnlyAtLV00": 20,
+          "p99GateFrom": "LV-01",
+          "draws": 1100,
+          "triangles": 300000,
+          "errors": 0
+        },
+        "method": "render()+gl.finish() synchronous; GPU-complete. rAF deltas are reported but are compositor-paced in headless Chromium.",
+        "title": {
+          "frame": {
+            "n": 120,
+            "min": 2.1,
+            "p50": 2.4,
+            "p90": 2.8,
+            "p95": 2.8,
+            "p99": 3,
+            "max": 3.5,
+            "mean": 2.417
+          },
+          "raf": {
+            "n": 118,
+            "min": 0.4,
+            "p50": 14,
+            "p90": 30.7,
+            "p95": 33.7,
+            "p99": 34.8,
+            "max": 35.9,
+            "mean": 14.808
+          },
+          "draws": {
+            "n": 120,
+            "min": 1032,
+            "p50": 1032,
+            "p90": 1032,
+            "p95": 1032,
+            "p99": 1032,
+            "max": 1032,
+            "mean": 1032,
+            "last": 1032
+          },
+          "triangles": {
+            "n": 120,
+            "min": 80050,
+            "p50": 80050,
+            "p90": 80050,
+            "p95": 80050,
+            "p99": 80050,
+            "max": 80050,
+            "mean": 80050,
+            "last": 80050
+          }
+        },
+        "gameplay": {
+          "frame": {
+            "n": 180,
+            "min": 2.1,
+            "p50": 2.4,
+            "p90": 2.8,
+            "p95": 2.9,
+            "p99": 4.5,
+            "max": 4.9,
+            "mean": 2.452
+          },
+          "raf": {
+            "n": 118,
+            "min": 0.8,
+            "p50": 9.5,
+            "p90": 58,
+            "p95": 92.3,
+            "p99": 134.9,
+            "max": 173.7,
+            "mean": 21.818
+          },
+          "draws": {
+            "n": 180,
+            "min": 1053,
+            "p50": 1053,
+            "p90": 1053,
+            "p95": 1053,
+            "p99": 1053,
+            "max": 1053,
+            "mean": 1053,
+            "last": 1053
+          },
+          "triangles": {
+            "n": 180,
+            "min": 81524,
+            "p50": 81524,
+            "p90": 81524,
+            "p95": 81524,
+            "p99": 81524,
+            "max": 81524,
+            "mean": 81524,
+            "last": 81524
+          }
+        },
+        "qaReadback": {
+          "method": "render + 1x1 readPixels + gl.finish",
+          "ms": {
+            "n": 40,
+            "min": 9.1,
+            "p50": 12.8,
+            "p90": 15.3,
+            "p95": 15.9,
+            "p99": 16.2,
+            "max": 16.2,
+            "mean": 12.46
+          }
+        },
+        "payload": {
+          "transferSize": 653309,
+          "encodedBodySize": 653009,
+          "decodedBodySize": 2169473
+        },
+        "memory": {
+          "jsHeap": {
+            "usedJSHeapSize": 21862377,
+            "totalJSHeapSize": 55127037,
+            "jsHeapSizeLimit": 4395630592
+          },
+          "renderer": null,
+          "devicePixelRatio": 1,
+          "canvas": {
+            "width": 1280,
+            "height": 720,
+            "cssWidth": 1280,
+            "cssHeight": 720
+          }
+        }
+      }
+    },
+    "trace-replayable": {
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "events": 9,
+        "path": true,
+        "surges": 3,
+        "results": true,
+        "hull": {
+          "minBall": 6.2,
+          "minDrawn": 3.937,
+          "minClear": 0.05,
+          "samples": 1924,
+          "cinematic": {
+            "minBall": 1000000000,
+            "minDrawn": 1000000000,
+            "minDebris": 1000000000,
+            "reflects": 0
+          }
+        },
+        "score": 4620,
+        "simSec": [
+          32.067,
+          32.067
+        ],
+        "note": "Two fresh pages, same input; the trace must repeat exactly. A drift means nondeterminism in gameplay or measurement.",
+        "pathSamples": 128,
+        "rescues": 1,
+        "rescueTotal": 2,
+        "medal": "silver",
+        "remaining": 0,
+        "screenAfter": "RESULTS",
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "file": "docs/look-v2/LV-00-trace-v1.json"
+      }
+    },
+    "full-run-smoke": {
+      "pass": true,
+      "detail": {
+        "abort": null,
+        "events": "9/9",
+        "remaining": 0,
+        "results": {
+          "score": 4620,
+          "medal": "silver",
+          "contractsMet": 1,
+          "rescues": 1,
+          "rescueTotal": 2
+        },
+        "screenAfter": "RESULTS",
+        "nan": [],
+        "errors": {
+          "consoleErrors": [],
+          "consoleWarningsCount": 0,
+          "consoleWarnings": [],
+          "webglWarnings": [],
+          "pageErrors": [],
+          "totalErrors": 0
+        },
+        "shot": "shots/look-v2/LV-00-v1-results.png"
+      }
+    },
+    "parity-bank": {
+      "pass": true,
+      "detail": {
+        "events": "9/9",
+        "maxClearDeltaSec": 0,
+        "maxTrainDeltaUnits": 0,
+        "maxPathDeltaUnits": 0,
+        "pathSamples": "128",
+        "surges": 3,
+        "rescues": 1,
+        "score": 4620,
+        "medal": "silver",
+        "hullMin": 3.937,
+        "errors": 0,
+        "abort": null
+      }
+    },
+    "contract-covered": {
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "doc": "docs/look-v2/RENDER-CONTRACT.md",
+        "tokens": 58,
+        "missing": [],
+        "measured": {
+          "glLines": 130,
+          "glOccurrences": 289,
+          "readPixels": 3
+        }
+      }
+    },
+    "budgets-documented": {
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "planSectionFound": true,
+        "tbd": false,
+        "missingPlan": [],
+        "missingContract": [],
+        "note": "BUILD-PLAN §2 is the source of the hard gates; RENDER-CONTRACT quotes them so the backend cannot drift."
+      }
+    },
+    "skeleton-clean": {
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "dirs": [
+          "src-v2",
+          "assets-v2",
+          "tools-v2",
+          "docs/look-v2"
+        ],
+        "missingDirs": [],
+        "files": [
+          "src-v2/README.md",
+          "assets-v2/README.md",
+          "tools-v2/README.md",
+          "docs/look-v2/BUILD-PLAN.md",
+          "docs/look-v2/RENDER-CONTRACT.md"
+        ],
+        "missingFiles": [],
+        "gameDiffClean": true,
+        "gameWorkingTreeClean": true,
+        "gameStatus": ""
+      }
+    },
+    "trace-file-replay": {
+      "pass": true,
+      "detail": {
+        "events": "9/9",
+        "maxClearDeltaSec": 0,
+        "maxTrainDeltaUnits": 0,
+        "maxPathDeltaUnits": 0,
+        "pathSamples": "128",
+        "surges": 3,
+        "rescues": 1,
+        "score": 4620,
+        "medal": "silver",
+        "hullMin": 3.937,
+        "errors": 0,
+        "abort": null
+      }
+    }
+  },
+  "pass": true,
+  "files": {
+    "baseline": "docs/look-v2/LV-00-baseline.json",
+    "trace": "docs/look-v2/LV-00-trace-v1.json",
+    "evidence": "docs/look-v2/LV-00-gate-evidence.json",
+    "contract": "docs/look-v2/RENDER-CONTRACT.md",
+    "plan": "docs/look-v2/BUILD-PLAN.md",
+    "resultsShot": "shots/look-v2/LV-00-v1-results.png"
+  },
+  "summary": {
+    "frameP50": 2.4,
+    "frameP95": 2.9,
+    "draws": 1053,
+    "triangles": 81524,
+    "payloadMB": 0.62,
+    "decodedMB": 2.07,
+    "jsHeapMB": 20.8,
+    "errors": 0,
+    "events": "9/9",
+    "score": 4620,
+    "medal": "silver",
+    "hullMin": 3.937,
+    "hullLogical": 6.2,
+    "pathSamples": 128,
+    "deterministic": true
+  }
+}

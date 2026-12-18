@@ -34,8 +34,7 @@ const TOL = {
 /* PAGE-SIDE deterministic bot. Copied from RE-11 (proven 9/9) and extended  */
 /* with trace capture. No obstacle is forced; no car position is poked.      */
 /* ------------------------------------------------------------------------ */
-function pageFullRunTrace(opts) {
-  const OPTS = opts || {};
+function pageFullRunTrace() {
   const STEP = 1 / 60;
   const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
   const routeSOf = (x, z) => {
@@ -113,7 +112,7 @@ function pageFullRunTrace(opts) {
   if (typeof resetHullStats === 'function') resetHullStats();
 
   const list = [...obstacles].sort((a, b) => a.s - b.s);
-  const mode = o => (o.kind === 'roadblock' && (o.s === 55 || (OPTS && OPTS.ramRoadblocks))) ? 'ram' : 'swing';
+  const mode = o => (o.kind === 'roadblock' && o.s === 55) ? 'ram' : 'swing';
   const log = [];
   let abort = null;
 
@@ -132,8 +131,7 @@ function pageFullRunTrace(opts) {
       for (const a of [3, 6, 9, 12]) turn = Math.max(turn, Math.abs(wrap(at(cs + a).heading - h0)));
       let want = turn > 1.9 ? 3.6 : turn > 1.2 ? 4.5 : turn > .6 ? 7 : turn > .3 ? 10 : 14;
       if (Math.abs(err) > .5) want = Math.min(want, 5);
-      keys.w = sp < want; keys.s = sp > want + 1.4; keys.a = err > .04; keys.d = err < -.04;
-      keys[' '] = !!(OPTS && OPTS.boost) && Math.abs(err) < .25 && sp < want - 1.0 && G.boost.meter > 0.15;
+      keys.w = sp < want; keys.s = sp > want + 1.4; keys.a = err > .04; keys.d = err < -.04; keys[' '] = false;
       stepT();
       if (G.run.failT >= 0 || G.screen !== 'PLAYING') {
         abort = { type: 'fail-drive', o: o.kind, steps, car: [...G.car.pos], convoyS: G.level.convoyS };

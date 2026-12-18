@@ -1,0 +1,829 @@
+{
+  "slice": "LV-05a",
+  "title": "Hero props part 1 — demolition truck + locomotive/wagons",
+  "ranAt": "2026-12-14T10:49:51.806Z",
+  "baseCommit": "debdd132f044fe7b8cb9d99256a24c2a10896247",
+  "scope": [
+    "truck",
+    "train-loco",
+    "train-wagon"
+  ],
+  "gates": {
+    "v1-frozen": {
+      "pass": true,
+      "srcSha256": "8070bea4cb33f3d6c45a3486354d800574d4c30cbbd9e30e0324eacf79642557",
+      "distSha256": "0f6a5e6989c69bc3c52ee57ccdc02e117f8646487780d1bb180f23341c6e3c20"
+    },
+    "glb-budget": {
+      "pass": true,
+      "maxBytes": 2097152,
+      "assets": {
+        "truck": {
+          "file": "truck.glb",
+          "bytes": 988876,
+          "sha256": "5509f4ae3c2249d5cdeb542f95c8ba189f651a3fcc087522401847f70fe95a4f",
+          "shaMatchesManifest": true,
+          "triangles": 26636,
+          "shells": 242,
+          "openEdges": 0,
+          "materials": [
+            "MAT_hero_chrome__trim",
+            "MAT_hero_emissive__warm",
+            "MAT_hero_glass__lens",
+            "MAT_hero_metal__raw",
+            "MAT_hero_paint__metal",
+            "MAT_hero_rubber__tyre",
+            "MAT_hero_wood__painted"
+          ],
+          "bytesPass": true
+        },
+        "train-loco": {
+          "file": "train-loco.glb",
+          "bytes": 624688,
+          "sha256": "2df3ab6621363d66a0a1a986c846af91ee0bef3eb00eb0adaa0abaaebb1d4909",
+          "shaMatchesManifest": true,
+          "triangles": 19284,
+          "shells": 122,
+          "openEdges": 0,
+          "materials": [
+            "MAT_hero_chrome__trim",
+            "MAT_hero_emissive__warm",
+            "MAT_hero_glass__lens",
+            "MAT_hero_metal__raw",
+            "MAT_hero_paint__metal"
+          ],
+          "bytesPass": true
+        },
+        "train-wagon": {
+          "file": "train-wagon.glb",
+          "bytes": 710336,
+          "sha256": "567fcfc7ba48db3ca1753bfc2fcd1824bb0704a5fb45fcc46d438db1a07a558b",
+          "shaMatchesManifest": true,
+          "triangles": 21332,
+          "shells": 150,
+          "openEdges": 0,
+          "materials": [
+            "MAT_hero_body__tint",
+            "MAT_hero_chrome__trim",
+            "MAT_hero_glass__lens",
+            "MAT_hero_metal__raw",
+            "MAT_hero_paint__metal",
+            "MAT_hero_wood__painted"
+          ],
+          "bytesPass": true
+        }
+      },
+      "note": "GLB size and shells checked per asset"
+    },
+    "textures": {
+      "pass": true,
+      "bytes": 0,
+      "maxBytes": 2097152,
+      "imageBuffers": 0,
+      "note": "livery is vertex colour (COLOR_0) + PBR factors; no image maps"
+    },
+    "triangles": {
+      "pass": true,
+      "authored": 67252,
+      "max": 80000,
+      "perAsset": {
+        "truck": 26636,
+        "train-loco": 19284,
+        "train-wagon": 21332
+      },
+      "note": "wagon GLB is instanced 3x; runtime triangles are reported in perf"
+    },
+    "shells-manifold": {
+      "pass": true,
+      "openEdges": 0,
+      "note": "closed shells: outline shells are possible without holes"
+    },
+    "pbr": {
+      "pass": true,
+      "materials": [
+        {
+          "name": "MAT_hero_paint__metal",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0.2800000011920929,
+          "roughness": 0.30000001192092896,
+          "vertexColors": true,
+          "clearcoat": 0.550000011920929,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_metal__raw",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0.9200000166893005,
+          "roughness": 0.30000001192092896,
+          "vertexColors": true,
+          "clearcoat": 0,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_chrome__trim",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 1,
+          "roughness": 0.10000000149011612,
+          "vertexColors": true,
+          "clearcoat": 0.30000001192092896,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_glass__lens",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0.07999999821186066,
+          "roughness": 0.10000000149011612,
+          "vertexColors": true,
+          "clearcoat": 0.699999988079071,
+          "sheen": 0,
+          "emissive": "14252a",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_emissive__warm",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0,
+          "roughness": 0.4000000059604645,
+          "vertexColors": true,
+          "clearcoat": 0,
+          "sheen": 0,
+          "emissive": "ffd9a0",
+          "emissiveIntensity": 4
+        },
+        {
+          "name": "MAT_hero_wood__painted",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0,
+          "roughness": 0.550000011920929,
+          "vertexColors": true,
+          "clearcoat": 0.20000000298023224,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_rubber__tyre",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0,
+          "roughness": 0.8799999952316284,
+          "vertexColors": true,
+          "clearcoat": 0,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_paint__metal",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0.2800000011920929,
+          "roughness": 0.30000001192092896,
+          "vertexColors": true,
+          "clearcoat": 0.550000011920929,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_metal__raw",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0.9200000166893005,
+          "roughness": 0.30000001192092896,
+          "vertexColors": true,
+          "clearcoat": 0,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_chrome__trim",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 1,
+          "roughness": 0.10000000149011612,
+          "vertexColors": true,
+          "clearcoat": 0.30000001192092896,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_emissive__warm",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0,
+          "roughness": 0.4000000059604645,
+          "vertexColors": true,
+          "clearcoat": 0,
+          "sheen": 0,
+          "emissive": "ffd9a0",
+          "emissiveIntensity": 4
+        },
+        {
+          "name": "MAT_hero_glass__lens",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0.07999999821186066,
+          "roughness": 0.10000000149011612,
+          "vertexColors": true,
+          "clearcoat": 0.699999988079071,
+          "sheen": 0,
+          "emissive": "14252a",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_wood__painted",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0,
+          "roughness": 0.550000011920929,
+          "vertexColors": true,
+          "clearcoat": 0.20000000298023224,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_metal__raw",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0.9200000166893005,
+          "roughness": 0.30000001192092896,
+          "vertexColors": true,
+          "clearcoat": 0,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_body__tint",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0.18000000715255737,
+          "roughness": 0.3400000035762787,
+          "vertexColors": true,
+          "clearcoat": 0.44999998807907104,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_paint__metal",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0.2800000011920929,
+          "roughness": 0.30000001192092896,
+          "vertexColors": true,
+          "clearcoat": 0.550000011920929,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_glass__lens",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0.07999999821186066,
+          "roughness": 0.10000000149011612,
+          "vertexColors": true,
+          "clearcoat": 0.699999988079071,
+          "sheen": 0,
+          "emissive": "14252a",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_chrome__trim",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 1,
+          "roughness": 0.10000000149011612,
+          "vertexColors": true,
+          "clearcoat": 0.30000001192092896,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_body__tint",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0.18000000715255737,
+          "roughness": 0.3400000035762787,
+          "vertexColors": true,
+          "clearcoat": 0.44999998807907104,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        },
+        {
+          "name": "MAT_hero_body__tint",
+          "type": "MeshPhysicalMaterial",
+          "metalness": 0.18000000715255737,
+          "roughness": 0.3400000035762787,
+          "vertexColors": true,
+          "clearcoat": 0.44999998807907104,
+          "sheen": 0,
+          "emissive": "000000",
+          "emissiveIntensity": 1
+        }
+      ],
+      "summary": {
+        "count": 20,
+        "chromeLike": 6,
+        "roughnessRange": [
+          0.10000000149011612,
+          0.8799999952316284
+        ],
+        "emissiveLamps": 2
+      }
+    },
+    "performance": {
+      "pass": true,
+      "frames": 120,
+      "p50": 3,
+      "p95": 3.5,
+      "p99": 3.6,
+      "max": 3.6,
+      "draws": {
+        "n": 120,
+        "min": 290,
+        "p50": 290,
+        "p90": 290,
+        "p95": 290,
+        "p99": 290,
+        "max": 290,
+        "mean": 290,
+        "last": 290
+      },
+      "triangles": {
+        "n": 120,
+        "min": 284356,
+        "p50": 284356,
+        "p90": 284356,
+        "p95": 284356,
+        "p99": 284356,
+        "max": 284356,
+        "mean": 284356,
+        "last": 284356
+      },
+      "budget": {
+        "p95": 16.7,
+        "p99": 20,
+        "triangles": 300000
+      }
+    },
+    "hull-ball": {
+      "pass": true,
+      "contract": {
+        "hullR": 2.6,
+        "ballR": 0.74,
+        "min": 3.34,
+        "units": "sim units (1 u = 5 cm)"
+      },
+      "measured": {
+        "samples": 260,
+        "swings": 4,
+        "minHullMetres": 0.2154,
+        "minDrawnUnits": 4.3089,
+        "maxHeroVsDrawnMetres": 0,
+        "minBallClearUnits": 0.05
+      },
+      "note": "the drawn ball is the same chain node the v1 visual used; delta <= 2 mm means the hero cannot penetrate where the sim does not"
+    },
+    "contact-shadows": {
+      "pass": true,
+      "blobs": 5,
+      "entries": [
+        {
+          "x": 0.9072,
+          "y": 0.0015,
+          "z": -0.6448,
+          "w": 0.15,
+          "d": 0.255,
+          "opacity": 0.62,
+          "visible": true
+        },
+        {
+          "x": 0.7623,
+          "y": 0.0015,
+          "z": -0.803,
+          "w": 0.145,
+          "d": 0.295,
+          "opacity": 0.62,
+          "visible": true
+        },
+        {
+          "x": 0.4576,
+          "y": 0.0015,
+          "z": -0.7883,
+          "w": 0.145,
+          "d": 0.295,
+          "opacity": 0.62,
+          "visible": true
+        },
+        {
+          "x": 0.1528,
+          "y": 0.0015,
+          "z": -0.777,
+          "w": 0.145,
+          "d": 0.295,
+          "opacity": 0.62,
+          "visible": true
+        },
+        {
+          "x": -0.1522,
+          "y": 0.0015,
+          "z": -0.775,
+          "w": 0.145,
+          "d": 0.295,
+          "opacity": 0.62,
+          "visible": true
+        }
+      ],
+      "note": "blob under the truck and each train car, <= 4 mm above the floor, opacity 0.62"
+    },
+    "errors": {
+      "pass": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "webglWarnings": []
+    },
+    "payload": {
+      "pass": true,
+      "decodedMB": 7.16,
+      "transferMB": 4.99,
+      "budgetMB": 12,
+      "heroMB": 2.22
+    },
+    "captures": {
+      "pass": true,
+      "count": 11,
+      "files": [
+        "01-live-1s",
+        "01b-live-play",
+        "02-truck-34",
+        "02b-truck-34-noh",
+        "03-wheel",
+        "04-train",
+        "04b-train-noh",
+        "05-wagon",
+        "06-contact",
+        "06b-contact-off",
+        "07-swing"
+      ]
+    },
+    "silhouette-720p-1s": {
+      "pass": true,
+      "reference": "1280x720; diff against the identical pose with heroes hidden",
+      "truck": {
+        "box": {
+          "x": 0,
+          "y": 77,
+          "w": 891,
+          "h": 642
+        },
+        "boxPixels": 572022,
+        "heroPixels": 228371,
+        "heroRatio": 0.3992,
+        "meanDelta": 0.2808,
+        "interiorLumaStd": 0.254,
+        "pass": true
+      },
+      "train": {
+        "box": {
+          "x": 129,
+          "y": 142,
+          "w": 787,
+          "h": 439
+        },
+        "boxPixels": 345493,
+        "heroPixels": 162506,
+        "heroRatio": 0.4704,
+        "meanDelta": 0.3222,
+        "interiorLumaStd": 0.1784,
+        "pass": true
+      },
+      "liveFirstSecond": {
+        "truckBox": {
+          "x": 575,
+          "y": 277,
+          "w": 299,
+          "h": 423
+        },
+        "trainBox": {
+          "x": 0,
+          "y": 0,
+          "w": 761,
+          "h": 174
+        },
+        "note": "both heroes are on screen one second into play"
+      }
+    },
+    "board": {
+      "pass": true,
+      "file": "shots/look-v2/LV-05a/BOARD-lv05a.png",
+      "cells": [
+        "target (look-v2)",
+        "01b-live-play",
+        "02-truck-34",
+        "03-wheel",
+        "04-train",
+        "05-wagon",
+        "07-swing"
+      ],
+      "target": {
+        "meanLuma": 0.2443,
+        "meanSat": 0.1159
+      },
+      "shipped": [
+        {
+          "name": "01b-live-play",
+          "meanLuma": 0.3348,
+          "meanSat": 0.1173
+        },
+        {
+          "name": "04-train",
+          "meanLuma": 0.2809,
+          "meanSat": 0.1049
+        }
+      ]
+    },
+    "parity": {
+      "pass": true,
+      "summary": {
+        "events": "9/9",
+        "maxClearDeltaSec": 0,
+        "maxTrainDeltaUnits": 0,
+        "maxPathDeltaUnits": 0,
+        "pathSamples": "128",
+        "surges": 3,
+        "rescues": 1,
+        "score": 4620,
+        "medal": "silver",
+        "hullMin": 3.937,
+        "errors": 0,
+        "abort": null
+      },
+      "failed": []
+    },
+    "draws": {
+      "pass": true,
+      "heroDraws": 57,
+      "totalDrawsP95": 290,
+      "budget": {
+        "heroes": 120,
+        "total": 300
+      },
+      "closeTarget": 250,
+      "note": "v1 obstacle proxies stay in 05a by design; LV-05b replaces them and closes the 250 ramp"
+    }
+  },
+  "summary": {
+    "pass": true,
+    "failed": [],
+    "heroTris": 109916,
+    "authoredTris": 67252,
+    "assetsMB": 2.22
+  },
+  "runtime": {
+    "assets": [
+      "train-wagon",
+      "truck",
+      "train-loco"
+    ],
+    "stats": {
+      "heroDraws": 57,
+      "heroTris": 109916,
+      "shells": 0,
+      "contact": 5
+    },
+    "heroTris": 109916,
+    "boxes": {
+      "truck": {
+        "x": 0,
+        "y": 321,
+        "w": 576,
+        "h": 398
+      },
+      "train": {
+        "x": 1279,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "canvas": {
+        "w": 1280,
+        "h": 720
+      }
+    },
+    "materialSlots": 18,
+    "materials": [
+      "train-wagon:MAT_hero_body__tint",
+      "train-wagon:MAT_hero_chrome__trim",
+      "train-wagon:MAT_hero_glass__lens",
+      "train-wagon:MAT_hero_metal__raw",
+      "train-wagon:MAT_hero_paint__metal",
+      "train-wagon:MAT_hero_wood__painted",
+      "truck:MAT_hero_chrome__trim",
+      "truck:MAT_hero_emissive__warm",
+      "truck:MAT_hero_glass__lens",
+      "truck:MAT_hero_metal__raw",
+      "truck:MAT_hero_paint__metal",
+      "truck:MAT_hero_rubber__tyre",
+      "truck:MAT_hero_wood__painted",
+      "train-loco:MAT_hero_chrome__trim",
+      "train-loco:MAT_hero_emissive__warm",
+      "train-loco:MAT_hero_glass__lens",
+      "train-loco:MAT_hero_metal__raw",
+      "train-loco:MAT_hero_paint__metal"
+    ],
+    "contactShadows": 5,
+    "look": {
+      "calls": 290,
+      "triangles": 284356,
+      "memory": {
+        "geometries": 210,
+        "textures": 23,
+        "programs": 31
+      }
+    }
+  },
+  "perf": {
+    "renderCostMs": {
+      "n": 120,
+      "min": 2.8,
+      "p50": 3,
+      "p90": 3.3,
+      "p95": 3.5,
+      "p99": 3.6,
+      "max": 3.6,
+      "mean": 3.051
+    },
+    "rafDeltaMs": {
+      "n": 118,
+      "min": 2.5,
+      "p50": 4,
+      "p90": 6.2,
+      "p95": 11.6,
+      "p99": 65.7,
+      "max": 135.3,
+      "mean": 6.335
+    },
+    "rafOnePercentLow": 100.5,
+    "draws": {
+      "n": 120,
+      "min": 290,
+      "p50": 290,
+      "p90": 290,
+      "p95": 290,
+      "p99": 290,
+      "max": 290,
+      "mean": 290,
+      "last": 290
+    },
+    "triangles": {
+      "n": 120,
+      "min": 284356,
+      "p50": 284356,
+      "p90": 284356,
+      "p95": 284356,
+      "p99": 284356,
+      "max": 284356,
+      "mean": 284356,
+      "last": 284356
+    }
+  },
+  "parity": {
+    "summary": {
+      "events": "9/9",
+      "maxClearDeltaSec": 0,
+      "maxTrainDeltaUnits": 0,
+      "maxPathDeltaUnits": 0,
+      "pathSamples": "128",
+      "surges": 3,
+      "rescues": 1,
+      "score": 4620,
+      "medal": "silver",
+      "hullMin": 3.937,
+      "errors": 0,
+      "abort": null
+    },
+    "pass": true
+  },
+  "metrics": {
+    "slice": "LV-05a",
+    "silhouette": {
+      "reference": "1280x720; diff against the identical pose with heroes hidden",
+      "truck": {
+        "box": {
+          "x": 0,
+          "y": 77,
+          "w": 891,
+          "h": 642
+        },
+        "boxPixels": 572022,
+        "heroPixels": 228371,
+        "heroRatio": 0.3992,
+        "meanDelta": 0.2808,
+        "interiorLumaStd": 0.254,
+        "pass": true
+      },
+      "train": {
+        "box": {
+          "x": 129,
+          "y": 142,
+          "w": 787,
+          "h": 439
+        },
+        "boxPixels": 345493,
+        "heroPixels": 162506,
+        "heroRatio": 0.4704,
+        "meanDelta": 0.3222,
+        "interiorLumaStd": 0.1784,
+        "pass": true
+      },
+      "liveFirstSecond": {
+        "truckBox": {
+          "x": 575,
+          "y": 277,
+          "w": 299,
+          "h": 423
+        },
+        "trainBox": {
+          "x": 0,
+          "y": 0,
+          "w": 761,
+          "h": 174
+        },
+        "note": "both heroes are on screen one second into play"
+      },
+      "pass": true
+    },
+    "contact": {
+      "roi": [
+        0,
+        377,
+        1280,
+        310
+      ],
+      "meanDeltaLuma": 0.00404,
+      "p99DeltaLuma": 0.01485,
+      "changedPixels": 18964,
+      "pass": true,
+      "note": "render pair with ambient life off; grain makes a pixel diff directional, so this is a visual aid, not the gate",
+      "gateRole": "visual"
+    },
+    "board": {
+      "file": "shots/look-v2/LV-05a/BOARD-lv05a.png",
+      "cells": [
+        "target (look-v2)",
+        "01b-live-play",
+        "02-truck-34",
+        "03-wheel",
+        "04-train",
+        "05-wagon",
+        "07-swing"
+      ],
+      "target": {
+        "meanLuma": 0.2443,
+        "meanSat": 0.1159
+      },
+      "shipped": [
+        {
+          "name": "01b-live-play",
+          "meanLuma": 0.3348,
+          "meanSat": 0.1173
+        },
+        {
+          "name": "04-train",
+          "meanLuma": 0.2809,
+          "meanSat": 0.1049
+        }
+      ],
+      "pass": true
+    }
+  },
+  "captures": "shots/look-v2/LV-05a/captures.json",
+  "containerRewrite": {
+    "appliedIn": "LV-05b",
+    "why": "COLOR_0 was UNSIGNED_SHORT VEC4 with alpha=1.0 on every vertex; rewritten to UNSIGNED_BYTE VEC3 so the 9-asset family fits the 3 MB budget",
+    "lossless": "geometry, normals and topology untouched; max linear colour delta 1/512 (<= 0.5 of an 8-bit step)",
+    "tool": "tools-v2/glb-optimize.cjs",
+    "assets": {
+      "truck": {
+        "asShippedSha256": "5509f4ae3c2249d5cdeb542f95c8ba189f651a3fcc087522401847f70fe95a4f",
+        "asShippedBytes": 988876,
+        "nowSha256": "543f08536674d2f2af039e0f66275d02a0bbfdecb18b1d15bcf95dbf8dd49881",
+        "nowBytes": 862400
+      },
+      "train-loco": {
+        "asShippedSha256": "2df3ab6621363d66a0a1a986c846af91ee0bef3eb00eb0adaa0abaaebb1d4909",
+        "asShippedBytes": 624688,
+        "nowSha256": "17acbb21e2de075d4953f6ea8c937baba102f3cd5e0d9fbdfe8c923d2c69f6be",
+        "nowBytes": 546584
+      },
+      "train-wagon": {
+        "asShippedSha256": "567fcfc7ba48db3ca1753bfc2fcd1824bb0704a5fb45fcc46d438db1a07a558b",
+        "asShippedBytes": 710336,
+        "nowSha256": "fc41962f2fbefde441871a48de2e4102d6c754ea1a9045550d3f361a26d803d2",
+        "nowBytes": 621072
+      }
+    },
+    "note": "the gate results above are unchanged; only the container hash moved. The physical asset is the one LV-05b ships."
+  }
+}

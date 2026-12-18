@@ -1,0 +1,1456 @@
+{
+  "slice": "M5-01",
+  "title": "Playroom in LOOK-V2 + room registry (fourth slice, room 2 of 6)",
+  "ranAt": "2026-12-14T15:16:10.731Z",
+  "baseCommit": "b762c6d29c606d731c0d99494df66c1e8b24ab22",
+  "gates": {
+    "v1-frozen": {
+      "pass": true,
+      "srcSha256": "8070bea4cb33f3d6c45a3486354d800574d4c30cbbd9e30e0324eacf79642557",
+      "distSha256": "0f6a5e6989c69bc3c52ee57ccdc02e117f8646487780d1bb180f23341c6e3c20"
+    },
+    "registry": {
+      "pass": true,
+      "files": [
+        "toy-bedroom.json",
+        "toy-playroom.json"
+      ],
+      "ids": [
+        "toy-bedroom",
+        "toy-playroom"
+      ],
+      "registryFresh": true,
+      "bedroomGlb": "assets/rooms/toy-bedroom.glb",
+      "playroomGlb": "assets-v2/rooms/toy-playroom-v2.glb"
+    },
+    "registry-live": {
+      "pass": true,
+      "rooms": [
+        "toy-bedroom",
+        "toy-playroom"
+      ],
+      "preload": [
+        {
+          "id": "toy-bedroom",
+          "rep": true,
+          "visual": true
+        },
+        {
+          "id": "toy-playroom",
+          "rep": true,
+          "visual": true
+        }
+      ]
+    },
+    "bedroom-contract": {
+      "pass": true,
+      "heights": {
+        "floorTop": 0,
+        "rugTop": 0.28,
+        "sleeperTop": 0.5,
+        "railTop": 0.6,
+        "truckY": 0,
+        "trainY": 0.6,
+        "track": {
+          "sleeperTop": 0.5,
+          "sleeperBottom": 0,
+          "railTop": 0.6000000238418579,
+          "railBottom": 0.5,
+          "railNodes": 2,
+          "sleeperNodes": 1,
+          "depotArch": true
+        }
+      },
+      "inner": {
+        "minX": -44,
+        "maxX": 44,
+        "minZ": -19,
+        "maxZ": 53
+      },
+      "clamp": [
+        -40.96,
+        40.96,
+        -15.96,
+        49.96
+      ],
+      "solids": [
+        "bed",
+        "desk",
+        "toy_chest"
+      ],
+      "overhead": [
+        "shelf"
+      ],
+      "unclassified": []
+    },
+    "playroom-install": {
+      "pass": true,
+      "inner": {
+        "minX": -58,
+        "maxX": 58,
+        "minZ": -41,
+        "maxZ": 75
+      },
+      "clamp": [
+        -54.96,
+        54.96,
+        -37.96,
+        71.96
+      ],
+      "heights": {
+        "floorTop": 0,
+        "rugTop": 0.4,
+        "sleeperTop": 0.25,
+        "railTop": 0.6
+      },
+      "v2": "toy-playroom",
+      "roomStats": {
+        "tris": 116680,
+        "draws": 39,
+        "materials": 28
+      }
+    },
+    "collider-manifold": {
+      "pass": true,
+      "solids": [
+        {
+          "id": "toy_shelf",
+          "y0": 0,
+          "y1": 25.6,
+          "hw": 10,
+          "hd": 2.8
+        },
+        {
+          "id": "toy_chest",
+          "y0": 0,
+          "y1": 7.95,
+          "hw": 5.9,
+          "hd": 4.45
+        },
+        {
+          "id": "play_table",
+          "y0": 0,
+          "y1": 9.3,
+          "hw": 8,
+          "hd": 5.2
+        },
+        {
+          "id": "toy_bin_big",
+          "y0": 0,
+          "y1": 7,
+          "hw": 3.7,
+          "hd": 3.7
+        },
+        {
+          "id": "bean_bag",
+          "y0": -0.284,
+          "y1": 8.207,
+          "hw": 6.765,
+          "hd": 6.772
+        }
+      ],
+      "decor": [
+        "wall_art",
+        "blocks",
+        "teddy",
+        "toy_cars",
+        "toy_train",
+        "crayons",
+        "lamp",
+        "window",
+        "depot",
+        "track",
+        "architecture"
+      ],
+      "overhead": [],
+      "unclassified": []
+    },
+    "corridor": {
+      "pass": true,
+      "props": 56,
+      "corridorU": 1.8,
+      "violations": [],
+      "worst": [
+        {
+          "id": "crayon_3",
+          "distanceU": 4.759,
+          "clear": true,
+          "nearest": [
+            13.3,
+            31.8
+          ],
+          "aabbU": {
+            "x": [
+              11.6,
+              13.2
+            ],
+            "z": [
+              36.6,
+              38.2
+            ]
+          }
+        },
+        {
+          "id": "toy_shelf",
+          "distanceU": 5,
+          "clear": true,
+          "nearest": [
+            12.6,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              10.4,
+              30.4
+            ],
+            "z": [
+              69,
+              74.6
+            ]
+          }
+        },
+        {
+          "id": "toy_shelf_board_0",
+          "distanceU": 5.4,
+          "clear": true,
+          "nearest": [
+            12.6,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              11,
+              29.8
+            ],
+            "z": [
+              69.4,
+              74.4
+            ]
+          }
+        },
+        {
+          "id": "toy_shelf_board_1",
+          "distanceU": 5.4,
+          "clear": true,
+          "nearest": [
+            12.6,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              11,
+              29.8
+            ],
+            "z": [
+              69.4,
+              74.4
+            ]
+          }
+        },
+        {
+          "id": "toy_shelf_board_2",
+          "distanceU": 5.4,
+          "clear": true,
+          "nearest": [
+            12.6,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              11,
+              29.8
+            ],
+            "z": [
+              69.4,
+              74.4
+            ]
+          }
+        },
+        {
+          "id": "bean_bag",
+          "distanceU": 5.802,
+          "clear": true,
+          "nearest": [
+            43.8,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              43.6,
+              57.2
+            ],
+            "z": [
+              44.7,
+              58.2
+            ]
+          }
+        },
+        {
+          "id": "toy_bin_0",
+          "distanceU": 6.2,
+          "clear": true,
+          "nearest": [
+            12.6,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              11.6,
+              17.2
+            ],
+            "z": [
+              70.2,
+              74.2
+            ]
+          }
+        },
+        {
+          "id": "toy_bin_1",
+          "distanceU": 6.2,
+          "clear": true,
+          "nearest": [
+            19.3,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              17.6,
+              23.2
+            ],
+            "z": [
+              70.2,
+              74.2
+            ]
+          }
+        },
+        {
+          "id": "toy_bin_2",
+          "distanceU": 6.2,
+          "clear": true,
+          "nearest": [
+            23.7,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              23.6,
+              29.2
+            ],
+            "z": [
+              70.2,
+              74.2
+            ]
+          }
+        },
+        {
+          "id": "toy_train_wheel_1",
+          "distanceU": 6.615,
+          "clear": true,
+          "nearest": [
+            17,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              17.5,
+              18.5
+            ],
+            "z": [
+              70.6,
+              71
+            ]
+          }
+        },
+        {
+          "id": "play_table_top",
+          "distanceU": 6.659,
+          "clear": true,
+          "nearest": [
+            21,
+            4.9
+          ],
+          "aabbU": {
+            "x": [
+              21,
+              37
+            ],
+            "z": [
+              -12.2,
+              -1.8
+            ]
+          }
+        },
+        {
+          "id": "toy_train_engine",
+          "distanceU": 6.8,
+          "clear": true,
+          "nearest": [
+            19.3,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              17.2,
+              21.2
+            ],
+            "z": [
+              70.8,
+              72.8
+            ]
+          }
+        }
+      ]
+    },
+    "draws": {
+      "pass": true,
+      "p95": 246,
+      "p99": 246,
+      "max": 246,
+      "limit": 250
+    },
+    "triangles": {
+      "pass": true,
+      "unique": 291976,
+      "max": 300000,
+      "categories": {
+        "room": {
+          "meshes": 202,
+          "tris": 126492
+        },
+        "life": {
+          "meshes": 7,
+          "tris": 4136
+        },
+        "heroes": {
+          "meshes": 87,
+          "tris": 161348
+        }
+      },
+      "note": "renderer.info.triangles counts the shadow pass; the gate is the unique scene count"
+    },
+    "frame-cost": {
+      "pass": true,
+      "p50": 3.1,
+      "p95": 8.6,
+      "p99": 9.2,
+      "max": 9.5,
+      "limitP95": 16.7
+    },
+    "contract": {
+      "pass": true,
+      "before": [
+        {
+          "id": "bothForks",
+          "short": "BOTH FORKS",
+          "met": false
+        },
+        {
+          "id": "noBoost",
+          "short": "NO SPRING",
+          "met": true
+        }
+      ],
+      "after": [
+        {
+          "id": "bothForks",
+          "met": true
+        },
+        {
+          "id": "noBoost",
+          "met": true
+        }
+      ],
+      "branchUse": {
+        "shortcut": true,
+        "detour": true
+      },
+      "count": 2,
+      "gdd": "L2 — ride both forks (shortcut + detour) in one run"
+    },
+    "stage-cards": {
+      "pass": true,
+      "cards": 2,
+      "expected": 2,
+      "soon": 0,
+      "thumbs": [
+        {
+          "src": "../assets/rooms/thumbs/toy-bedroom-v2.webp",
+          "complete": true,
+          "w": 800,
+          "h": 450
+        },
+        {
+          "src": "../assets/rooms/thumbs/toy-playroom-v2.webp",
+          "complete": true,
+          "w": 800,
+          "h": 450
+        }
+      ],
+      "ids": [
+        "toy-bedroom",
+        "dust-crossing"
+      ]
+    },
+    "payload": {
+      "pass": true,
+      "initialMB": 7.64,
+      "limitMB": 12,
+      "bedroomMB": 2.15,
+      "playroomMB": 1.87
+    },
+    "room-switch": {
+      "pass": true,
+      "state": {
+        "level": "toy-bedroom",
+        "glb": true,
+        "roomId": "toy-bedroom",
+        "inner": {
+          "minX": -44,
+          "maxX": 44,
+          "minZ": -19,
+          "maxZ": 53
+        },
+        "clamp": [
+          -40.96,
+          40.96,
+          -15.96,
+          49.96
+        ],
+        "heights": {
+          "floorTop": 0,
+          "rugTop": 0.28,
+          "sleeperTop": 0.5,
+          "railTop": 0.6
+        },
+        "v2": "toy-bedroom",
+        "v2visible": true,
+        "cameraRoom": "toy-bedroom"
+      },
+      "draws": 197
+    },
+    "look-poses": {
+      "pass": true,
+      "posesPass": true,
+      "gates": {
+        "lumaP5": true,
+        "lumaP50": true,
+        "lumaP95": true,
+        "clipHi": true,
+        "clipLo": true,
+        "saturationTarget": true
+      },
+      "p50": [
+        {
+          "id": "center",
+          "p50": 0.3124
+        },
+        {
+          "id": "corner-NW",
+          "p50": 0.3413
+        },
+        {
+          "id": "corner-NE",
+          "p50": 0.3059
+        },
+        {
+          "id": "corner-SW",
+          "p50": 0.3317
+        },
+        {
+          "id": "corner-SE",
+          "p50": 0.3138
+        },
+        {
+          "id": "top",
+          "p50": 0.2806
+        }
+      ],
+      "informative": {
+        "PLAYING": {
+          "file": "shots/look-v2/M5-01/PLAYING.png",
+          "luma": {
+            "p5": 0.0717,
+            "p50": 0.3767,
+            "p95": 0.5973
+          },
+          "clipping": {
+            "hi": 0.0015,
+            "lo": 0
+          },
+          "saturation": 0.0099,
+          "truckContrast": 1.3
+        },
+        "truckContrast": {
+          "budget": 3,
+          "status": "informative (LV-07 recorded 1.01 on the pilot; same measuring pose)"
+        }
+      }
+    },
+    "look-board": {
+      "pass": true,
+      "board": "shots/look-v2/M5-01/BOARD.png",
+      "bytes": 3556823
+    },
+    "playroom-run": {
+      "pass": true,
+      "events": 11,
+      "kinds": [
+        "roadblock",
+        "roadblock",
+        "barrier",
+        "roadblock",
+        "roadblock",
+        "drums",
+        "roadblock",
+        "blockade",
+        "barrier",
+        "roadblock",
+        "roadblock"
+      ],
+      "state": {
+        "screen": "RESULTS",
+        "won": true,
+        "failed": false,
+        "standing": 0,
+        "score": 4336,
+        "medal": "silver",
+        "contracts": [
+          {
+            "id": "bothForks",
+            "short": "BOTH FORKS",
+            "label": "Ride both forks in one run",
+            "met": false
+          },
+          {
+            "id": "noBoost",
+            "short": "NO SPRING",
+            "label": "Clear without using the spring",
+            "met": true
+          }
+        ],
+        "time": 45.483333333332034
+      },
+      "errors": {
+        "consoleErrors": [],
+        "consoleWarningsCount": 0,
+        "consoleWarnings": [],
+        "webglWarnings": [],
+        "pageErrors": [],
+        "totalErrors": 0
+      }
+    },
+    "bedroom-parity": {
+      "pass": true,
+      "summary": {
+        "events": "9/9",
+        "maxClearDeltaSec": 0,
+        "maxTrainDeltaUnits": 0,
+        "maxPathDeltaUnits": 0,
+        "pathSamples": "128",
+        "surges": 3,
+        "rescues": 1,
+        "score": 4620,
+        "medal": "silver",
+        "hullMin": 3.937,
+        "errors": 0,
+        "abort": null
+      },
+      "failed": [],
+      "screenAfter": "RESULTS",
+      "errors": 0
+    },
+    "errors": {
+      "pass": true,
+      "totalErrors": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "webglWarnings": []
+    }
+  },
+  "measurements": {
+    "boot": {
+      "preload": [
+        {
+          "id": "toy-bedroom",
+          "rep": true,
+          "visual": true
+        },
+        {
+          "id": "toy-playroom",
+          "rep": true,
+          "visual": true
+        }
+      ],
+      "rooms": [
+        "toy-bedroom",
+        "toy-playroom"
+      ],
+      "bedroom": {
+        "roomId": "toy-bedroom",
+        "heights": {
+          "floorTop": 0,
+          "rugTop": 0.28,
+          "sleeperTop": 0.5,
+          "railTop": 0.6,
+          "truckY": 0,
+          "trainY": 0.6,
+          "track": {
+            "sleeperTop": 0.5,
+            "sleeperBottom": 0,
+            "railTop": 0.6000000238418579,
+            "railBottom": 0.5,
+            "railNodes": 2,
+            "sleeperNodes": 1,
+            "depotArch": true
+          }
+        },
+        "inner": {
+          "minX": -44,
+          "maxX": 44,
+          "minZ": -19,
+          "maxZ": 53
+        },
+        "clamp": [
+          -40.96,
+          40.96,
+          -15.96,
+          49.96
+        ],
+        "solids": [
+          "bed",
+          "desk",
+          "toy_chest"
+        ],
+        "overhead": [
+          "shelf"
+        ],
+        "unclassified": []
+      }
+    },
+    "playroom": {
+      "level": "dust-crossing",
+      "look": "playroom",
+      "glb": true,
+      "roomId": "toy-playroom",
+      "inner": {
+        "minX": -58,
+        "maxX": 58,
+        "minZ": -41,
+        "maxZ": 75
+      },
+      "clamp": [
+        -54.96,
+        54.96,
+        -37.96,
+        71.96
+      ],
+      "heights": {
+        "floorTop": 0,
+        "rugTop": 0.4,
+        "sleeperTop": 0.25,
+        "railTop": 0.6
+      },
+      "manifest": {
+        "solids": [
+          {
+            "id": "toy_shelf",
+            "y0": 0,
+            "y1": 25.6,
+            "hw": 10,
+            "hd": 2.8
+          },
+          {
+            "id": "toy_chest",
+            "y0": 0,
+            "y1": 7.95,
+            "hw": 5.9,
+            "hd": 4.45
+          },
+          {
+            "id": "play_table",
+            "y0": 0,
+            "y1": 9.3,
+            "hw": 8,
+            "hd": 5.2
+          },
+          {
+            "id": "toy_bin_big",
+            "y0": 0,
+            "y1": 7,
+            "hw": 3.7,
+            "hd": 3.7
+          },
+          {
+            "id": "bean_bag",
+            "y0": -0.284,
+            "y1": 8.207,
+            "hw": 6.765,
+            "hd": 6.772
+          }
+        ],
+        "overhead": [],
+        "decor": [
+          "wall_art",
+          "blocks",
+          "teddy",
+          "toy_cars",
+          "toy_train",
+          "crayons",
+          "lamp",
+          "window",
+          "depot",
+          "track",
+          "architecture"
+        ],
+        "unclassified": []
+      },
+      "room": {
+        "ready": true,
+        "tris": 116680,
+        "draws": 39,
+        "materials": 28,
+        "walls": [
+          "back",
+          "front",
+          "left",
+          "right"
+        ],
+        "life": {
+          "dust": {
+            "count": 480,
+            "maxPx": 4,
+            "kinds": {
+              "lamp": 200,
+              "moon": 280
+            }
+          },
+          "shafts": {
+            "count": 4,
+            "triangles": 224
+          },
+          "curtains": {
+            "count": 2,
+            "periods": [
+              5,
+              5.6
+            ],
+            "ampPeak": 0.0098
+          },
+          "plants": {
+            "count": 2
+          },
+          "draws": 9
+        },
+        "inner": {
+          "minX": -2.9000000953674316,
+          "maxX": 2.9000000953674316,
+          "minZ": -2.9000000953674316,
+          "maxZ": 2.9000000953674316
+        },
+        "anchors": {
+          "lamp": [
+            1.45,
+            1.7,
+            -1.2
+          ],
+          "bed": [
+            -1.55,
+            0.22,
+            1.18
+          ],
+          "window": [
+            -0.65,
+            1.465,
+            2.88
+          ]
+        }
+      },
+      "activeV2": "toy-playroom",
+      "contracts": [
+        "bothForks",
+        "noBoost"
+      ],
+      "branchKinds": [
+        "shortcut",
+        "detour"
+      ],
+      "obstacles": 11,
+      "convoy": 4,
+      "cam": [
+        -13.482650170467231,
+        6.208923176521148,
+        -31.565104098637562
+      ],
+      "car": [
+        -1.999999999999993,
+        0,
+        -30
+      ],
+      "carY": 0
+    },
+    "corridor": {
+      "props": 56,
+      "corridorU": 1.8,
+      "top12": [
+        {
+          "id": "crayon_3",
+          "distanceU": 4.759,
+          "clear": true,
+          "nearest": [
+            13.3,
+            31.8
+          ],
+          "aabbU": {
+            "x": [
+              11.6,
+              13.2
+            ],
+            "z": [
+              36.6,
+              38.2
+            ]
+          }
+        },
+        {
+          "id": "toy_shelf",
+          "distanceU": 5,
+          "clear": true,
+          "nearest": [
+            12.6,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              10.4,
+              30.4
+            ],
+            "z": [
+              69,
+              74.6
+            ]
+          }
+        },
+        {
+          "id": "toy_shelf_board_0",
+          "distanceU": 5.4,
+          "clear": true,
+          "nearest": [
+            12.6,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              11,
+              29.8
+            ],
+            "z": [
+              69.4,
+              74.4
+            ]
+          }
+        },
+        {
+          "id": "toy_shelf_board_1",
+          "distanceU": 5.4,
+          "clear": true,
+          "nearest": [
+            12.6,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              11,
+              29.8
+            ],
+            "z": [
+              69.4,
+              74.4
+            ]
+          }
+        },
+        {
+          "id": "toy_shelf_board_2",
+          "distanceU": 5.4,
+          "clear": true,
+          "nearest": [
+            12.6,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              11,
+              29.8
+            ],
+            "z": [
+              69.4,
+              74.4
+            ]
+          }
+        },
+        {
+          "id": "bean_bag",
+          "distanceU": 5.802,
+          "clear": true,
+          "nearest": [
+            43.8,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              43.6,
+              57.2
+            ],
+            "z": [
+              44.7,
+              58.2
+            ]
+          }
+        },
+        {
+          "id": "toy_bin_0",
+          "distanceU": 6.2,
+          "clear": true,
+          "nearest": [
+            12.6,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              11.6,
+              17.2
+            ],
+            "z": [
+              70.2,
+              74.2
+            ]
+          }
+        },
+        {
+          "id": "toy_bin_1",
+          "distanceU": 6.2,
+          "clear": true,
+          "nearest": [
+            19.3,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              17.6,
+              23.2
+            ],
+            "z": [
+              70.2,
+              74.2
+            ]
+          }
+        },
+        {
+          "id": "toy_bin_2",
+          "distanceU": 6.2,
+          "clear": true,
+          "nearest": [
+            23.7,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              23.6,
+              29.2
+            ],
+            "z": [
+              70.2,
+              74.2
+            ]
+          }
+        },
+        {
+          "id": "toy_train_wheel_1",
+          "distanceU": 6.615,
+          "clear": true,
+          "nearest": [
+            17,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              17.5,
+              18.5
+            ],
+            "z": [
+              70.6,
+              71
+            ]
+          }
+        },
+        {
+          "id": "play_table_top",
+          "distanceU": 6.659,
+          "clear": true,
+          "nearest": [
+            21,
+            4.9
+          ],
+          "aabbU": {
+            "x": [
+              21,
+              37
+            ],
+            "z": [
+              -12.2,
+              -1.8
+            ]
+          }
+        },
+        {
+          "id": "toy_train_engine",
+          "distanceU": 6.8,
+          "clear": true,
+          "nearest": [
+            19.3,
+            64
+          ],
+          "aabbU": {
+            "x": [
+              17.2,
+              21.2
+            ],
+            "z": [
+              70.8,
+              72.8
+            ]
+          }
+        }
+      ],
+      "violations": []
+    },
+    "perf": {
+      "renderCostMs": {
+        "n": 180,
+        "min": 2.5,
+        "p50": 3.1,
+        "p90": 7.8,
+        "p95": 8.6,
+        "p99": 9.2,
+        "max": 9.5,
+        "mean": 3.824
+      },
+      "rafDeltaMs": {
+        "n": 118,
+        "min": 0.8,
+        "p50": 11,
+        "p90": 20.9,
+        "p95": 27.2,
+        "p99": 188.6,
+        "max": 474,
+        "mean": 17.103
+      },
+      "rafOnePercentLow": 331.3,
+      "draws": {
+        "n": 180,
+        "min": 246,
+        "p50": 246,
+        "p90": 246,
+        "p95": 246,
+        "p99": 246,
+        "max": 246,
+        "mean": 246,
+        "last": 246
+      },
+      "triangles": {
+        "n": 180,
+        "min": 438848,
+        "p50": 438848,
+        "p90": 438848,
+        "p95": 438848,
+        "p99": 438848,
+        "max": 438848,
+        "mean": 438848,
+        "last": 438848
+      }
+    },
+    "triangles": {
+      "categories": {
+        "room": {
+          "meshes": 202,
+          "tris": 126492
+        },
+        "life": {
+          "meshes": 7,
+          "tris": 4136
+        },
+        "heroes": {
+          "meshes": 87,
+          "tris": 161348
+        }
+      },
+      "uniqueTriangles": 291976
+    },
+    "contract": {
+      "before": [
+        {
+          "id": "bothForks",
+          "short": "BOTH FORKS",
+          "met": false
+        },
+        {
+          "id": "noBoost",
+          "short": "NO SPRING",
+          "met": true
+        }
+      ],
+      "after": [
+        {
+          "id": "bothForks",
+          "met": true
+        },
+        {
+          "id": "noBoost",
+          "met": true
+        }
+      ],
+      "okShort": true,
+      "okDetour": true,
+      "used": {
+        "shortcut": true,
+        "detour": true
+      },
+      "count": 2
+    },
+    "stage": {
+      "cards": 2,
+      "soon": 0,
+      "thumbs": [
+        {
+          "src": "../assets/rooms/thumbs/toy-bedroom-v2.webp",
+          "complete": true,
+          "w": 800,
+          "h": 450
+        },
+        {
+          "src": "../assets/rooms/thumbs/toy-playroom-v2.webp",
+          "complete": true,
+          "w": 800,
+          "h": 450
+        }
+      ],
+      "ids": [
+        "toy-bedroom",
+        "dust-crossing"
+      ],
+      "report": {
+        "builtRooms": [
+          {
+            "id": "toy-bedroom",
+            "thumb": "../assets/rooms/thumbs/toy-bedroom-v2.webp"
+          },
+          {
+            "id": "dust-crossing",
+            "thumb": "../assets/rooms/thumbs/toy-playroom-v2.webp"
+          }
+        ],
+        "cards": 2,
+        "thumbs": [
+          {
+            "src": "../assets/rooms/thumbs/toy-bedroom-v2.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "noThumb": false
+          },
+          {
+            "src": "../assets/rooms/thumbs/toy-playroom-v2.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "noThumb": false
+          }
+        ],
+        "soonChips": 0
+      }
+    },
+    "payload": {
+      "initialTransfer": {
+        "transferSize": 8014961,
+        "encodedBodySize": 8005061,
+        "decodedBodySize": 10336082
+      },
+      "pages": 32,
+      "bedroom": {
+        "bytes": 2253448,
+        "mb": 2.15,
+        "files": [
+          {
+            "file": "assets/rooms/toy-bedroom.glb",
+            "bytes": 861796
+          },
+          {
+            "file": "assets-v2/rooms/toy-bedroom-v2.glb",
+            "bytes": 1359620
+          },
+          {
+            "file": "assets/rooms/thumbs/toy-bedroom-v2.webp",
+            "bytes": 32032
+          }
+        ]
+      },
+      "playroom": {
+        "bytes": 1965948,
+        "mb": 1.87,
+        "files": [
+          {
+            "file": "assets-v2/rooms/toy-playroom-v2.glb",
+            "bytes": 1943564
+          },
+          {
+            "file": "assets/rooms/thumbs/toy-playroom-v2.webp",
+            "bytes": 22384
+          }
+        ]
+      }
+    },
+    "switchBack": {
+      "level": "toy-bedroom",
+      "glb": true,
+      "roomId": "toy-bedroom",
+      "inner": {
+        "minX": -44,
+        "maxX": 44,
+        "minZ": -19,
+        "maxZ": 53
+      },
+      "clamp": [
+        -40.96,
+        40.96,
+        -15.96,
+        49.96
+      ],
+      "heights": {
+        "floorTop": 0,
+        "rugTop": 0.28,
+        "sleeperTop": 0.5,
+        "railTop": 0.6
+      },
+      "v2": "toy-bedroom",
+      "v2visible": true,
+      "cameraRoom": "toy-bedroom",
+      "draws": 197
+    },
+    "playroomRun": {
+      "events": 11,
+      "kinds": [
+        "roadblock",
+        "roadblock",
+        "barrier",
+        "roadblock",
+        "roadblock",
+        "drums",
+        "roadblock",
+        "blockade",
+        "barrier",
+        "roadblock",
+        "roadblock"
+      ],
+      "state": {
+        "screen": "RESULTS",
+        "won": true,
+        "failed": false,
+        "standing": 0,
+        "score": 4336,
+        "medal": "silver",
+        "contracts": [
+          {
+            "id": "bothForks",
+            "short": "BOTH FORKS",
+            "label": "Ride both forks in one run",
+            "met": false
+          },
+          {
+            "id": "noBoost",
+            "short": "NO SPRING",
+            "label": "Clear without using the spring",
+            "met": true
+          }
+        ],
+        "time": 45.483333333332034
+      },
+      "errors": {
+        "consoleErrors": [],
+        "consoleWarningsCount": 0,
+        "consoleWarnings": [],
+        "webglWarnings": [],
+        "pageErrors": [],
+        "totalErrors": 0
+      }
+    },
+    "parity": {
+      "pass": true,
+      "summary": {
+        "events": "9/9",
+        "maxClearDeltaSec": 0,
+        "maxTrainDeltaUnits": 0,
+        "maxPathDeltaUnits": 0,
+        "pathSamples": "128",
+        "surges": 3,
+        "rescues": 1,
+        "score": 4620,
+        "medal": "silver",
+        "hullMin": 3.937,
+        "errors": 0,
+        "abort": null
+      },
+      "failed": [],
+      "screenAfter": "RESULTS",
+      "errors": 0
+    },
+    "environment": {
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "platform": "MacIntel",
+      "devicePixelRatio": 1,
+      "screen": "FAIL"
+    },
+    "errors": {
+      "consoleErrors": [],
+      "consoleWarningsCount": 0,
+      "consoleWarnings": [],
+      "webglWarnings": [],
+      "pageErrors": [],
+      "totalErrors": 0
+    }
+  },
+  "pass": true,
+  "failed": [],
+  "summary": {
+    "rooms": [
+      "toy-bedroom",
+      "toy-playroom"
+    ],
+    "playroomDrawsP95": 246,
+    "playroomUniqueTris": 291976,
+    "playroomFrameP95": 8.6,
+    "corridorWorstU": 4.759,
+    "initialPayloadMB": 7.64,
+    "playroomRun": {
+      "events": 11,
+      "won": true,
+      "time": 45.483333333332034
+    },
+    "bedroomParity": {
+      "events": "9/9",
+      "maxClearDeltaSec": 0,
+      "maxTrainDeltaUnits": 0,
+      "maxPathDeltaUnits": 0,
+      "pathSamples": "128",
+      "surges": 3,
+      "rescues": 1,
+      "score": 4620,
+      "medal": "silver",
+      "hullMin": 3.937,
+      "errors": 0,
+      "abort": null
+    },
+    "lookPoses": true
+  }
+}

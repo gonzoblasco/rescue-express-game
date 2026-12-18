@@ -1890,7 +1890,10 @@ const LEVELS=[
  // decent ~4,400-5,600; near-perfect (drum blast + long chains) ~8,000-10,500.
  { id:"dust-crossing", name:"Playroom", look:"playroom",
    medals:{ bronze:1750, silver:4500, gold:8000 },
-   contracts:[{id:"chain3",short:"CHAIN \u00D73",label:"Reach a \u00D73 chain"},
+   // M5-01 (GDD §9, L2): the playroom teaches the priced fork; its contract is
+   // riding both forks (shortcut + detour) in one run, plus the shared spring
+   // rule. Two objectives, as the GDD asks.
+   contracts:[{id:"bothForks",short:"BOTH FORKS",label:"Ride both forks in one run"},
               {id:"noBoost",short:"NO SPRING",label:"Clear without using the spring"}],
    convoySpeed:8.0, convoyGap:11, playerStartS:44, // +45% (was 5.5): clearly faster than L1
    // snake: 3 passes with wide U-turns on a near-square area
@@ -2658,12 +2661,18 @@ const L1_FLAT={floorTop:.14,rugTop:.28,edgeTop:.42,bedTop:.54,sleeperTop:.64,rai
 // z -19..53, wall thickness 2.4) and the truck is clamped to the INNER faces
 // minus its diagonal half-extent (2.6), never to the outer shell: a centre at
 // x44 would bury half the truck in the 2.4-thick wall.
-const GLB_ROOM={active:false,margin:14,
+const GLB_ROOM={active:false,roomId:null,look:null,margin:14,
   inner:{minX:-44,maxX:44,minZ:-19,maxZ:53},
   plinth:{minX:-60.4,maxX:60.4,minZ:-35.4,maxZ:69.4},
   clampXMin:-41.4,clampXMax:41.4,clampZMin:-16.4,clampZMax:50.4,
-  boundX:44.0, oldBoundX:46, walls:{}, skirts:{}, cutSide:null, plinthMeshes:[]};
-function isGLBRoom(){ return GLB_ROOM.active&&roomLook()==="bedroom"; }
+  boundX:44.0, oldBoundX:46, walls:{}, skirts:{}, cutSide:null, plinthMeshes:[],
+  entry:null};
+// M5-01 room registry: the active GLB room is whatever the current level
+// resolves to in src-v2/rooms/*.json. A level with no entry keeps the
+// procedural room path byte-for-byte (the bedroom entry reproduces the
+// frozen L1 behaviour).
+function roomEntry(){ try{ return window.__rooms&&G.level.data?window.__rooms.forLevel(G.level.data):null; }catch(e){ return null; } }
+function isGLBRoom(){ const e=roomEntry(); return !!(GLB_ROOM.active&&e&&GLB_ROOM.roomId===e.id&&roomLook()===e.look); }
 // Set by loadLevel/applyBedroomSet once the level is known. Kept separate
 // from G (declared much later): reading a `const` before its declaration
 // throws even under typeof, which killed the whole script at load.
@@ -4019,6 +4028,30 @@ function clearSceneryFromPaths(paths){
   }
 }
 function signedHeadingTo(px,pz,tx,tz){ return Math.atan2(tx-px,tz-pz); }
+// M5-01: "ride both forks" counts a fork as taken when the truck's centre
+// comes within 6.5 u of that branch's centreline, sampled away from the split
+// and the rejoin (20 u of arc at each end) so driving past a fork on the main
+// route can never claim it.
+function trackBranchUse(c){
+  if(!G.branch||!branchRoads.length||!c)return;
+  const B=G.branch;
+  for(const b of branchRoads){
+    const kind=b.kind||"branch";
+    if(B.used[kind])continue;
+    // Middle of the fork only (25 u off each end) and a tight 4.5 u radius:
+    // the closest a main-route pass gets to the detour's middle is 6.7 u, so
+    // a straight run can never claim a fork it did not steer onto.
+    const t=b.rt.table, lo=25, hi=t[t.length-1].s-25;
+    for(let i=0;i<t.length;i+=3){
+      const p=t[i];
+      if(p.s<lo||p.s>hi)continue;
+      if(Math.hypot(p.x-c.pos[0],p.z-c.pos[2])<4.5){
+        B.used[kind]=true; B.count++;
+        break;
+      }
+    }
+  }
+}
 function buildBranchRoads(levelData,mainRt){
   levelData=levelData||{}; // every new field is optional (Level 1 has none)
   branchGroup.children.length=0; canyonGroup.children.length=0;
@@ -4028,7 +4061,8 @@ function buildBranchRoads(levelData,mainRt){
   const gEdge=boxGeo(.5,.13,6);
   for(const b of (levelData.branches||[])){
     const brt=buildRouteTable(b.route);
-    branchRoads.push({rt:brt,forkS:b.forkS,rejoinS:b.rejoinS??null,pickups:b.pickups||[]});
+  branchRoads.push({rt:brt,forkS:b.forkS,rejoinS:b.rejoinS??null,
+    kind:b.kind||"branch",pickups:b.pickups||[]});
     for(let s=3;s<brt.length-2;s+=5.5){
       const p=routeAt(brt,s);
       const m=new Mesh(gRoad,PALETTE.road);
@@ -5166,6 +5200,9 @@ function contractMet(c){
       return !G.boost.usedThisRun;
     case "chain3":
       return (G.score.bestChain||0)>=5; // multipliers[4] = x3 at chain 5
+    case "bothForks":
+      // GDD L2 contract: one shortcut AND one detour in the same run.
+      return !!(G.branch&&G.branch.used&&G.branch.used.shortcut&&G.branch.used.detour);
     default:
       return false;
   }
@@ -5936,7 +5973,7 @@ function handleKey(key){
     setScreen("MAIN_MENU"); return;
   }
   if(G.screen==="LEVEL_SELECT"){ // card grid navigation
-    const total=BUILT_ROOMS.length+1; // +1 = Back button (last slot)
+    const rooms=builtRoomList(), total=rooms.length+1; // +1 = Back button
     if(key==="Escape"){
       G.menuFrom=0; // land on Start
       document.querySelector('#scr-LEVEL_SELECT .btn[data-act="back"]')?.click(); return; }
@@ -5946,17 +5983,17 @@ function handleKey(key){
     else if(k==="arrowdown"||k==="s")lsIdx=total-1;
     else if(k==="arrowup"||k==="w")lsIdx=0;
     else if(key==="Enter"||key===" "){
-      if(lsIdx>=BUILT_ROOMS.length){ AudioSys.uiPress();
+      if(lsIdx>=rooms.length){ AudioSys.uiPress();
         document.querySelector('#scr-LEVEL_SELECT .btn[data-act="back"]')?.click(); }
       else activateLevelCard(lsIdx,document.querySelectorAll(".lsCard")[lsIdx]);
       return; }
     else if(/^[1-9]$/.test(key)){ const n=+key-1;
-      if(n<BUILT_ROOMS.length){ lsIdx=n; AudioSys.uiMove(); refreshLsSel(); } return; }
+      if(n<rooms.length){ lsIdx=n; AudioSys.uiMove(); refreshLsSel(); } return; }
     else return;
     if(lsIdx!==before)AudioSys.uiMove();
     refreshLsSel();
     const back=document.querySelector('#scr-LEVEL_SELECT .btn[data-act="back"]');
-    if(back)back.classList.toggle("sel",lsIdx>=BUILT_ROOMS.length);
+    if(back)back.classList.toggle("sel",lsIdx>=rooms.length);
     return;
   }
   if(G.screen==="ENDING"){
@@ -6158,6 +6195,11 @@ function clearSceneryFromRoute(rt){
 }
 function loadLevel(idx){
   const data=LEVELS[idx]; G.level.idx=idx; G.level.data=data; G.level.over=false;
+  // M5-01: install the level's room (registry entry) before anything measures
+  // the play box: world bounds, heights, cutaway walls and the visual room all
+  // come from the same descriptor.
+  try{ installRoomForLevel(); }
+  catch(e){ console.error("[Convoy Breaker] room install failed for "+data.id+":",e); }
   // every level starts in the normal chase view, broadcast pre-aimed
   G.cam.viewMode=0; G.cam.overviewOn=false; G.cam.overview=0;
   G.cam.bcHeading=G.car.heading; G.cam.bcTarget=[G.car.pos[0],1,G.car.pos[2]];
@@ -6210,6 +6252,8 @@ function loadLevel(idx){
 }
 function startLevelRun(){ // clean restart: convoy back to s=0, roadblocks standing
   const L=G.level; L.over=false; L.won=false; L.failed=false; L.convoyS=0;
+  // M5-01 contract state: which fork kinds this run has ridden.
+  G.branch={used:Object.create(null),count:0};
   G._whistleStart=false; G._whistleLate=false; // train whistle: twice per run
   if(AudioSys._trainBed){ AudioSys._trainBed.dist=0; AudioSys._trainBed.nextClack=6; }
   resetCamGuard(); // first frame offset is exactly 0 (start/retry/next level)
@@ -7301,20 +7345,26 @@ function lsSceneHTML(L){
   const k=L.look||"bedroom";
   return '<div class="lsScene '+k+'" style="pointer-events:none">'+(LS_SCENE[k]||LS_SCENE.bedroom)+'</div>';
 }
-// RE-09: only rooms that actually exist are shown. v1 has one GLB room;
-// the other five arrive with their Blender rooms in M5. A card without a
-// built room would be fake art, so it does not exist yet.
-const BUILT_ROOMS=[
-  // Photographed from the real LOOK-V2 night diorama by
-  // tools-v2/lv06-captures.cjs --thumb (__re09PhotoPose). Never hand art.
-  { levelId:"toy-bedroom", thumb:"assets/rooms/thumbs/toy-bedroom-v2.webp" },
-];
+// RE-09/M5-01: only rooms that actually exist are shown, and the list comes
+// from the room registry (src-v2/rooms/*.json) so a new room appears by
+// shipping its descriptor + thumbnail — never as placeholder art. Evaluated
+// lazily: the registry module boots after this classic script.
+function builtRoomList(){
+  const reg=window.__rooms;
+  if(reg&&reg.list&&reg.list.length){
+    return reg.list.filter(r=>!r.status||r.status==="built")
+      .map(r=>({levelId:r.levelId,thumb:r.thumb}));
+  }
+  // pre-registry fallback: the pilot room only
+  return [{ levelId:"toy-bedroom", thumb:"assets/rooms/thumbs/toy-bedroom-v2.webp" }];
+}
 function builtLevelIndex(room){ return LEVELS.findIndex(L=>L.id===room.levelId); }
-function isBuiltLevelIndex(i){ return BUILT_ROOMS.some(r=>builtLevelIndex(r)===i); }
+function isBuiltLevelIndex(i){ return builtRoomList().some(r=>builtLevelIndex(r)===i); }
 function buildLevelCards(){
   const grid=document.getElementById("lsGrid"); if(!grid)return;
   grid.innerHTML="";
-  BUILT_ROOMS.forEach((room)=>{
+  const rooms=builtRoomList();
+  rooms.forEach((room)=>{
     const i=builtLevelIndex(room); if(i<0)return;
     const L=LEVELS[i], best=loadBest(i);
     const medal=best.score?(best.medal||"none"):"none";
@@ -7350,7 +7400,7 @@ function buildLevelCards(){
   const soonEl=document.getElementById("lsSoon");
   if(soonEl)soonEl.innerHTML="";
   const hint=document.getElementById("lsHint");
-  if(hint)hint.textContent=BUILT_ROOMS.length<LEVELS.length
+  if(hint)hint.textContent=rooms.length<LEVELS.length
     ? "One room is ready. Five more are being rebuilt — no placeholder art."
     : "Six rooms, six theses.";
   lsIdx=0; refreshLsSel(); updateStageSelectReport();
@@ -7359,7 +7409,7 @@ function updateStageSelectReport(){
   const grid=document.getElementById("lsGrid"); if(!grid)return;
   const cards=[...grid.querySelectorAll(".lsCard")];
   window.__re09Stage={
-    builtRooms:BUILT_ROOMS.map(r=>({id:r.levelId,thumb:r.thumb})),
+    builtRooms:builtRoomList().map(r=>({id:r.levelId,thumb:r.thumb})),
     cards:cards.length,
     thumbs:cards.map(c=>{ const im=c.querySelector(".lsThumb");
       return {src:im?im.getAttribute("src"):null,
@@ -8118,6 +8168,7 @@ function updateCar(dt){
     A.dist=(A.dist||0)+Math.hypot(c.pos[0]-A._prev[0],c.pos[2]-A._prev[1]);
     A._prev=[c.pos[0],c.pos[2]];
   }
+  trackBranchUse(c);
   // body lean / pitch (visual only)
   const rollT=clamp(-c.steer*clamp(spd/12,0,1),-1,1)*V.bodyLean*2.2;
   const pitchT=clamp((fwdIn?1:0)-(revIn&&vf>.4?1.4:0),-1.4,1)*V.bodyPitch;
@@ -9851,6 +9902,10 @@ function updateContractHUD(){
       if(G.boost.usedThisRun)row.classList.add("fail");
     } else if(c.id==="chain3"){
       if((G.score.bestChain||0)>=5)row.classList.add("met");
+    } else if(c.id==="bothForks"){
+      const n=(G.branch&&G.branch.count)||0;
+      label+=' <b>'+Math.min(2,n)+'/2</b>';
+      if(n>=2)row.classList.add("met");
     }
     txt.innerHTML=label;
   }
@@ -11672,11 +11727,14 @@ function glbUnionBounds(list){
     if(b.min[i]<mn[i])mn[i]=b.min[i]; if(b.max[i]>mx[i])mx[i]=b.max[i];}
   return {min:mn,max:mx};
 }
-function buildGLBColliderManifest(nodeBounds){
+function buildGLBColliderManifest(nodeBounds,groups){
+  const GROUPS=groups||{solids:GLB_MANIFEST_SOLIDS,overhead:GLB_MANIFEST_OVERHEAD,decor:GLB_MANIFEST_DECOR};
   const used=new Set();
-  const take=match=>{ const hit=[];
-    for(const [name,bb] of nodeBounds)if(!used.has(name)&&match.test(name)){
-      used.add(name); hit.push({name,bb}); }
+  const takeGroup=(g)=>{ const hit=[];
+    for(const [name,bb] of nodeBounds){
+      if(used.has(name))continue;
+      for(const re of (g.patterns||[]))if(re.test(name)){ used.add(name); hit.push({name,bb}); break; }
+    }
     return hit; };
   const entryOf=(id,label,hit)=>{
     const bb=glbUnionBounds(hit.map(h=>h.bb));
@@ -11688,11 +11746,11 @@ function buildGLBColliderManifest(nodeBounds){
       rot:0,y0:r3(bb.min[1]),y1:r3(bb.max[1])};
   };
   const solids=[],overhead=[],decor=[];
-  for(const g of GLB_MANIFEST_SOLIDS){ const hit=take(g.match);
+  for(const g of GROUPS.solids){ const hit=takeGroup(g);
     if(hit.length)solids.push(entryOf(g.id,g.label,hit)); }
-  for(const g of GLB_MANIFEST_OVERHEAD){ const hit=take(g.match);
+  for(const g of GROUPS.overhead){ const hit=takeGroup(g);
     if(hit.length)overhead.push(Object.assign(entryOf(g.id,g.label,hit),{reason:g.reason})); }
-  for(const g of GLB_MANIFEST_DECOR){ const hit=take(g.match);
+  for(const g of GROUPS.decor){ const hit=takeGroup(g);
     if(hit.length)decor.push({id:g.id,reason:g.reason,nodes:hit.map(h=>h.name).sort()}); }
   const unclassified=[...nodeBounds.keys()].filter(n=>!used.has(n)).sort();
   return {source:"GLB mesh world AABBs (x2.0 baked, z+17), grouped per node family",
@@ -11713,8 +11771,10 @@ function importGLBRoom(arrayBuffer,targetGroup,opts){
       railNodes:0,sleeperNodes:0,depotArch:false},
     specular:"KHR_materials_specular ignored (plan RE-01: baseColorFactor manda)",
     scale:"x2.0 horneada en vertices (D-1), centro z +17"};
-  const SCALE=(opts&&opts.meters)?20.0:GLB_SCALE;
-  rep.meters=!!(opts&&opts.meters);
+  const SCALE=(opts&&opts.scale)||((opts&&opts.meters)?20.0:GLB_SCALE);
+  rep.meters=!!(opts&&((opts.meters)||opts.scale===20.0));
+  if(opts&&opts.source)rep.source=opts.source;
+  if(opts&&opts.roomId)rep.roomId=opts.roomId;
   try{
     const dv=new DataView(arrayBuffer);
     if(dv.getUint32(0,true)!==0x46546C67)throw new Error("GLB: bad magic");
@@ -11857,7 +11917,7 @@ function importGLBRoom(arrayBuffer,targetGroup,opts){
       minZ:wl.wall_front?+wl.wall_front.max[2].toFixed(3):null,
       maxZ:wl.wall_back?+wl.wall_back.min[2].toFixed(3):null};
     rep.plankMeshes=[...buckets.values()].filter(b=>b.isPlank).length;
-    rep.manifest=buildGLBColliderManifest(nodeBounds);
+    rep.manifest=buildGLBColliderManifest(nodeBounds, opts&&opts.manifest);
     rep.bb={min:gmn.map(v=>+v.toFixed(2)),max:gmx.map(v=>+v.toFixed(2)),
       ext:gmx.map((v,i)=>+(v-gmn[i]).toFixed(2))};
     rep.bbWalls={min:wmn.map(v=>+v.toFixed(2)),max:wmx.map(v=>+v.toFixed(2)),
@@ -11901,6 +11961,7 @@ function setL1HeightsFromGLB(rep){
 function buildRoomPlinth(){
   if(GLB_ROOM.plinthMeshes.length)return;
   const P=GLB_ROOM.plinth, O=GLB_ROOM.outer||{min:[0,0,0],max:[0,0,0]};
+  const roomGrp=(GLB_ROOM.entry&&ROOM_GROUPS[GLB_ROOM.entry.group])||bedroomGroup;
   const x0=O.min[0],x1=O.max[0],z0=O.min[2],z1=O.max[2];
   const bot=(GLB_ROOM.floorBaseBottom===undefined?-1.6:GLB_ROOM.floorBaseBottom), top=0, h=top-bot;
   const add=(ax,ax2,az,az2)=>{
@@ -11908,7 +11969,7 @@ function buildRoomPlinth(){
     const m=new Mesh(boxGeo(ax2-ax,h,az2-az,0),PALETTE.woodDark); // no bevel: flat top meets the wall base
     m.pos=[(ax+ax2)/2,bot+h/2,(az+az2)/2];
     m.cast=false; m.receive=true; m.noOutline=true;
-    bedroomGroup.add(m); GLB_ROOM.plinthMeshes.push(m);
+    roomGrp.add(m); GLB_ROOM.plinthMeshes.push(m);
   };
   // inner edges overlap 0.5 under the walls/floor so the bevel cannot
   // leave a one-pixel clear seam at the floor edge
@@ -11928,7 +11989,7 @@ function buildRoomPlinth(){
     const m=new Mesh(boxGeo(ax2-ax,BH,az2-az,0),PALETTE.bedroomWall);
     m.pos=[(ax+ax2)/2,BH/2,(az+az2)/2];
     m.cast=false; m.receive=false; m.noOutline=true; m.noSun=true; m.cutTrim=true;
-    bedroomGroup.add(m); GLB_ROOM.plinthMeshes.push(m);
+    roomGrp.add(m); GLB_ROOM.plinthMeshes.push(m);
   };
   // extend each side into the corners so no 1x1 sky pinhole is left
   back(bx0-1,bx1+1,bz1,bz1+1); // behind the back wall
@@ -11941,7 +12002,7 @@ function buildRoomPlinth(){
   sk.pos=[0,.35,GLB_ROOM.inner.minZ+.26];
   sk.cast=false; sk.receive=true; sk.noOutline=true;
   sk.cutTrim=true; // cut-edge trim, not a camera occluder
-  bedroomGroup.add(sk); GLB_ROOM.plinthMeshes.push(sk);
+  roomGrp.add(sk); GLB_ROOM.plinthMeshes.push(sk);
 }
 // D-2(a) cutaway: hide ONLY the first wall crossed by the eye->truck segment
 // (never two, never an adjacent pair). The walls are boxes with a tagged
@@ -11972,35 +12033,97 @@ function updateCutaway(cam){
   S.frames++;
   const key=side||"none"; S.sideCounts[key]=(S.sideCounts[key]||0)+1;
 }
-// Runtime room load (RE-02): fetch the GLB, import into the live bedroom
-// group, derive heights/bounds/plinth. Boot is gated on this promise so
-// loadLevel(0) never builds gameplay against an empty room.
-async function loadGLBRoomRuntime(){
-  let res=null, ab=null, glbUrl=null;
-  for(const rel of ["assets/rooms/toy-bedroom.glb","assets/rooms/toy-bedroom.glb"]){
-    const u=new URL(rel,location.href); res=await fetch(u);
-    if(res.ok){ glbUrl=u.toString(); ab=await res.arrayBuffer(); break; } res=null;
+// ---------------------------------------------------------------------------
+// M5-01 room registry driver.
+//
+// Prewarm: every built room in src-v2/rooms/*.json is fetched once at boot and
+// imported into its own engine group (the collision manifest, heights and wall
+// boxes the gameplay already knows how to read). Installing a room is then
+// synchronous: loadLevel() can switch rooms without awaiting a fetch.
+//
+// The visual LOOK-V2 room is a separate RoomV2 instance per registry entry
+// (metres GLB). Only the active one is visible; hiding a RoomV2 hides its
+// night rig too, because three drops invisible lights from the render state.
+// ---------------------------------------------------------------------------
+const ROOM_REPS=new Map();      // roomId -> engine import report
+const ROOM_VISUALS=new Map();   // roomId -> RoomV2 live instance
+let _parcelSeeded=false;
+
+async function fetchRoomAsset(rel){
+  // src-v2/ pages resolve ../assets; the built folder resolves the flat path.
+  for(const cand of [rel]){
+    try{
+      const u=new URL(cand,location.href), r=await fetch(u);
+      if(r.ok)return {url:u.toString(),buf:await r.arrayBuffer()};
+    }catch(e){}
   }
-  if(!res||!ab)throw new Error("fetch GLB: 404 (assets/rooms/toy-bedroom.glb)");
-  // Parity data (collision manifest + heights) stays the frozen v1 GLB.
-  const rep=importGLBRoom(ab,bedroomGroup);
-  rep.glbUrl=glbUrl;
-  if(rep.errors&&rep.errors.length)throw new Error(rep.errors[0]);
-  // LV-02: the visual room is built by src-v2/room.js from its own metres GLB.
-  let v2room=null;
-  if(window.__v2Room){
-    let v2ab=null;
-    for(const rel of ["assets-v2/rooms/toy-bedroom-v2.glb","assets-v2/rooms/toy-bedroom-v2.glb"]){
-      const u=new URL(rel,location.href); const r2=await fetch(u);
-      if(r2.ok){ v2ab=await r2.arrayBuffer(); rep.v2Url=u.toString(); break; }
-    }
-    if(v2ab){
-      try{ v2room=await window.__v2Room.load(v2ab); rep.v2=!!(v2room&&v2room.ready); }
-      catch(e){ rep.v2Error=String(e&&e.stack||e); console.error("[room-v2]",e); }
+  return null;
+}
+function walkRoomMeshes(node,fn){
+  if(!node)return;
+  fn(node);
+  for(const c of node.children||[])walkRoomMeshes(c,fn);
+}
+function roomGroupOf(entry){
+  return (entry&&ROOM_GROUPS[entry.group])||null;
+}
+async function prewarmRooms(){
+  const reg=window.__rooms;
+  if(!reg)throw new Error("room registry missing (src-v2/rooms/index.js)");
+  const entries=[];
+  for(const L of LEVELS){
+    const e=reg.forLevel(L);
+    if(e&&(!e.status||e.status==="built")&&!entries.includes(e))entries.push(e);
+  }
+  for(const entry of entries){
+    if(ROOM_REPS.has(entry.id))continue;
+    const group=roomGroupOf(entry);
+    if(!group){ console.error("[rooms] group missing: "+entry.group); continue; }
+    const hit=await fetchRoomAsset(entry.collision.path);
+    // A room whose GLB is not shipped yet falls back to its procedural set;
+    // the boot room is verified by loadGLBRoomRuntime below.
+    if(!hit){ console.warn("[rooms] not shipped: "+entry.collision.path); continue; }
+    // Import into a child so the procedural fallback shell (if any) survives.
+    const procedural=group.children.slice();
+    const target=new Node(); target.name="room-glb:"+entry.id; group.add(target);
+    const rep=importGLBRoom(hit.buf,target,{
+      scale:entry.collision.scale||GLB_SCALE,
+      manifest:entry.manifest,
+      source:entry.collision.path,
+      roomId:entry.id});
+    rep.glbUrl=hit.url;
+    rep.entry=entry;
+    rep.groupNode=target;
+    rep.procedural=procedural;
+    if(rep.errors&&rep.errors.length)throw new Error(rep.errors[0]);
+    ROOM_REPS.set(entry.id,rep);
+    if(entry.visual&&window.__v2RoomFactory){
+      const vhit=(entry.visual.path===entry.collision.path)?hit:await fetchRoomAsset(entry.visual.path);
+      if(vhit){
+        try{
+          const room=window.__v2RoomFactory(entry);
+          const st=await room.load(vhit.buf);
+          ROOM_VISUALS.set(entry.id,room);
+          rep.v2=!!(st&&st.ready); rep.v2Url=vhit.url;
+        }catch(e){
+          rep.v2Error=String(e&&e.stack||e);
+          console.error("[room-v2]",entry.id,e);
+        }
+      }
     }
   }
-  const heights=setL1HeightsFromGLB(rep);
-  GLB_ROOM.active=true;
+  return entries.map(e=>({id:e.id,rep:!!ROOM_REPS.get(e.id),visual:!!ROOM_VISUALS.get(e.id)}));
+}
+// Install one room's engine data into the live GLB_ROOM contract.
+function installRoom(entry){
+  const rep=entry?ROOM_REPS.get(entry.id):null;
+  if(!rep){
+    GLB_ROOM.active=false; GLB_ROOM.entry=null; GLB_ROOM.roomId=null; GLB_ROOM.look=null;
+    GLB_ROOM.walls={}; GLB_ROOM.skirts={}; GLB_ROOM.plinthMeshes=[];
+    return null;
+  }
+  GLB_ROOM.active=true; GLB_ROOM.entry=entry;
+  GLB_ROOM.roomId=entry.id; GLB_ROOM.look=entry.look;
   GLB_ROOM.manifest=rep.manifest||{solids:[],overhead:[],decor:[],unclassified:[]};
   GLB_ROOM.outer={min:rep.bbWalls.min.slice(),max:rep.bbWalls.max.slice()};
   GLB_ROOM.inner={minX:rep.inner.minX,maxX:rep.inner.maxX,minZ:rep.inner.minZ,maxZ:rep.inner.maxZ};
@@ -12013,28 +12136,39 @@ async function loadGLBRoomRuntime(){
   // RE-04: the centre clamp is derived from the wall meshes (rep.inner) and
   // the collision rectangle's circumradius, never from a hand number. The
   // rectangle (TRUCK_HW x TRUCK_HL) matches the visible chassis+plate; its
-  // circumradius guarantees no hull corner can enter the 2.4-thick wall.
+  // circumradius guarantees no hull corner can enter the wall.
   const R=Math.hypot(TRUCK_HW,TRUCK_HL);
   GLB_ROOM.truckRadius=+R.toFixed(3);
   GLB_ROOM.clampXMin=+(GLB_ROOM.inner.minX+R).toFixed(2);
   GLB_ROOM.clampXMax=+(GLB_ROOM.inner.maxX-R).toFixed(2);
   GLB_ROOM.clampZMin=+(GLB_ROOM.inner.minZ+R).toFixed(2);
   GLB_ROOM.clampZMax=+(GLB_ROOM.inner.maxZ-R).toFixed(2);
-  GLB_ROOM.boundX=+(GLB_ROOM.inner.maxX).toFixed(1); // 44.0 shell; clamp is 41.4
-  for(const m of bedroomGroup.children)if(m.wallSide)GLB_ROOM.walls[m.wallSide]=m;
-  GLB_ROOM.skirts={};
-  for(const m of bedroomGroup.children){
+  GLB_ROOM.boundX=+(GLB_ROOM.inner.maxX).toFixed(1);
+  GLB_ROOM.walls={}; GLB_ROOM.skirts={}; GLB_ROOM.plinthMeshes=[];
+  walkRoomMeshes(rep.groupNode,m=>{
+    if(m.wallSide)GLB_ROOM.walls[m.wallSide]=m;
     const n=m.importedNode||"";
     if(n==="skirt_back")GLB_ROOM.skirts.back=m;
     else if(n==="skirt_left")GLB_ROOM.skirts.left=m;
     else if(n==="skirt_right")GLB_ROOM.skirts.right=m;
+  });
+  const v2=ROOM_VISUALS.get(entry.id);
+  if(v2){
+    for(const [id,other] of ROOM_VISUALS)other.activate(id===entry.id);
+    if(window.__lookView)window.__lookView.roomV2=v2;
+    window.__v2Room=v2; // DOF wall sampling + QA hooks read the active room
+    walkRoomMeshes(rep.groupNode,m=>{ if(m.importedNode)m.lookV2Hidden=true; });
+    for(const c of rep.procedural||[])c.visible=false;
+    GLB_ROOM.cutSide=null;
+  }else{
+    for(const c of rep.procedural||[])c.visible=true;
+    walkRoomMeshes(rep.groupNode,m=>{ if(m.importedNode)m.lookV2Hidden=false; });
+    buildRoomPlinth();
   }
-  if(!v2room||!v2room.ready) buildRoomPlinth();
-  if(v2room&&v2room.ready){
-    for(const m of bedroomGroup.children)if(m.importedNode)m.lookV2Hidden=true;
-  }
-  buildParcelSeed(); // RE-10: the single L1 profile seed (dark, front to the wall)
+  if(entry.look==="bedroom"&&!_parcelSeeded){ buildParcelSeed(); _parcelSeeded=true; }
+  const heights=setL1HeightsFromGLB(rep);
   window.__bounds={
+    room:entry.id,
     oldBoundX:GLB_ROOM.oldBoundX,boundX:GLB_ROOM.boundX,
     truckRadius:GLB_ROOM.truckRadius,
     clampSource:"GLB wall meshes (rep.inner) minus truck collision-rect circumradius",
@@ -12046,6 +12180,22 @@ async function loadGLBRoomRuntime(){
   window.__roomImport=rep;
   rep.heights=heights;
   rep.bounds=window.__bounds;
+  return rep;
+}
+// Called by loadLevel() once G.level.data is the level being built.
+function installRoomForLevel(){
+  const entry=roomEntry();
+  return installRoom(entry);
+}
+// Boot entry point: preload every built room, then install the active one.
+async function loadGLBRoomRuntime(){
+  const report=await prewarmRooms();
+  const entry=roomEntry();
+  if(!entry)throw new Error("no room registry entry for the boot level");
+  const rep=installRoom(entry);
+  if(!rep)throw new Error("room not prewarmed: "+entry.id);
+  if(rep.errors&&rep.errors.length)throw new Error(rep.errors[0]);
+  window.__roomPreload=report;
   return rep;
 }
 // Debug viewer RE-01 (?glbroom=1): importa el cuarto GLB al motor PROPIO y
@@ -12343,6 +12493,6 @@ async function bootGame(){
 }
 bootGame();
 </script>
-<script src="./app.12242cc387.js"></script>
+<script src="./app.736ba1672d.js"></script>
 </body>
 </html>
