@@ -1,0 +1,31 @@
+{
+  "slice": "RE-11",
+  "build": "rescue-express-v1",
+  "command": "node assets/build-v1.cjs",
+  "room": "toy-bedroom",
+  "rule": "one file per room (v1 embeds toy-bedroom only)",
+  "inputs": {
+    "src/index.html": {
+      "bytes": 675759,
+      "sha256": "8070bea4cb33f3d6c45a3486354d800574d4c30cbbd9e30e0324eacf79642557"
+    },
+    "assets/rooms/toy-bedroom.glb": {
+      "bytes": 861796,
+      "sha256": "7b004b73173c99cac767db3f0ecf27f71013ea274110fd9abf4818b5231f33e8"
+    },
+    "assets/rooms/thumbs/toy-bedroom.png": {
+      "bytes": 257826,
+      "sha256": "db075c13bfe2458bb5bdde751a9c2644cb12ec96b855dda2e13d29852de07ac0"
+    }
+  },
+  "embedded": {
+    "glbBase64Bytes": 1149064,
+    "glbInflatePct": 33.33,
+    "thumbBase64Bytes": 343768
+  },
+  "output": {
+    "file": "dist/rescue-express-v1.html",
+    "bytes": 2169473,
+    "sha256": "0f6a5e6989c69bc3c52ee57ccdc02e117f8646487780d1bb180f23341c6e3c20"
+  }
+}

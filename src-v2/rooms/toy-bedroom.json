@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "toy-bedroom",
+  "name": "Toy Bedroom",
+  "levelId": "toy-bedroom",
+  "look": "bedroom",
+  "group": "bedroom",
+  "status": "built",
+  "collision": {
+    "path": "assets/rooms/toy-bedroom.glb",
+    "units": "decimetres",
+    "scale": 2.0,
+    "note": "frozen v1 GLB: parity oracle for the collision manifest and heights"
+  },
+  "visual": {
+    "path": "assets-v2/rooms/toy-bedroom-v2.glb",
+    "units": "metres"
+  },
+  "thumb": "assets/rooms/thumbs/toy-bedroom-v2.webp",
+  "anchors": {
+    "lamp": { "node": "lamp_shade", "offset": [-0.02, 0.02, 0] },
+    "lampFallback": [1.13, 0.86, -1.7],
+    "focus": "mattress",
+    "focusFallback": [-1.0, 0.15, 0.8],
+    "windowNodes": ["window_left", "window_muntin_h", "window_right", "window_sill"],
+    "windowFallback": [-0.98, 1.9, 1.86]
+  },
+  "manifest": {
+    "solids": [
+      { "id": "bed", "label": "bed (frame+headboard+mattress+blanket+pillows)",
+        "patterns": ["^bed_frame$", "^bed_headboard$", "^mattress$", "^blanket$", "^pillow_[ab]$"] },
+      { "id": "desk", "label": "desk (top+legs)", "patterns": ["^desk_top$", "^desk_leg_\\d+$"] },
+      { "id": "toy_chest", "label": "toy chest (body+lid)", "patterns": ["^toy_chest$", "^toy_chest_lid$"] }
+    ],
+    "overhead": [
+      { "id": "shelf", "label": "wall shelf (boards+box+books)",
+        "patterns": ["^shelf_board_\\d+$", "^shelf_box$", "^book_\\d+_\\d+$"],
+        "reason": "wall-mounted: bottom 20.55 u, above the 4.64 u truck; a floor footprint would be a phantom collider" }
+    ],
+    "decor": [
+      { "id": "duck", "patterns": ["^duck_"], "reason": "small toy: walk-through by design" },
+      { "id": "blocks", "patterns": ["^block_\\d+$"], "reason": "small toy blocks: walk-through by design" },
+      { "id": "ring", "patterns": ["^Torus"], "reason": "toy ring: walk-through by design" },
+      { "id": "lamp", "patterns": ["^lamp_"], "reason": "desk lamp above truck height: decor" },
+      { "id": "pencil_cup", "patterns": ["^pencil_cup$"], "reason": "desk prop: decor" },
+      { "id": "depot", "patterns": ["^depot_arch$", "^depot_post_\\d+$", "^depot_frame_.*$", "^depot_recess$"],
+        "reason": "track portal/wall decor; the train passes through it and the truck never crosses it" },
+      { "id": "track", "patterns": ["^rail($|_)", "^sleeper", "^track_bumper$"],
+        "reason": "track hardware: the train rides it and the truck drives over it" },
+      { "id": "architecture", "patterns": ["^wall_", "^skirt_", "^plank_", "^floor_base$", "^rug"],
+        "reason": "room shell/floor: contained by the wall clamp" }
+    ]
+  },
+  "life": null,
+  "budget": {
+    "glbBytes": 1359620,
+    "totalBytesLimit": 12582912
+  }
+}

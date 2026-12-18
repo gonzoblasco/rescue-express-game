@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "id": "toy-kitchen",
+  "name": "Toy Kitchen",
+  "levelId": "canyon-run",
+  "look": "kitchen",
+  "group": "kitchen",
+  "status": "built",
+  "collision": {
+    "path": "assets-v2/rooms/toy-kitchen-v2.glb",
+    "units": "metres",
+    "scale": 20.0,
+    "note": "one metres GLB serves both the visual room and the engine collision manifest"
+  },
+  "visual": {
+    "path": "assets-v2/rooms/toy-kitchen-v2.glb",
+    "units": "metres"
+  },
+  "thumb": "assets/rooms/thumbs/toy-kitchen-v2.webp",
+  "anchors": {
+    "lamp": {
+      "node": "lamp_shade",
+      "offset": [
+        0,
+        0.02,
+        0
+      ]
+    },
+    "lampFallback": [
+      1.55,
+      1.66,
+      -1.4
+    ],
+    "focus": "table_top",
+    "focusFallback": [
+      1.55,
+      0.76,
+      -1.4
+    ],
+    "windowNodes": [
+      "window_left",
+      "window_right",
+      "window_top",
+      "window_sill",
+      "window_muntin_h",
+      "window_muntin_v"
+    ],
+    "windowFallback": [
+      0.9,
+      1.45,
+      2.58
+    ]
+  },
+  "manifest": {
+    "solids": [
+      {
+        "id": "counter_right",
+        "label": "right counter (body+top+doors+pulls)",
+        "patterns": [
+          "^counter_right_(body|toe|top|door_\\d+|pull_\\d+)$"
+        ]
+      },
+      {
+        "id": "counter_left",
+        "label": "left counter (two runs + doors + sink panel)",
+        "patterns": [
+          "^counter_left_(\\d+_(body|toe|top)|door_\\d+_\\d+|pull_\\d+_\\d+|sink_panel)$"
+        ]
+      },
+      {
+        "id": "fridge",
+        "label": "fridge (body+doors+handles+vent)",
+        "patterns": [
+          "^fridge_(body|door_top|door_bot|handle_top|handle_bot|vent)$"
+        ]
+      },
+      {
+        "id": "table",
+        "label": "kitchen table (top+apron+legs)",
+        "patterns": [
+          "^table_(top|apron|leg_\\d+)$"
+        ]
+      },
+      {
+        "id": "chairs",
+        "label": "two kitchen chairs",
+        "patterns": [
+          "^chair_\\d+_(seat|back|leg_\\d+)$"
+        ]
+      },
+      {
+        "id": "range",
+        "label": "cooktop + oven front",
+        "patterns": [
+          "^stove_",
+          "^oven_"
+        ]
+      }
+    ],
+    "overhead": [
+      {
+        "id": "upper_cabinets",
+        "label": "upper cabinets (wall-mounted)",
+        "patterns": [
+          "^upper_cabinet_"
+        ],
+        "reason": "wall-mounted at 1.5-2.1 m: above the truck; a floor footprint would be a phantom collider"
+      },
+      {
+        "id": "hood",
+        "label": "range hood",
+        "patterns": [
+          "^hood_"
+        ],
+        "reason": "wall-mounted above the cooktop"
+      },
+      {
+        "id": "lamp",
+        "label": "pendant lamp over the table",
+        "patterns": [
+          "^lamp_"
+        ],
+        "reason": "hangs at 1.6 m, above the truck"
+      },
+      {
+        "id": "clock",
+        "label": "wall clock",
+        "patterns": [
+          "^clock"
+        ],
+        "reason": "wall decor at 1.6 m"
+      }
+    ],
+    "decor": [
+      {
+        "id": "window",
+        "patterns": [
+          "^window_"
+        ],
+        "reason": "window frame/sill/muntins: architecture"
+      },
+      {
+        "id": "walls",
+        "patterns": [
+          "^wall_"
+        ],
+        "reason": "room shell: contained by the wall clamp"
+      },
+      {
+        "id": "skirting",
+        "patterns": [
+          "^skirt_"
+        ],
+        "reason": "room shell trim"
+      },
+      {
+        "id": "floor",
+        "patterns": [
+          "^plank_",
+          "^floor_base$"
+        ],
+        "reason": "floor tiles: the truck rides them"
+      },
+      {
+        "id": "backsplash",
+        "patterns": [
+          "^backsplash_"
+        ],
+        "reason": "tile band on the wall, 0.95-1.50 m"
+      },
+      {
+        "id": "sink",
+        "patterns": [
+          "^sink_"
+        ],
+        "reason": "basin sits inside the counter collider"
+      },
+      {
+        "id": "jars",
+        "patterns": [
+          "^jar_"
+        ],
+        "reason": "counter clutter: walk-through by design"
+      },
+      {
+        "id": "kettle",
+        "patterns": [
+          "^kettle"
+        ],
+        "reason": "counter clutter: walk-through by design"
+      },
+      {
+        "id": "fruit",
+        "patterns": [
+          "^fruit_"
+        ],
+        "reason": "table clutter: walk-through by design"
+      },
+      {
+        "id": "cutting_board",
+        "patterns": [
+          "^cutting_board$"
+        ],
+        "reason": "leaning board on the backsplash"
+      },
+      {
+        "id": "towel",
+        "patterns": [
+          "^towel$"
+        ],
+        "reason": "hanging on the oven handle"
+      },
+      {
+        "id": "food_boxes",
+        "patterns": [
+          "^food_box_"
+        ],
+        "reason": "pantry boxes on the counter: decor, the roadblock skin is separate"
+      },
+      {
+        "id": "track",
+        "patterns": [
+          "^rail($|_)",
+          "^sleeper",
+          "^track_bumper$"
+        ],
+        "reason": "track hardware: the train rides it and the truck drives over it"
+      },
+      {
+        "id": "depot",
+        "patterns": [
+          "^depot_"
+        ],
+        "reason": "track portal decor; the train passes through it"
+      }
+    ]
+  },
+  "life": {
+    "windowZ": 2.596,
+    "curtains": [
+      {
+        "x": 0.1,
+        "width": 0.3,
+        "z": 2.545,
+        "phase": 0.3,
+        "period": 5.2
+      },
+      {
+        "x": 1.7,
+        "width": 0.3,
+        "z": 2.545,
+        "phase": 2.0,
+        "period": 5.8
+      }
+    ],
+    "plants": [
+      {
+        "x": -2.74,
+        "y": 0.965,
+        "z": -0.5,
+        "scale": 0.95,
+        "potR": 0.06,
+        "potH": 0.09,
+        "leafH": 0.2,
+        "spread": 0.1,
+        "blades": 10,
+        "support": [
+          "counter_left_1_top"
+        ]
+      },
+      {
+        "x": 1.55,
+        "y": 0.767,
+        "z": -1.4,
+        "scale": 0.85,
+        "potR": 0.055,
+        "potH": 0.08,
+        "leafH": 0.17,
+        "spread": 0.09,
+        "blades": 8,
+        "support": [
+          "table_top"
+        ]
+      }
+    ],
+    "floorBox": {
+      "minX": -3.05,
+      "maxX": 3.05,
+      "minZ": -2.75,
+      "maxZ": 2.75
+    },
+    "occluders": [
+      "table_top",
+      "counter_left_0_top",
+      "counter_right_top",
+      "fridge_body"
+    ]
+  },
+  "light": {
+    "lampIntensity": 21.5,
+    "lampDistance": 7.0,
+    "lampGlow": 2.2,
+    "lampSpot": 6.5,
+    "moonIntensity": 2.8,
+    "moonShadowExtent": 3.8,
+    "fillIntensity": 2.2,
+    "fillDistance": 8.0,
+    "hemiIntensity": 0.5,
+    "bounceIntensity": 0.55,
+    "roomFillIntensity": 1.15,
+    "roomFillDistance": 8.5,
+    "wallAmbient": 0.66,
+    "anchorSpace": "room"
+  },
+  "budget": {
+    "glbBytes": 2300000,
+    "totalBytesLimit": 12582912
+  },
+  "heroes": {
+    "obstacles": {
+      "barrier": "obstacle-kitchen-pot",
+      "blockade": "obstacle-kitchen-cups",
+      "roadblock": "obstacle-kitchen-foodbox",
+      "widewall": "obstacle-kitchen-potwall"
+    }
+  }
+}

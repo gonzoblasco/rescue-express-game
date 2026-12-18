@@ -1,0 +1,61 @@
+{
+  "families": {
+    "wood_floor": {
+      "native": 1024,
+      "metal": 0.0,
+      "normalStrength": 0.25
+    },
+    "plaster": {
+      "native": 1024,
+      "metal": 0.0,
+      "normalStrength": 0.04
+    },
+    "fabric_sheet": {
+      "native": 1024,
+      "metal": 0.0,
+      "normalStrength": 0.08
+    },
+    "fabric_blanket": {
+      "native": 1024,
+      "metal": 0.0,
+      "normalStrength": 0.05
+    },
+    "carpet": {
+      "native": 1024,
+      "metal": 0.0,
+      "normalStrength": 0.3
+    },
+    "wood_furniture": {
+      "native": 512,
+      "metal": 0.0,
+      "normalStrength": 0.5
+    },
+    "plush": {
+      "native": 512,
+      "metal": 0.0,
+      "normalStrength": 1.2
+    },
+    "plastic": {
+      "native": 512,
+      "metal": 0.0,
+      "normalStrength": 0.4
+    },
+    "metal_paint": {
+      "native": 512,
+      "metal": 0.25,
+      "normalStrength": 0.35
+    },
+    "metal_raw": {
+      "native": 512,
+      "metal": 0.9,
+      "normalStrength": 0.3
+    },
+    "door": {
+      "native": 512,
+      "metal": 0.0,
+      "normalStrength": 0.4
+    }
+  },
+  "source": "Blender 5.3 Cycles bakes",
+  "normal": "Sobel from baked height"
+}

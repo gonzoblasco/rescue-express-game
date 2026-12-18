@@ -1,0 +1,25 @@
+{
+  "schema": "rescue-express-v2/1",
+  "manifestSha256": "ec7a7ea67f63a9d67fa7292339afd96a2c93296556a7e6cab6f78b2d0f475fe2",
+  "app": {
+    "name": "app.12242cc387.js",
+    "bytes": 649520,
+    "gzipBytes": 167998
+  },
+  "single": {
+    "file": "dist/rescue-express-v2.html",
+    "bytes": 8260508,
+    "gzipBytes": 2200426,
+    "sha256": "c49f833a8112911ff60c6ee92f70531219d650883019634d67c484dcbae5b914"
+  },
+  "v1": {
+    "srcSha256": "8070bea4cb33f3d6c45a3486354d800574d4c30cbbd9e30e0324eacf79642557",
+    "distSha256": "0f6a5e6989c69bc3c52ee57ccdc02e117f8646487780d1bb180f23341c6e3c20"
+  },
+  "totals": {
+    "bytes": 6525496,
+    "mb": 6.223,
+    "embedBytes": 5195671,
+    "assetCount": 13
+  }
+}

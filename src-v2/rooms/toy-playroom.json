@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "id": "toy-playroom",
+  "name": "Toy Playroom",
+  "levelId": "dust-crossing",
+  "look": "playroom",
+  "group": "playroom",
+  "status": "built",
+  "collision": {
+    "path": "assets-v2/rooms/toy-playroom-v2.glb",
+    "units": "metres",
+    "scale": 20.0,
+    "note": "one metres GLB serves both the visual room and the engine collision manifest"
+  },
+  "visual": {
+    "path": "assets-v2/rooms/toy-playroom-v2.glb",
+    "units": "metres"
+  },
+  "thumb": "assets/rooms/thumbs/toy-playroom-v2.webp",
+  "anchors": {
+    "lamp": {
+      "node": "lamp_shade",
+      "offset": [
+        0,
+        0.02,
+        0
+      ]
+    },
+    "lampFallback": [
+      2.52,
+      1.52,
+      -1.95
+    ],
+    "focus": "toy_chest",
+    "focusFallback": [
+      -1.55,
+      0.2,
+      -1.15
+    ],
+    "windowNodes": [
+      "window_left",
+      "window_muntin_h",
+      "window_right",
+      "window_sill"
+    ],
+    "windowFallback": [
+      -0.65,
+      1.45,
+      -2.35
+    ]
+  },
+  "manifest": {
+    "solids": [
+      {
+        "id": "toy_shelf",
+        "label": "toy shelf (case+boards+bins)",
+        "patterns": [
+          "^toy_shelf$",
+          "^toy_shelf_board_\\d+$",
+          "^toy_bin_\\d+$"
+        ]
+      },
+      {
+        "id": "toy_chest",
+        "label": "toy chest (body+lid)",
+        "patterns": [
+          "^toy_chest$",
+          "^toy_chest_lid$",
+          "^toy_chest_handle$",
+          "^toy_chest_panel$"
+        ]
+      },
+      {
+        "id": "play_table",
+        "label": "play table (top+legs)",
+        "patterns": [
+          "^play_table_top$",
+          "^play_table_leg_\\d+$"
+        ]
+      },
+      {
+        "id": "toy_bin_big",
+        "label": "big toy bin (body+lid)",
+        "patterns": [
+          "^toy_bin_big$",
+          "^toy_bin_big_lid$"
+        ]
+      },
+      {
+        "id": "bean_bag",
+        "label": "bean bag",
+        "patterns": [
+          "^bean_bag$"
+        ]
+      }
+    ],
+    "overhead": [],
+    "decor": [
+      {
+        "id": "wall_art",
+        "patterns": [
+          "^art_"
+        ],
+        "reason": "framed picture on the wall: decor"
+      },
+      {
+        "id": "blocks",
+        "patterns": [
+          "^block_\\d+$"
+        ],
+        "reason": "toy blocks: walk-through by design"
+      },
+      {
+        "id": "ball",
+        "patterns": [
+          "^ball$",
+          "^ball_cap$"
+        ],
+        "reason": "toy ball: walk-through by design"
+      },
+      {
+        "id": "teddy",
+        "patterns": [
+          "^teddy"
+        ],
+        "reason": "plush toy: walk-through by design"
+      },
+      {
+        "id": "toy_cars",
+        "patterns": [
+          "^toy_car_\\d+$",
+          "^toy_car_\\d+_wheel_\\d+$"
+        ],
+        "reason": "die-cast toys: walk-through by design"
+      },
+      {
+        "id": "toy_train",
+        "patterns": [
+          "^toy_train_"
+        ],
+        "reason": "shelf display toy: decor"
+      },
+      {
+        "id": "crayons",
+        "patterns": [
+          "^crayon_\\d+$"
+        ],
+        "reason": "crayons: walk-through by design"
+      },
+      {
+        "id": "lamp",
+        "patterns": [
+          "^lamp_"
+        ],
+        "reason": "floor lamp above truck height: decor"
+      },
+      {
+        "id": "curtain",
+        "patterns": [
+          "^curtain_"
+        ],
+        "reason": "window dressing: decor"
+      },
+      {
+        "id": "window",
+        "patterns": [
+          "^window_"
+        ],
+        "reason": "window frame/sill/muntins: architecture"
+      },
+      {
+        "id": "depot",
+        "patterns": [
+          "^depot_arch$",
+          "^depot_post_\\d+$",
+          "^depot_frame_.*$"
+        ],
+        "reason": "track portal decor; the train passes through it"
+      },
+      {
+        "id": "track",
+        "patterns": [
+          "^rail($|_)",
+          "^sleeper",
+          "^track_bumper$"
+        ],
+        "reason": "track hardware: the train rides it and the truck drives over it"
+      },
+      {
+        "id": "architecture",
+        "patterns": [
+          "^wall_",
+          "^skirt_",
+          "^plank_",
+          "^floor_base$",
+          "^rug"
+        ],
+        "reason": "room shell/floor: contained by the wall clamp"
+      }
+    ]
+  },
+  "life": {
+    "windowZ": 2.896,
+    "curtains": [
+      {
+        "x": -1.6,
+        "width": 0.3,
+        "z": 2.845,
+        "phase": 0.4,
+        "period": 5.0
+      },
+      {
+        "x": 0.28,
+        "width": 0.3,
+        "z": 2.845,
+        "phase": 2.1,
+        "period": 5.6
+      }
+    ],
+    "plants": [
+      {
+        "x": 1.62,
+        "y": 0.465,
+        "z": -1.22,
+        "scale": 1.0,
+        "potR": 0.07,
+        "potH": 0.1,
+        "leafH": 0.26,
+        "spread": 0.12,
+        "blades": 12,
+        "support": [
+          "play_table_top"
+        ]
+      },
+      {
+        "x": -2.55,
+        "y": 0.0,
+        "z": -0.55,
+        "scale": 0.9,
+        "potR": 0.06,
+        "potH": 0.085,
+        "leafH": 0.21,
+        "spread": 0.1,
+        "blades": 10,
+        "support": []
+      }
+    ],
+    "floorBox": {
+      "minX": -3.1,
+      "maxX": 3.1,
+      "minZ": -3.1,
+      "maxZ": 3.1
+    },
+    "occluders": [
+      "toy_chest",
+      "toy_chest_lid",
+      "play_table_top",
+      "bean_bag",
+      "toy_shelf"
+    ]
+  },
+  "light": {
+    "lampIntensity": 8.2,
+    "lampDistance": 7.2,
+    "lampGlow": 2.0,
+    "lampSpot": 6.0,
+    "moonIntensity": 3.2,
+    "moonShadowExtent": 3.8,
+    "fillIntensity": 2.4,
+    "fillDistance": 8.0,
+    "hemiIntensity": 0.5,
+    "bounceIntensity": 0.5,
+    "roomFillIntensity": 1.9,
+    "roomFillDistance": 8.0,
+    "wallAmbient": 0.78,
+    "anchorSpace": "room"
+  },
+  "budget": {
+    "glbBytes": 2200000,
+    "totalBytesLimit": 12582912
+  },
+  "heroes": {
+    "obstacles": {
+      "barrier": "obstacle-play-drum"
+    }
+  }
+}

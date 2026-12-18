@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "scale": "metres (1 unit = 0.05 m, baked)",
+  "assets": {
+    "truck": {
+      "file": "truck.glb",
+      "triangles": 26636,
+      "shells": 242,
+      "openEdges": 0,
+      "bytes": 862400,
+      "sha256": "543f08536674d2f2af039e0f66275d02a0bbfdecb18b1d15bcf95dbf8dd49881",
+      "materials": [
+        "MAT_hero_chrome__trim",
+        "MAT_hero_emissive__warm",
+        "MAT_hero_glass__lens",
+        "MAT_hero_metal__raw",
+        "MAT_hero_paint__metal",
+        "MAT_hero_rubber__tyre",
+        "MAT_hero_wood__painted"
+      ],
+      "indexType": "uint32",
+      "payload": {}
+    },
+    "train-loco": {
+      "file": "train-loco.glb",
+      "triangles": 19284,
+      "shells": 122,
+      "openEdges": 0,
+      "bytes": 546584,
+      "sha256": "17acbb21e2de075d4953f6ea8c937baba102f3cd5e0d9fbdfe8c923d2c69f6be",
+      "materials": [
+        "MAT_hero_chrome__trim",
+        "MAT_hero_emissive__warm",
+        "MAT_hero_glass__lens",
+        "MAT_hero_metal__raw",
+        "MAT_hero_paint__metal"
+      ],
+      "indexType": "uint32",
+      "payload": {}
+    },
+    "train-wagon": {
+      "file": "train-wagon.glb",
+      "triangles": 21332,
+      "shells": 150,
+      "openEdges": 0,
+      "bytes": 621072,
+      "sha256": "fc41962f2fbefde441871a48de2e4102d6c754ea1a9045550d3f361a26d803d2",
+      "materials": [
+        "MAT_hero_body__tint",
+        "MAT_hero_chrome__trim",
+        "MAT_hero_glass__lens",
+        "MAT_hero_metal__raw",
+        "MAT_hero_paint__metal",
+        "MAT_hero_wood__painted"
+      ],
+      "indexType": "uint32",
+      "payload": {}
+    },
+    "obstacle-roadblock": {
+      "file": "obstacle-roadblock.glb",
+      "triangles": 3812,
+      "shells": 22,
+      "openEdges": 0,
+      "bytes": 121252,
+      "sha256": "bd12c1a8ea375bb6d48732c05412ced2ae356adbf308dc1a15faf05d62a3bd0c",
+      "materials": [
+        "MAT_hero_paper__page",
+        "MAT_hero_plastic__toy"
+      ],
+      "indexType": "uint32",
+      "payload": {},
+      "yaw": 180
+    },
+    "obstacle-barrier": {
+      "file": "obstacle-barrier.glb",
+      "triangles": 4476,
+      "shells": 36,
+      "openEdges": 0,
+      "bytes": 154328,
+      "sha256": "dbb0b1e95d8dce845e3079516f0bb3f692772e3ad168db17c39cabfec4c079a0",
+      "materials": [
+        "MAT_hero_paper__page",
+        "MAT_hero_plastic__toy"
+      ],
+      "indexType": "uint32",
+      "payload": {},
+      "yaw": 180
+    },
+    "obstacle-widewall": {
+      "file": "obstacle-widewall.glb",
+      "triangles": 2532,
+      "shells": 27,
+      "openEdges": 0,
+      "bytes": 89696,
+      "sha256": "ea2e5718a2698ae7647bfc0da389562dab0b680629a869bb51b7922e4f9023bf",
+      "materials": [
+        "MAT_hero_paper__page",
+        "MAT_hero_plastic__toy"
+      ],
+      "indexType": "uint32",
+      "payload": {},
+      "yaw": 180
+    },
+    "obstacle-blockade": {
+      "file": "obstacle-blockade.glb",
+      "triangles": 5080,
+      "shells": 37,
+      "openEdges": 0,
+      "bytes": 169224,
+      "sha256": "fc2a80e146d112562b30ca212bb8cae9e8034527fb108f8f0fe0ac40a41bff54",
+      "materials": [
+        "MAT_hero_paper__page",
+        "MAT_hero_plastic__toy"
+      ],
+      "indexType": "uint32",
+      "payload": {},
+      "yaw": 180
+    },
+    "obstacle-drums": {
+      "file": "obstacle-drums.glb",
+      "triangles": 11036,
+      "shells": 55,
+      "openEdges": 0,
+      "bytes": 287324,
+      "sha256": "91f453bf6c574f6f861ece0a44c6475165a0d3f24a854a087821ff6ddef09361",
+      "materials": [
+        "MAT_hero_chrome__trim",
+        "MAT_hero_paint__metal",
+        "MAT_hero_paper__page",
+        "MAT_hero_wood__painted"
+      ],
+      "indexType": "uint32",
+      "payload": {},
+      "yaw": 180
+    },
+    "rescue-toy": {
+      "file": "rescue-toy.glb",
+      "triangles": 3704,
+      "shells": 21,
+      "openEdges": 0,
+      "bytes": 86060,
+      "sha256": "f8e2f8936c760335fe7f383c6cef68969ac9bb1b7f69ab8dad91638773dcdbd8",
+      "materials": [
+        "MAT_hero_emissive__mint",
+        "MAT_hero_paint__metal",
+        "MAT_hero_plastic__toy",
+        "MAT_hero_plush__toy"
+      ],
+      "indexType": "uint32",
+      "payload": {}
+    }
+  },
+  "totalBytes": 2937940,
+  "totalTriangles": 97892,
+  "slice": "LV-05a + LV-05b (heroes: truck, train, 5 obstacle classes, rescue toy)"
+}

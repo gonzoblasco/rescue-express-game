@@ -1,0 +1,116 @@
+{
+  "schema": "rescue-express-v2-build/1",
+  "app": {
+    "name": "app.12242cc387.js",
+    "bytes": 649520,
+    "gzipBytes": 167998
+  },
+  "single": {
+    "file": "dist/rescue-express-v2.html",
+    "bytes": 8260508,
+    "gzipBytes": 2200426,
+    "sha256": "c49f833a8112911ff60c6ee92f70531219d650883019634d67c484dcbae5b914"
+  },
+  "v1": {
+    "srcSha256": "8070bea4cb33f3d6c45a3486354d800574d4c30cbbd9e30e0324eacf79642557",
+    "distSha256": "0f6a5e6989c69bc3c52ee57ccdc02e117f8646487780d1bb180f23341c6e3c20"
+  },
+  "files": [
+    {
+      "path": "app.12242cc387.js",
+      "bytes": 649520,
+      "sha256": "12242cc387bbcb3c0462c0331b96cadeb8459a5901b3229108c81665e7a102d1",
+      "role": "app"
+    },
+    {
+      "path": "assets-v2/heroes/manifest.json",
+      "bytes": 4283,
+      "sha256": "901f21b60f0afe290688c64f3eed8cc2155f7e49a7acaf02f7bb705d8f97f0b1",
+      "role": "asset"
+    },
+    {
+      "path": "assets-v2/heroes/obstacle-barrier.glb",
+      "bytes": 154328,
+      "sha256": "dbb0b1e95d8dce845e3079516f0bb3f692772e3ad168db17c39cabfec4c079a0",
+      "role": "asset"
+    },
+    {
+      "path": "assets-v2/heroes/obstacle-blockade.glb",
+      "bytes": 169224,
+      "sha256": "fc2a80e146d112562b30ca212bb8cae9e8034527fb108f8f0fe0ac40a41bff54",
+      "role": "asset"
+    },
+    {
+      "path": "assets-v2/heroes/obstacle-drums.glb",
+      "bytes": 287324,
+      "sha256": "91f453bf6c574f6f861ece0a44c6475165a0d3f24a854a087821ff6ddef09361",
+      "role": "asset"
+    },
+    {
+      "path": "assets-v2/heroes/obstacle-roadblock.glb",
+      "bytes": 121252,
+      "sha256": "bd12c1a8ea375bb6d48732c05412ced2ae356adbf308dc1a15faf05d62a3bd0c",
+      "role": "asset"
+    },
+    {
+      "path": "assets-v2/heroes/obstacle-widewall.glb",
+      "bytes": 89696,
+      "sha256": "ea2e5718a2698ae7647bfc0da389562dab0b680629a869bb51b7922e4f9023bf",
+      "role": "asset"
+    },
+    {
+      "path": "assets-v2/heroes/rescue-toy.glb",
+      "bytes": 86060,
+      "sha256": "f8e2f8936c760335fe7f383c6cef68969ac9bb1b7f69ab8dad91638773dcdbd8",
+      "role": "asset"
+    },
+    {
+      "path": "assets-v2/heroes/train-loco.glb",
+      "bytes": 546584,
+      "sha256": "17acbb21e2de075d4953f6ea8c937baba102f3cd5e0d9fbdfe8c923d2c69f6be",
+      "role": "asset"
+    },
+    {
+      "path": "assets-v2/heroes/train-wagon.glb",
+      "bytes": 621072,
+      "sha256": "fc41962f2fbefde441871a48de2e4102d6c754ea1a9045550d3f361a26d803d2",
+      "role": "asset"
+    },
+    {
+      "path": "assets-v2/heroes/truck.glb",
+      "bytes": 862400,
+      "sha256": "543f08536674d2f2af039e0f66275d02a0bbfdecb18b1d15bcf95dbf8dd49881",
+      "role": "asset"
+    },
+    {
+      "path": "assets-v2/rooms/toy-bedroom-v2.glb",
+      "bytes": 1359620,
+      "sha256": "79c7173677909a07d9bf06f46b962b6697ef699d14b96546ac853ae9641146f9",
+      "role": "asset"
+    },
+    {
+      "path": "assets/rooms/thumbs/toy-bedroom-v2.webp",
+      "bytes": 32032,
+      "sha256": "5dab90ecdb4c121e2c5054eb470027bae457972f607794d55443d5306809de01",
+      "role": "asset"
+    },
+    {
+      "path": "assets/rooms/toy-bedroom.glb",
+      "bytes": 861796,
+      "sha256": "7b004b73173c99cac767db3f0ecf27f71013ea274110fd9abf4818b5231f33e8",
+      "role": "asset"
+    },
+    {
+      "path": "index.html",
+      "bytes": 680305,
+      "sha256": "ffaec2b5ff645afaf3b34cca5eb9b72a6a17b6ac0fa0ee07f9baef6ff1f77feb",
+      "role": "page"
+    }
+  ],
+  "totals": {
+    "bytes": 6525496,
+    "mb": 6.223,
+    "embedBytes": 5195671,
+    "assetCount": 13
+  }
+}
