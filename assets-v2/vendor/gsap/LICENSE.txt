@@ -1,0 +1,13 @@
+GSAP 3.13.0 — https://gsap.com
+Copyright (c) GreenSock (Webflow, Inc.)
+
+Distributed under the GSAP Standard "No Charge" License:
+https://gsap.com/standard-license
+
+Vendored files (unmodified, from the gsap@3.13.0 npm tarball):
+  index.js        — the ESM entry (core + CSSPlugin registration)
+  gsap-core.js    — the animation core
+  CSSPlugin.js    — DOM/CSS property plugin, part of the core distribution
+
+No GSAP "Club" (paid) plugin is vendored: no ScrollTrigger, SplitText,
+MorphSVG, DrawSVG or similar. The bundle is the core only.

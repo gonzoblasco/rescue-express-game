@@ -1,0 +1,46 @@
+{
+  "generatedBy": "tools-v2/ui-fonts.cjs --write",
+  "family": [
+    {
+      "id": "inter",
+      "family": "Inter",
+      "role": "UI sans (HUD, controls, buttons)",
+      "source": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=block",
+      "latinUnicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+      "axes": {
+        "wght": [
+          400,
+          900
+        ]
+      },
+      "weights": "400 900",
+      "file": "src-v2/ui/fonts/inter-subset.woff2",
+      "bytes": 18704,
+      "sha256": "8d4763bd6d0a65a957b46808252bfdc21da36aa7c69de31d8ac49aca08d74951"
+    },
+    {
+      "id": "fraunces",
+      "family": "Fraunces",
+      "role": "story serif (pages, titles, score)",
+      "source": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,100..900&display=block",
+      "latinUnicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+      "axes": {
+        "opsz": [
+          10,
+          48
+        ],
+        "wght": [
+          400,
+          900
+        ]
+      },
+      "weights": "400 900",
+      "file": "src-v2/ui/fonts/fraunces-subset.woff2",
+      "bytes": 36516,
+      "sha256": "881fb0936ce8f146d286ad38d2006097cf814f25098b98352577853754bc8b26"
+    }
+  ],
+  "glyphs": 115,
+  "totalBytes": 55220,
+  "dataUriBytes": 73628
+}

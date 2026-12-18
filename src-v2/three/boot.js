@@ -6,6 +6,7 @@
  * with no state to measure the real frame path, so it is routed through
  * window.render (the game facade).
  */
+import '../ui/motion.js'; // UI-01: gsap core — menu page turns, logo reveal, ending beats
 import { ThreeView } from './view.js';
 import { RoomV2 } from '../room.js';
 import { ROOMS, ROOM_LIST, roomById, roomForLevel, roomAssets } from '../rooms/index.js';

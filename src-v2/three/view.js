@@ -149,11 +149,18 @@ export class ThreeView {
 
   setQuality(q) {
     q = Math.max(0, Math.min(2, q | 0));
-    if (q === this.quality) return;
+    const changed = q !== this.quality;
     this.quality = q;
-    this.resize();
+    if (changed) this.resize();
+    // M-02 defect D1: always push the tier to the room rig. The old early
+    // return made q === quality a no-op, which is exactly the boot case
+    // (quality 2, saved 2): lampSpot.castShadow stayed false for the run.
+    this.applyQuality();
+  }
+
+  applyQuality() {
     if (this.roomV2 && this.roomV2.rig && this.roomV2.rig.setQuality) {
-      this.roomV2.rig.setQuality(q);
+      this.roomV2.rig.setQuality(this.quality);
     }
   }
 

@@ -1,15 +1,15 @@
 {
   "schema": "rescue-express-v2-build/1",
   "app": {
-    "name": "app.736ba1672d.js",
-    "bytes": 657913,
-    "gzipBytes": 170796
+    "name": "app.0ca7f794e6.js",
+    "bytes": 729202,
+    "gzipBytes": 198533
   },
   "single": {
     "file": "dist/rescue-express-v2.html",
-    "bytes": 11099479,
-    "gzipBytes": 3135343,
-    "sha256": "02e88d3ab0c6eb32ab10528330efb1112331b85d41d19bfa217110f116b5ae38"
+    "bytes": 11272094,
+    "gzipBytes": 3219100,
+    "sha256": "ff17322e472fb66bbd992ef71faac4a192ac4a8e8508e7335d2a5e568d65cb8c"
   },
   "v1": {
     "srcSha256": "8070bea4cb33f3d6c45a3486354d800574d4c30cbbd9e30e0324eacf79642557",
@@ -17,9 +17,9 @@
   },
   "files": [
     {
-      "path": "app.736ba1672d.js",
-      "bytes": 657913,
-      "sha256": "736ba1672d31ba5c8cc1d52f36bb37953e2560605e7d892343203884d51a2c8c",
+      "path": "app.0ca7f794e6.js",
+      "bytes": 729202,
+      "sha256": "0ca7f794e656e1566e05621f32071c37940d2839768b8e3fcde4e4094f941bb5",
       "role": "app"
     },
     {
@@ -120,14 +120,14 @@
     },
     {
       "path": "index.html",
-      "bytes": 686783,
-      "sha256": "6dfe782ff98346141ad1a9a3727f9f30171004b5cc8f107a306a6fa186982e70",
+      "bytes": 788109,
+      "sha256": "f4eaea53868b4a5f6261e8ca339bccf1086f2c3f70a81ef347ae5e78e4032e05",
       "role": "page"
     }
   ],
   "totals": {
-    "bytes": 8656998,
-    "mb": 8.256,
+    "bytes": 8829613,
+    "mb": 8.421,
     "embedBytes": 7312302,
     "assetCount": 16
   }
