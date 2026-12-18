@@ -541,7 +541,7 @@ Capturas: `shots/look-v2/LV-XX/*.png`; video: `shots/look-v2/look-v2-pilot.mp4`.
 
 ## 10. Decisiones abiertas (para el owner)
 
-1. **Referencias visuales:** Kanam elige 3–5 y las muestra antes de `LV-02`; sin aprobación no se modela. Es la única dependencia externa dura del plan.
+1. **Referencias visuales:** El equipo de arte elige 3–5 y las muestra antes de `LV-02`; sin aprobación no se modela. Es la única dependencia externa dura del plan.
 2. **Outline:** propuesta = retirar el pass global y probar un rim/outline fino por objeto en `LV-05`; el owner decide con capturas A/B. La legibilidad no puede depender de él.
 3. **Audio:** fuera del piloto; se reusa el v1. Si el owner quiere re-caracterización, un slice opcional de audio (2 U) después de `LV-07`.
 4. **Garden:** GDD dice día; art-direction dice noche. Propuesta = **amanecer** en M5, que cierra la noche y satisface ambos; se decide con el cuarto.
