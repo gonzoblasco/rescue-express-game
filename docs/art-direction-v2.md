@@ -22,4 +22,4 @@
 ## Abierto
 
 - Audio: el alcance elegido no menciona audio; se decide con el Planner si la re-caracterización audible acompaña el rebrand.
-- Referencias visuales: las elige Kanam y las muestra antes de producir (pedido del owner).
+- Referencias visuales: las elige el equipo de arte y las muestra antes de producir.

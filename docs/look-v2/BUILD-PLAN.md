@@ -513,7 +513,7 @@ Con GLB 1.5 MB + audio 0.5 MB + JS 0.35 MB, el initial queda **~10 MB**, dentro 
 4. **Cero GL crudo fuera de three.** La única excepción es `readPixels` de QA; el grep es gate.
 5. **Paridad antes que belleza.** Ningún slice visual pasa sin la traza de paridad.
 6. **Los presupuestos son gates, no aspiraciones.** Si no entra el peso o el frame time, se recorta contenido/calidad; no se sube el gate.
-7. **El owner aprueba referencias, look board, héroes y logo antes de producirlos.** Kanam elige y muestra; el owner firma.
+7. **El owner aprueba referencias, look board, héroes y logo antes de producirlos.** el equipo de arte elige y muestra; la dirección firma.
 8. **CRITIC revisa sustancia; el owner revisa look.** No se mezclan.
 9. **Piloto solo Bedroom.** No se portan L2–L6, no se rehace el ending, no se re-caracteriza audio en este plan.
 10. **Todo asset se registra** en `ASSETS.md`; sin licencia no entra.
